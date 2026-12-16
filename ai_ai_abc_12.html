@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[수학·AI 이슈] 오픈AI, ABC 추측·확장 리만 가설·초월수 증명 논문 12편 공개</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-btn-active {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+    .filter-btn-active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .nav-pill-active {
+      background-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+    <!-- Top Header -->
+    <header class="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30">수학·AI 이슈 아카이브</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">2026-12-16 브리핑</span>
+        </div>
+        <!-- Page Switcher -->
+        <nav aria-label="페이지 이동" class="inline-flex rounded-xl bg-slate-950/50 p-1 border border-slate-700">
+          <button type="button" data-view="brief" class="view-nav-btn nav-pill-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            이슈 브리핑
+          </button>
+          <button type="button" data-view="deep" class="view-nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
+            고교 심층 탐구 &amp; 실험실
+          </button>
+        </nav>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+        AI가 'ABC 추측'과 '<i>e</i> + &pi;' 초월수 문제까지? <br class="hidden sm:inline" />
+        오픈AI 논문 12편 공개와 린(Lean) 검증의 명암
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+        덧셈과 곱셈의 비밀을 잇는 정수론 난제 'ABC 추측'부터 고교 미적분의 단골 상수 <i>e</i>와 &pi;의 초월성까지, 2026년 12월 수학계를 흔든 AI 증명 소식을 한눈에 살펴봅니다.
+      </p>
+    </header>
+
+    <!-- VIEW 1: BRIEF OVERVIEW -->
+    <main id="view-brief" class="space-y-6">
+      <!-- Priority 1: Top Source & Verification Block -->
+      <section aria-label="참고 원문 및 검증 링크" class="bg-white border-2 border-blue-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center gap-2 pb-3 border-b border-slate-100">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold">1</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">참고 원문 및 검증 링크</h2>
+        </div>
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-slate-50 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-slate-500 uppercase">원문 제목</p>
+            <p class="mt-1 font-semibold text-slate-900">오픈AI, AI로 ABC 추측·확장 리만 가설 증명했다는 논문 공개</p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-slate-500 uppercase">매체 · 기자 · 발행일</p>
+            <p class="mt-1 font-medium text-slate-800">스타트업레시피 (이원영 기자)<br />2026년 12월 15일</p>
+          </div>
+          <div class="bg-blue-50 rounded-xl p-3.5 flex flex-col justify-between">
+            <p class="text-xs font-semibold text-blue-700 uppercase">원문 바로가기</p>
+            <a href="https://startuprecipe.co.kr/archives/tech/5844879" target="_blank" rel="noopener noreferrer"
+               class="mt-1.5 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm transition">
+              기사 원문 클릭하기 ↗
+            </a>
+            <p class="mt-1.5 text-[11px] text-blue-800 break-all">https://startuprecipe.co.kr/archives/tech/5844879</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Core Summary + Chart -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-6 bg-blue-600 rounded-full inline-block"></span>
+            핵심 이슈 3분 요약
+          </h2>
+          <div class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <p>
+              <strong>1. 오픈AI의 논문 12편 추가 공개 (12월 12일):</strong> 오픈AI는 사내 AI 모델로 얻은 수학 연구 성과 12편을 깃허브(GitHub)에 공개했습니다. 지난 11월 행렬 곱셈 계산량 연구에서 사용한 <strong>'텐서(Tensor)에 유클리드 기하학을 응용하는 기법'</strong>을 정수론 난제에 연결한 것이 특징입니다.
+            </p>
+            <p>
+              <strong>2. 어떤 난제들이 포함됐나?</strong> 1985년 제기된 <strong>ABC 추측</strong>을 모치즈키 신이치 교수의 IUT(우주 사이 타이히뮐러) 이론과 무관한 방식으로 증명했다고 밝혔고, <strong>확장 리만 가설</strong>(참이면 일반 리만 가설도 참)과 <strong>섀뉴얼 추측</strong>(Schanuel's conjecture) 증명도 포함했습니다. 이를 통해 그동안 무리수인지조차 미지수였던 <strong><i>e</i> + &pi;, <i>e</i> &minus; &pi;, <i>e</i>&pi;, &pi;<sup><i>e</i></sup>, <i>e</i><sup><i>e</i></sup>, &pi;<sup>&pi;</sup></strong> 등이 초월수라고 주장했습니다.
+            </p>
+            <p>
+              <strong>3. MIT 수학자의 린(Lean) 검증과 남은 과제:</strong> 12월 12일 MIT 수학자 앤드루 서덜랜드(Andrew Sutherland)가 클로드 코드(Claude Code)로 코드를 검증한 결과, ABC 추측과 구체적 상한 증명, 확장 리만 가설 증명은 검사를 통과했으나 4항 확장 연구 일부는 통과하지 못했습니다. 무엇보다 <strong>"린(Lean)으로 적은 명제가 원래 수학 문제를 정확히 표현했는지"</strong>는 인간 수학자가 따로 확인해야 할 과제로 남아 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">12월 12일 공개 논문 12편 분야별 구성</h3>
+            <p class="text-xs text-slate-500 mt-1">기사 본문에서 확인된 오픈AI GitHub 신규 갱신 기준</p>
+          </div>
+          <div class="relative h-64 my-4">
+            <canvas id="papersChart"></canvas>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="bg-blue-50 rounded-lg p-2">
+              <p class="font-bold text-blue-700 text-base">8편</p>
+              <p class="text-slate-600">초월수 연구</p>
+            </div>
+            <div class="bg-indigo-50 rounded-lg p-2">
+              <p class="font-bold text-indigo-700 text-base">3편</p>
+              <p class="text-slate-600">디오판토스 문제</p>
+            </div>
+            <div class="bg-emerald-50 rounded-lg p-2">
+              <p class="font-bold text-emerald-700 text-base">1편</p>
+              <p class="text-slate-600">확장 리만 가설</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Callout Banner to Deep-Dive Page -->
+      <section class="bg-gradient-to-r from-indigo-600 to-blue-600 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold">고등학생 눈높이 심층 해설 + 직접 해보는 실험실</span>
+          <h2 class="text-lg sm:text-xl font-bold">ABC 추측과 <i>e</i> + &pi; 초월수, 원리부터 차근차근 이해하고 싶다면?</h2>
+          <p class="text-xs sm:text-sm text-blue-100">
+            고교 수학(소인수분해·무리수·미적분) 개념으로 풀어쓴 상세 해설과 직접 숫자를 넣어 확인하는 ABC 추측 실험실을 별도 페이지에 모아두었습니다.
+          </p>
+        </div>
+        <button type="button" data-view="deep" class="go-deep-btn shrink-0 px-5 py-3 rounded-xl bg-white text-indigo-700 hover:bg-blue-50 font-bold text-sm shadow transition">
+          고교 심층 탐구 &amp; 실험실 열기 →
+        </button>
+      </section>
+
+      <!-- Section 3: Filterable Timeline -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">2026년 10~12월 AI 수학 난제 도전 타임라인</h2>
+            <p class="text-xs text-slate-500 mt-0.5">기관별 필터를 눌러 흐름을 비교해 보세요.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn filter-btn-active px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 transition">전체</button>
+            <button type="button" data-filter="openai" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">OpenAI</button>
+            <button type="button" data-filter="anthropic" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">Anthropic · MIT 검증</button>
+          </div>
+        </div>
+        <div id="timelineContainer" class="space-y-3"></div>
+      </section>
+
+      <!-- Section 4: High School Curriculum & Inquiry Tabs -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">고등학생을 위한 교과 연계 &amp; 탐구 가이드</h2>
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <button type="button" data-tab="transcendental" class="tab-btn tab-btn-active px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition">① 미적분 · 초월수 (e, π)</button>
+          <button type="button" data-tab="numbertheory" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">② 정수론 · 소인수분해</button>
+          <button type="button" data-tab="inquiry" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">③ 세특 · 토론 탐구 주제</button>
+        </div>
+        <div id="tabContent" class="text-sm sm:text-base text-slate-700 leading-relaxed"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: HIGH SCHOOL DEEP-DIVE & INTERACTIVE LAB -->
+    <section id="view-deep" class="hidden space-y-6">
+      <!-- Top Back Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+        <button type="button" data-view="brief" class="back-brief-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition">
+          ← 이슈 브리핑으로 돌아가기
+        </button>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium">고등학생 눈높이 개념 해설 &amp; ABC 추측 실험실</p>
+      </div>
+
+      <!-- Deep-Dive Explanations -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">개념 1 · ABC 추측</span>
+          <h3 class="text-lg font-bold text-slate-900">덧셈과 곱셈은 왜 부딪힐까?</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            자연수 세계에서 <strong>곱셈</strong>은 소인수분해로 깔끔하게 쪼개지지만, <strong>덧셈</strong>을 한 번 하면 소인수 구조가 완전히 바뀝니다. 예를 들어 8 = 2<sup>3</sup>, 9 = 3<sup>2</sup>처럼 소인수가 2와 3뿐인 큰 거듭제곱수가 1과 더해져 <strong>1 + 8 = 9</strong>가 됩니다.
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3 text-xs text-slate-700 space-y-1">
+            <p class="font-semibold text-slate-900">핵심 아이디어:</p>
+            <p><i>a, b, c</i>에 들어있는 <strong>서로 다른 소인수들의 곱</strong>을 rad(<i>abc</i>)라 할 때, 거듭제곱이 많이 겹칠수록 rad(<i>abc</i>)는 작아지고 <i>c</i>는 커집니다. ABC 추측은 <strong>"<i>c</i>가 rad(<i>abc</i>)<sup>1+&epsilon;</sup>보다 크게 솟구치는 예외 쌍은 유한개뿐"</strong>이라는 놀라운 법칙입니다.</p>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-bold">개념 2 · 초월수와 <i>e</i> + &pi;</span>
+          <h3 class="text-lg font-bold text-slate-900">왜 <i>e</i> + &pi;가 아직도 미지수였을까?</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            고교 수학에서 배우는 무리수 중에는 &radic;2처럼 <i>x</i><sup>2</sup> &minus; 2 = 0의 해가 되는 수(대수적 수)도 있지만, <strong><i>e</i>와 &pi;</strong>처럼 어떤 정수 계수 다항방정식의 해도 되지 않는 <strong>초월수</strong>도 있습니다.
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3 text-xs text-slate-700 space-y-1">
+            <p class="font-semibold text-slate-900">함정 포인트:</p>
+            <p>초월수끼리 더하거나 곱한다고 무조건 초월수가 되는 것은 아닙니다. (예: &pi; + (1 &minus; &pi;) = 1). 그래서 <i>e</i> + &pi;, <i>e</i>&pi;, &pi;<sup><i>e</i></sup>의 성질이 미해결이었는데, <strong>섀뉴얼 추측</strong>이 성립하면 <i>e</i>와 &pi;가 서로 대수적 관계로 묶이지 않아 한꺼번에 초월수임이 증명됩니다.</p>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">개념 3 · 린(Lean) 형식 검증</span>
+          <h3 class="text-lg font-bold text-slate-900">AI 증명은 어떻게 검증할까?</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            사람이 쓴 논문이 길고 복잡하면 심사위원도 오류를 놓칠 수 있습니다. <strong>린(Lean)</strong>은 수학 공리와 추론 규칙을 컴퓨터 코드로 옮겨 논리 비약이 단 1줄이라도 있으면 통과시키지 않는 '형식 검증 언어'입니다.
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3 text-xs text-slate-700 space-y-1">
+            <p class="font-semibold text-slate-900">비유로 이해하기:</p>
+            <p>린은 체스 경기에서 <strong>"모든 수가 규칙에 어긋나지 않았는지"</strong> 100% 확인해 줍니다. 다만 <strong>"애초에 우리가 풀려던 원래 문제가 코드에 정확히 적혔는지"</strong>는 여전히 인간 수학자가 눈으로 확인해야 합니다.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive ABC Conjecture Explorer -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-indigo-200 space-y-5">
+        <div>
+          <span class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">고교 수학 인터랙티브 실험실</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">ABC 추측 직접 실험해 보기</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            <i>a</i> + <i>b</i> = <i>c</i>이고 <i>a</i>, <i>b</i>가 서로소일 때, 추천 예시 버튼을 누르거나 직접 숫자를 입력해 <i>c</i>와 rad(<i>abc</i>)<sup>1+&epsilon;</sup>의 크기 차이를 확인해 보세요.
+          </p>
+        </div>
+
+        <!-- Presets -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 mr-1">추천 예시 (abc-hit 사례):</span>
+          <button type="button" data-a="1" data-b="8" class="preset-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-800 transition">(1, 8, 9)</button>
+          <button type="button" data-a="5" data-b="27" class="preset-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-800 transition">(5, 27, 32)</button>
+          <button type="button" data-a="3" data-b="125" class="preset-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-800 transition">(3, 125, 128)</button>
+          <button type="button" data-a="1" data-b="4374" class="preset-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-800 transition">(1, 4374, 4375)</button>
+        </div>
+
+        <!-- Inputs & Slider -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <label for="inputA" class="block text-xs font-semibold text-slate-600 mb-1">자연수 a</label>
+            <input id="inputA" type="number" min="1" max="1000000" value="1"
+                   class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="inputB" class="block text-xs font-semibold text-slate-600 mb-1">자연수 b</label>
+            <input id="inputB" type="number" min="1" max="1000000" value="8"
+                   class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label for="epsilonSlider" class="text-xs font-semibold text-slate-600">양의 실수 ε (입실론)</label>
+              <span id="epsilonVal" class="text-xs font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">0.10</span>
+            </div>
+            <input id="epsilonSlider" type="range" min="0.01" max="0.50" step="0.01" value="0.10"
+                   class="w-full mt-2 accent-indigo-600 cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- Live Output -->
+        <div id="abcResultBox" class="grid grid-cols-1 md:grid-cols-4 gap-3 text-sm">
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+            <p class="text-xs text-slate-500 font-medium">c = a + b &amp; 서로소 여부</p>
+            <p id="resC" class="mt-1 text-lg font-bold text-slate-900">9</p>
+            <p id="resCoprime" class="mt-1 text-xs font-semibold text-emerald-600">gcd(1, 8) = 1 (서로소 충족)</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+            <p class="text-xs text-slate-500 font-medium">rad(abc) (서로 다른 소인수의 곱)</p>
+            <p id="resRad" class="mt-1 text-lg font-bold text-slate-900">6</p>
+            <p id="resFactors" class="mt-1 text-xs text-slate-600">소인수: 2 × 3</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+            <p class="text-xs text-slate-500 font-medium">rad(abc)^(1+ε) 기준값</p>
+            <p id="resBound" class="mt-1 text-lg font-bold text-indigo-700">7.18</p>
+            <p id="resQuality" class="mt-1 text-xs text-slate-600">품질 지수 q ≈ 1.226</p>
+          </div>
+          <div id="resVerdictCard" class="rounded-xl p-3.5 border bg-emerald-50 border-emerald-200">
+            <p class="text-xs font-medium text-slate-600">판정 (c &gt; rad(abc)^(1+ε))</p>
+            <p id="resVerdict" class="mt-1 text-base font-bold text-emerald-800">성립! (희귀 예외 후보)</p>
+            <p id="resVerdictDesc" class="mt-1 text-xs text-emerald-700">ABC 추측은 이런 쌍이 유한개뿐임을 주장합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      // 0. View Switcher (Brief <-> Deep-Dive)
+      const viewBrief = document.getElementById('view-brief');
+      const viewDeep = document.getElementById('view-deep');
+      const navButtons = document.querySelectorAll('.view-nav-btn');
+
+      function switchView(target) {
+        if (target === 'deep') {
+          viewBrief.classList.add('hidden');
+          viewDeep.classList.remove('hidden');
+        } else {
+          viewDeep.classList.add('hidden');
+          viewBrief.classList.remove('hidden');
+        }
+        navButtons.forEach((btn) => {
+          if (btn.dataset.view === target) {
+            btn.classList.add('nav-pill-active');
+            btn.classList.remove('text-slate-300');
+          } else {
+            btn.classList.remove('nav-pill-active');
+            btn.classList.add('text-slate-300');
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-view]').forEach((el) => {
+        el.addEventListener('click', function () {
+          switchView(this.dataset.view);
+        });
+      });
+
+      // 1. Chart.js: Dec 12 OpenAI 12 Papers Breakdown
+      const ctx = document.getElementById('papersChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['초월수 연구 (8편)', '디오판토스 문제 (3편)', '확장 리만 가설 (1편)'],
+          datasets: [{
+            data: [8, 3, 1],
+            backgroundColor: ['#2563eb', '#4f46e5', '#10b981'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { font: { size: 12 }, boxWidth: 12 }
+            }
+          },
+          cutout: '60%'
+        }
+      });
+
+      // 2. ABC Conjecture Explorer
+      function gcd(x, y) {
+        x = Math.abs(x);
+        y = Math.abs(y);
+        while (y !== 0) {
+          const t = y;
+          y = x % y;
+          x = t;
+        }
+        return x;
+      }
+
+      function distinctPrimeFactors(n) {
+        const primes = [];
+        let num = Math.floor(n);
+        if (num <= 1) return primes;
+        for (let d = 2; d * d <= num; d++) {
+          if (num % d === 0) {
+            primes.push(d);
+            while (num % d === 0) {
+              num = Math.floor(num / d);
+            }
+          }
+        }
+        if (num > 1) primes.push(num);
+        return primes;
+      }
+
+      function updateABC() {
+        const rawA = parseInt(document.getElementById('inputA').value, 10);
+        const rawB = parseInt(document.getElementById('inputB').value, 10);
+        const eps = parseFloat(document.getElementById('epsilonSlider').value);
+        document.getElementById('epsilonVal').textContent = eps.toFixed(2);
+
+        if (!Number.isFinite(rawA) || !Number.isFinite(rawB) || rawA < 1 || rawB < 1) {
+          document.getElementById('resC').textContent = '-';
+          document.getElementById('resCoprime').textContent = '1 이상의 자연수를 입력하세요';
+          document.getElementById('resCoprime').className = 'mt-1 text-xs font-semibold text-rose-600';
+          return;
+        }
+
+        const a = Math.min(rawA, 1000000);
+        const b = Math.min(rawB, 1000000);
+        const c = a + b;
+        const g = gcd(a, b);
+        const isCoprime = g === 1;
+
+        document.getElementById('resC').textContent = c.toLocaleString();
+        const coprimeEl = document.getElementById('resCoprime');
+        if (isCoprime) {
+          coprimeEl.textContent = 'gcd(' + a + ', ' + b + ') = 1 (서로소 충족)';
+          coprimeEl.className = 'mt-1 text-xs font-semibold text-emerald-600';
+        } else {
+          coprimeEl.textContent = 'gcd(' + a + ', ' + b + ') = ' + g + ' (서로소 아님)';
+          coprimeEl.className = 'mt-1 text-xs font-semibold text-amber-600';
+        }
+
+        const pSet = new Set([
+          ...distinctPrimeFactors(a),
+          ...distinctPrimeFactors(b),
+          ...distinctPrimeFactors(c)
+        ]);
+        const sortedPrimes = Array.from(pSet).sort((x, y) => x - y);
+        const rad = sortedPrimes.reduce((acc, p) => acc * p, 1);
+
+        document.getElementById('resRad').textContent = rad.toLocaleString();
+        document.getElementById('resFactors').textContent =
+          sortedPrimes.length > 0 ? '소인수: ' + sortedPrimes.join(' × ') : '소인수 없음';
+
+        const bound = Math.pow(rad, 1 + eps);
+        document.getElementById('resBound').textContent = bound.toFixed(2);
+
+        const q = rad > 1 ? (Math.log(c) / Math.log(rad)) : 0;
+        document.getElementById('resQuality').textContent =
+          rad > 1 ? '품질 지수 q ≈ ' + q.toFixed(3) : '품질 지수 계산 불가';
+
+        const card = document.getElementById('resVerdictCard');
+        const verdict = document.getElementById('resVerdict');
+        const desc = document.getElementById('resVerdictDesc');
+
+        if (!isCoprime) {
+          card.className = 'rounded-xl p-3.5 border bg-amber-50 border-amber-200';
+          verdict.className = 'mt-1 text-base font-bold text-amber-800';
+          verdict.textContent = '조건 미충족 (서로소 필요)';
+          desc.className = 'mt-1 text-xs text-amber-700';
+          desc.textContent = 'a와 b의 최대공약수가 1이 되도록 값을 조정해 보세요.';
+        } else if (c > bound) {
+          card.className = 'rounded-xl p-3.5 border bg-emerald-50 border-emerald-200';
+          verdict.className = 'mt-1 text-base font-bold text-emerald-800';
+          verdict.textContent = '성립! (희귀 예외 후보)';
+          desc.className = 'mt-1 text-xs text-emerald-700';
+          desc.textContent = 'c가 기준값보다 큽니다. ABC 추측은 이런 쌍이 유한개뿐임을 뜻합니다.';
+        } else {
+          card.className = 'rounded-xl p-3.5 border bg-slate-100 border-slate-200';
+          verdict.className = 'mt-1 text-base font-bold text-slate-800';
+          verdict.textContent = '일반적 경우 (c ≤ 기준값)';
+          desc.className = 'mt-1 text-xs text-slate-600';
+          desc.textContent = '대부분의 서로소 쌍은 c가 rad(abc)^(1+ε) 이하에 머무릅니다.';
+        }
+      }
+
+      document.getElementById('inputA').addEventListener('input', updateABC);
+      document.getElementById('inputB').addEventListener('input', updateABC);
+      document.getElementById('epsilonSlider').addEventListener('input', updateABC);
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.getElementById('inputA').value = this.dataset.a;
+          document.getElementById('inputB').value = this.dataset.b;
+          updateABC();
+        });
+      });
+
+      // 3. Filterable Timeline
+      const timelineData = [
+        {
+          date: '2026년 10월 6일',
+          org: 'openai',
+          badge: 'OpenAI',
+          title: '수학 연구 논문 722편 GitHub 공개',
+          desc: '기존 수학 벤치마크의 한계를 넘어 사내 AI 모델로 미해결 수학 문제에 도전한 성과 722편을 공개했습니다.'
+        },
+        {
+          date: '2026년 11월 20일',
+          org: 'anthropic',
+          badge: 'Anthropic',
+          title: '레벤트 알포게, 리만 가설·일반화 리만 가설 증명 발표',
+          desc: '클로드(Claude)와 함께 증명했다고 발표하며 형식 검증 언어 린(Lean) 코드 1,700만 줄을 공개했습니다.'
+        },
+        {
+          date: '2026년 11월 하순',
+          org: 'openai',
+          badge: 'OpenAI',
+          title: '57년 묵은 행렬 곱셈 계산량 난제(지수 9/4) 논문 공개',
+          desc: '텐서에 유클리드 기하학을 응용하는 기법을 활용해 정사각행렬 2개 곱셈 지수가 정확히 4분의 9임을 증명했다고 밝혔습니다.'
+        },
+        {
+          date: '2026년 12월 7일',
+          org: 'anthropic',
+          badge: 'Anthropic',
+          title: '클로드 미공개 모델 기반 ABC·보이타 추측 증명 발표',
+          desc: '알포게와 익명 동료가 Lean 명제 파일 41개를 우선 공개했으며 증명 본문은 추후 공개할 예정이라고 밝혔습니다.'
+        },
+        {
+          date: '2026년 12월 12일',
+          org: 'openai',
+          badge: 'OpenAI',
+          title: 'ABC 추측·확장 리만 가설·초월수 논문 12편 공개',
+          desc: 'IUT 이론과 독립된 ABC 추측 증명 및 섀뉴얼 추측을 통한 e+π, π^e 등 초월수 주장을 GitHub에 갱신했습니다.'
+        },
+        {
+          date: '2026년 12월 12일',
+          org: 'anthropic',
+          badge: 'MIT 검증',
+          title: '앤드루 서덜랜드 교수, Claude Code로 Lean 코드 독자 검증',
+          desc: 'ABC 추측 및 확장 리만 가설 증명은 검사를 통과했으나 4항 확장 일부는 미통과했으며, 명제 일치 여부는 별도 확인이 필요하다고 짚었습니다.'
+        }
+      ];
+
+      function renderTimeline(filter) {
+        const container = document.getElementById('timelineContainer');
+        const items = filter === 'all' ? timelineData : timelineData.filter((d) => d.org === filter);
+        container.innerHTML = items.map((item) => {
+          const badgeClass = item.org === 'openai'
+            ? 'bg-blue-100 text-blue-800'
+            : 'bg-purple-100 text-purple-800';
+          return `
+            <div class="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="sm:w-36 shrink-0">
+                <span class="text-xs font-semibold text-slate-500 block">${item.date}</span>
+                <span class="inline-block mt-1 px-2 py-0.5 text-[11px] font-bold rounded ${badgeClass}">${item.badge}</span>
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">${item.title}</h3>
+                <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">${item.desc}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.remove('filter-btn-active');
+            b.classList.add('bg-white', 'text-slate-700');
+          });
+          this.classList.add('filter-btn-active');
+          this.classList.remove('bg-white', 'text-slate-700');
+          renderTimeline(this.dataset.filter);
+        });
+      });
+
+      // 4. Curriculum & Inquiry Tabs
+      const tabDetails = {
+        transcendental: `
+          <div class="space-y-2.5 bg-blue-50/60 p-4 rounded-xl border border-blue-100">
+            <p class="font-bold text-slate-900">고교 미적분 핵심 상수 <i>e</i>와 &pi;, 더하거나 곱하면 어떤 수일까?</p>
+            <p>고등학교에서 자연로그의 밑 <i>e</i>(&approx; 2.718)와 원주율 &pi;(&approx; 3.141)는 모두 무리수이자 초월수로 배웁니다. 하지만 <strong><i>e</i> + &pi;</strong>나 <strong><i>e</i>&pi;</strong>가 무리수인지조차 수학계에서는 오랫동안 미해결 문제였습니다(둘 중 적어도 하나는 무리수라는 사실만 알려져 있었죠).</p>
+            <p>이번에 오픈AI가 증명을 주장한 <strong>섀뉴얼 추측(Schanuel's conjecture)</strong>이 참이라면 <i>e</i>와 &pi; 사이에 정수 계수의 자명하지 않은 다항식 관계가 없게 되어, <i>e</i>+&pi;, <i>e</i>&minus;&pi;, <i>e</i>&pi;, &pi;<sup><i>e</i></sup>, <i>e</i><sup><i>e</i></sup>, &pi;<sup>&pi;</sup>가 모두 초월수임을 이끌어낼 수 있습니다.</p>
+          </div>
+        `,
+        numbertheory: `
+          <div class="space-y-2.5 bg-indigo-50/60 p-4 rounded-xl border border-indigo-100">
+            <p class="font-bold text-slate-900">덧셈(<i>a</i>+<i>b</i>=<i>c</i>)과 곱셈(소인수분해 rad(<i>abc</i>))의 다리</p>
+            <p>소인수분해는 중·고교 정수 성질의 기초입니다. 예를 들어 <i>a</i>=1, <i>b</i>=8, <i>c</i>=9를 보면 8=2<sup>3</sup>, 9=3<sup>2</sup>처럼 큰 거듭제곱수가 더해졌을 때 서로 다른 소인수의 곱 rad(1 &times; 8 &times; 9) = 2 &times; 3 = 6이 <i>c</i>=9보다 작아집니다.</p>
+            <p>이처럼 덧셈 구조(<i>a</i>+<i>b</i>=<i>c</i>)가 곱셈 구조(소인수의 거듭제곱)를 얼마나 제한하는지를 다룬 것이 ABC 추측이며, 이번에 오픈AI는 2012년 모치즈키 교수의 IUT 이론과는 독립적인 새 증명과 구체적 상한을 제시했다고 밝혔습니다.</p>
+          </div>
+        `,
+        inquiry: `
+          <div class="space-y-2.5 bg-emerald-50/60 p-4 rounded-xl border border-emerald-100">
+            <p class="font-bold text-slate-900">탐구 보고서 및 교실 토론 추천 질문</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>탐구 주제 1:</strong> 파이썬으로 <i>a</i>, <i>b</i> &le; 1000 범위에서 <i>c</i> &gt; rad(<i>abc</i>)를 만족하는 'abc-hit' 쌍을 직접 탐색하고, 품질 지수 <i>q</i> = ln(<i>c</i>) / ln(rad(<i>abc</i>)) 분포를 히스토그램으로 그려 보기</li>
+              <li><strong>탐구 주제 2:</strong> "컴퓨터(린·Lean)가 논리적 오류를 0%로 검증해 주더라도, 원래 수학 문제가 코드로 정확히 번역되었는지는 왜 인간 수학자가 확인해야 할까?"를 주제로 수학의 엄밀성과 형식 검증의 한계 정리하기</li>
+            </ul>
+          </div>
+        `
+      };
+
+      function renderTab(key) {
+        document.getElementById('tabContent').innerHTML = tabDetails[key];
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('tab-btn-active');
+            b.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          this.classList.add('tab-btn-active');
+          this.classList.remove('bg-slate-100', 'text-slate-700');
+          renderTab(this.dataset.tab);
+        });
+      });
+
+      // Initial renders
+      updateABC();
+      renderTimeline('all');
+      renderTab('transcendental');
+    })();
+  </script>
+</body>
+</html>
