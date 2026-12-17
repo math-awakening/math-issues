@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[수학·AI 이슈] 서울대 '아스트라 웨더', 최적 수송 이론으로 AI 기상예보 연산 1/10 절감</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-btn-active {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+    .filter-btn-active {
+      background-color: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+    .nav-pill-active {
+      background-color: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(2, 132, 199, 0.35);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-100 selection:text-sky-900">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+    <!-- Top Header -->
+    <header class="bg-gradient-to-br from-slate-900 via-sky-950 to-indigo-950 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/30">수학·AI 이슈 아카이브</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">2026-12-17 브리핑</span>
+        </div>
+        <!-- Page Switcher -->
+        <nav aria-label="페이지 이동" class="inline-flex rounded-xl bg-slate-950/50 p-1 border border-slate-700">
+          <button type="button" data-view="brief" class="view-nav-btn nav-pill-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            이슈 브리핑
+          </button>
+          <button type="button" data-view="deep" class="view-nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
+            고교 심층 탐구 &amp; 실험실
+          </button>
+        </nav>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+        구글급 AI 기상예보, 연산 비용은 10분의 1로! <br class="hidden sm:inline" />
+        서울대 '아스트라 웨더'와 최적 수송 이론
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+        수리과학의 '최적 수송 이론'을 AI 어텐션 구조에 접목한 '칸토로비치 어텐션'으로 전 세계 15일 날씨를 가볍고 정확하게 예측한 국내 연구 성과를 살펴봅니다.
+      </p>
+    </header>
+
+    <!-- VIEW 1: BRIEF OVERVIEW -->
+    <main id="view-brief" class="space-y-6">
+      <!-- Priority 1: Top Source & Verification Block -->
+      <section aria-label="참고 원문 및 검증 링크" class="bg-white border-2 border-sky-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center gap-2 pb-3 border-b border-slate-100">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-sky-600 text-white text-xs font-bold">1</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">참고 원문 및 검증 링크</h2>
+        </div>
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-slate-50 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-slate-500 uppercase">원문 제목</p>
+            <p class="mt-1 font-semibold text-slate-900">'구글급' 성능에 비용은 10분의 1…AI모델로 한반도 폭우 예측</p>
+            <p class="mt-2 text-xs text-slate-500">
+              보조 참고:
+              <a href="https://www.ytn.co.kr/_ln/0105_202612161629573599" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline hover:text-sky-900">YTN</a> ·
+              <a href="https://mobile.newsis.com/view/NISX20261216_0003910907" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline hover:text-sky-900">뉴시스</a>
+            </p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-slate-500 uppercase">매체 · 기자 · 발표일</p>
+            <p class="mt-1 font-medium text-slate-800">연합뉴스 (박건희 기자)<br />2026년 12월 16일</p>
+            <p class="mt-1 text-xs text-slate-500">과기정통부·한국연구재단 발표 (서울대 홍영준 교수팀)</p>
+          </div>
+          <div class="bg-sky-50 rounded-xl p-3.5 flex flex-col justify-between">
+            <p class="text-xs font-semibold text-sky-700 uppercase">원문 바로가기</p>
+            <a href="https://www.yna.co.kr/view/AKR20261216065900017" target="_blank" rel="noopener noreferrer"
+               class="mt-1.5 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs sm:text-sm transition">
+              기사 원문 클릭하기 ↗
+            </a>
+            <p class="mt-1.5 text-[11px] text-sky-800 break-all">https://www.yna.co.kr/view/AKR20261216065900017</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Core Summary + Chart -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-6 bg-sky-600 rounded-full inline-block"></span>
+            핵심 이슈 3분 요약
+          </h2>
+          <div class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <p>
+              <strong>1. 국산 AI 기상예보 '아스트라 웨더(Astra Weather)' 공개:</strong> 12월 16일 과학기술정보통신부와 한국연구재단은 서울대학교 수리과학부 홍영준 교수 연구팀이 개발한 전 지구 확률예보 모델 아스트라 웨더를 발표했습니다. 11월에는 구글 리서치의 공개 기상예측 평가 체계 <strong>'웨더벤치2(WeatherBench 2)'</strong>에도 공식 등재되었습니다.
+            </p>
+            <p>
+              <strong>2. 수학 '최적 수송 이론'으로 연산 90% 절감:</strong> 기존 AI는 멀리 떨어진 지역의 기상 영향까지 모두 연결하면 계산량이 폭발하고, 받는 쪽만 고르면 일부 지역 정보가 누락되는 한계가 있었습니다. 연구팀은 물자를 최소 비용으로 옮기는 수학 이론(최적 수송 이론)을 응용해 정보를 <strong>받는 쪽과 보내는 쪽 모두</strong> 선택하는 <strong>'칸토로비치 어텐션'</strong>을 개발했습니다.
+            </p>
+            <p>
+              <strong>3. 구글 딥마인드 '젠캐스트'와 대등한 성능:</strong> 위·경도 <strong>0.25도(적도 기준 약 28km)</strong> 격자로 지구 전체의 최장 <strong>15일</strong> 날씨를 <strong>6시간 단위</strong>로 예측하며, 주요 기상변수 5종 평가에서 구글 딥마인드 '젠캐스트(GenCast)'와 대등한 성능을 보이면서 학습 연산자원은 <strong>10분의 1</strong>만 사용했습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">학습 연산자원 상대 비교 &amp; 모델 제원</h3>
+            <p class="text-xs text-slate-500 mt-1">주요 기상변수 5종 대등 성능 기준 (젠캐스트 대비 1/10 수준)</p>
+          </div>
+          <div class="relative h-56 my-3">
+            <canvas id="computeChart"></canvas>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="bg-sky-50 rounded-lg p-2">
+              <p class="font-bold text-sky-700 text-sm sm:text-base">0.25&deg;</p>
+              <p class="text-slate-600">격자 (약 28km)</p>
+            </div>
+            <div class="bg-indigo-50 rounded-lg p-2">
+              <p class="font-bold text-indigo-700 text-sm sm:text-base">15일 / 6시간</p>
+              <p class="text-slate-600">최장 예보 단위</p>
+            </div>
+            <div class="bg-emerald-50 rounded-lg p-2">
+              <p class="font-bold text-emerald-700 text-sm sm:text-base">1/10 비용</p>
+              <p class="text-slate-600">서버 1대 수준</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Callout Banner to Deep-Dive Page -->
+      <section class="bg-gradient-to-r from-sky-600 to-indigo-600 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold">고등학생 눈높이 심층 해설 + 최적 수송 실험실</span>
+          <h2 class="text-lg sm:text-xl font-bold">최적 수송 이론과 칸토로비치 어텐션, 원리가 궁금하다면?</h2>
+          <p class="text-xs sm:text-sm text-sky-100">
+            택배·물자 운송비 최소화 비유로 풀어낸 상세 해설과 직접 연결 비용을 줄여보는 인터랙티브 실험실을 별도 페이지에 담았습니다.
+          </p>
+        </div>
+        <button type="button" data-view="deep" class="go-deep-btn shrink-0 px-5 py-3 rounded-xl bg-white text-sky-700 hover:bg-sky-50 font-bold text-sm shadow transition">
+          고교 심층 탐구 &amp; 실험실 열기 →
+        </button>
+      </section>
+
+      <!-- Section 3: Attention Mechanism Comparison (Dynamic to Topic) -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">기상 AI의 정보 교환 방식 비교</h2>
+            <p class="text-xs text-slate-500 mt-0.5">방식을 선택해 계산 부담과 정보 누락 차이를 확인해 보세요.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn filter-btn-active px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 transition">전체 비교</button>
+            <button type="button" data-filter="legacy" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">기존 방식</button>
+            <button type="button" data-filter="kantorovich" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">칸토로비치 어텐션</button>
+          </div>
+        </div>
+        <div id="methodContainer" class="space-y-3"></div>
+      </section>
+
+      <!-- Section 4: High School Curriculum & Inquiry Tabs -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">고등학생을 위한 교과 연계 &amp; 탐구 가이드</h2>
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <button type="button" data-tab="prob" class="tab-btn tab-btn-active px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition">① 확률과 통계 · 확률예보</button>
+          <button type="button" data-tab="opt" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">② 행렬 · 최적화 비용</button>
+          <button type="button" data-tab="inquiry" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">③ 세특 · 토론 탐구 주제</button>
+        </div>
+        <div id="tabContent" class="text-sm sm:text-base text-slate-700 leading-relaxed"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: HIGH SCHOOL DEEP-DIVE & INTERACTIVE LAB -->
+    <section id="view-deep" class="hidden space-y-6">
+      <!-- Top Back Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+        <button type="button" data-view="brief" class="back-brief-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition">
+          ← 이슈 브리핑으로 돌아가기
+        </button>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium">고등학생 눈높이 개념 해설 &amp; 최적 수송 실험실</p>
+      </div>
+
+      <!-- Deep-Dive Explanations -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 text-xs font-bold">개념 1 · 최적 수송 이론</span>
+          <h3 class="text-lg font-bold text-slate-900">물자 운반 문제가 왜 기상 AI에 쓰일까?</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            <strong>최적 수송 이론(Optimal Transport)</strong>은 여러 창고에 쌓인 물자를 여러 상점으로 옮길 때, <strong>전체 운송 비용을 최소로 만드는 배분 계획</strong>을 찾는 수학 이론입니다. 소련의 수학자 레오니트 칸토로비치가 정립해 노벨 경제학상(1975)까지 받았습니다.
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3 text-xs text-slate-700 space-y-1">
+            <p class="font-semibold text-slate-900">AI와의 연결고리:</p>
+            <p>지구를 0.25도 격자로 쪼개면 수십만 개의 구역이 생깁니다. '물자' 대신 <strong>기상 정보</strong>를 필요한 구역으로 가장 적은 연산 비용으로 전달하도록 설계한 것이 핵심입니다.</p>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">개념 2 · 칸토로비치 어텐션</span>
+          <h3 class="text-lg font-bold text-slate-900">양방향 선택이 연산을 1/10로 줄인 비결</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            기상 AI에서 <i>N</i>개의 구역이 서로 모두 대화하려면 <i>N</i><sup>2</sup>번의 계산이 필요합니다. 반면 기존 어텐션처럼 정보를 <strong>받는 구역만</strong> 상대를 고르면, 아무에게도 선택받지 못한 구역의 기상 신호가 통째로 빠질 수 있습니다.
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3 text-xs text-slate-700 space-y-1">
+            <p class="font-semibold text-slate-900">해결 원리:</p>
+            <p>칸토로비치 어텐션은 <strong>정보를 받는 쪽과 보내는 쪽이 모두 상대를 선택</strong>(균형 제약)하게 하여, 모든 구역이 참여하면서도 꼭 필요한 연결만 남겨 연산량을 크게 줄입니다.</p>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">개념 3 · 확률예보</span>
+          <h3 class="text-lg font-bold text-slate-900">"비 온다" 대신 "폭우 확률"을 계산하다</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            대기는 초기 조건이 조금만 달라도 결과가 크게 달라지는 카오스적 성질을 가집니다. 따라서 단 하나의 예측값만 내놓는 대신, 여러 전개 양상을 함께 계산하는 <strong>확률예보(Probabilistic Forecast)</strong>가 폭우·태풍 대비에 훨씬 유리합니다.
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3 text-xs text-slate-700 space-y-1">
+            <p class="font-semibold text-slate-900">기대 효과:</p>
+            <p>연산 비용이 10분의 1로 줄어든 덕분에, 서버 한 대로도 다양한 기상 시나리오를 빠르게 계산해 한반도 집중호우 예측 정확도를 높이는 연구로 이어갈 수 있습니다.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Optimal Transport Simulator -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-sky-200 space-y-5">
+        <div>
+          <span class="text-xs font-semibold text-sky-600 uppercase tracking-wider">고교 수학 인터랙티브 실험실</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">기상 정보 '최적 수송' 비용 최소화 시뮬레이터</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            3개 관측 구역(좌)에서 3개 예보 구역(우)으로 기상 정보(총량 100)를 전달할 때, <strong>모든 구역을 다 연결(9개 경로)</strong>하는 방식과 <strong>최적 수송</strong>의 총 전달 비용을 비교해 보세요.
+          </p>
+        </div>
+
+        <!-- Scenario Presets -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 mr-1">기상 시나리오 선택:</span>
+          <button type="button" data-preset="balanced" class="ot-preset-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-sky-100 text-sky-800 hover:bg-sky-200 transition">균형 분포 (기본)</button>
+          <button type="button" data-preset="typhoon" class="ot-preset-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-800 hover:bg-sky-100 transition">남해안 태풍 북상</button>
+          <button type="button" data-preset="cold" class="ot-preset-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 text-slate-800 hover:bg-sky-100 transition">북서풍 한파 남하</button>
+        </div>
+
+        <!-- Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div class="space-y-3">
+            <p class="text-xs font-bold text-slate-700">출발 구역 기상 정보량 (자동으로 합계 100 맞춤)</p>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span>① 북서쪽 (시베리아·만주)</span>
+                <span id="src1Val" class="font-bold text-sky-700">34</span>
+              </div>
+              <input id="src1Slider" type="range" min="10" max="70" value="34" class="w-full accent-sky-600 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span>② 남서쪽 (동중국해)</span>
+                <span id="src2Val" class="font-bold text-sky-700">33</span>
+              </div>
+              <input id="src2Slider" type="range" min="10" max="70" value="33" class="w-full accent-sky-600 cursor-pointer" />
+            </div>
+            <div class="flex justify-between text-xs text-slate-600 bg-white px-3 py-2 rounded-lg border border-slate-200">
+              <span>③ 동쪽 (북태평양·동해) — 나머지 자동 배정</span>
+              <span id="src3Val" class="font-bold text-indigo-700">33</span>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <p class="text-xs font-bold text-slate-700">원거리 통신 페널티 (거리 가중치)</p>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span>인접 구역 대비 원거리 이동 비용 배율</span>
+                <span id="distVal" class="font-bold text-indigo-700">3.0배</span>
+              </div>
+              <input id="distSlider" type="range" min="1.5" max="5.0" step="0.5" value="3.0" class="w-full accent-indigo-600 cursor-pointer" />
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="bg-white rounded-xl p-3 border border-slate-200">
+                <p class="text-[11px] text-slate-500">전체 균등 연결 (All-to-All)</p>
+                <p id="naiveCostVal" class="text-lg font-bold text-slate-700 mt-0.5">-</p>
+                <p class="text-[11px] text-slate-400">9개 경로 모두 사용</p>
+              </div>
+              <div class="bg-emerald-50 rounded-xl p-3 border border-emerald-200">
+                <p class="text-[11px] text-emerald-700 font-semibold">최적 수송 (Optimal Transport)</p>
+                <p id="otCostVal" class="text-lg font-bold text-emerald-800 mt-0.5">-</p>
+                <p id="savingVal" class="text-[11px] text-emerald-700 font-semibold">절감률 계산 중</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG Flow Visualization -->
+        <div class="bg-slate-900 rounded-xl p-4 text-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs text-slate-300">
+            <span>최적 수송 연결 경로 시각화 (선이 굵을수록 전달 정보량이 큼)</span>
+            <span id="activeLinksCount" class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-semibold">활성 연결: -개 / 9개</span>
+          </div>
+          <svg id="otSvg" viewBox="0 0 640 220" class="w-full h-auto max-h-60" role="img" aria-label="최적 수송 연결 경로 다이어그램"></svg>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      // 0. View Switcher (Brief <-> Deep-Dive)
+      const viewBrief = document.getElementById('view-brief');
+      const viewDeep = document.getElementById('view-deep');
+      const navButtons = document.querySelectorAll('.view-nav-btn');
+
+      function switchView(target) {
+        if (target === 'deep') {
+          viewBrief.classList.add('hidden');
+          viewDeep.classList.remove('hidden');
+        } else {
+          viewDeep.classList.add('hidden');
+          viewBrief.classList.remove('hidden');
+        }
+        navButtons.forEach((btn) => {
+          if (btn.dataset.view === target) {
+            btn.classList.add('nav-pill-active');
+            btn.classList.remove('text-slate-300');
+          } else {
+            btn.classList.remove('nav-pill-active');
+            btn.classList.add('text-slate-300');
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-view]').forEach((el) => {
+        el.addEventListener('click', function () {
+          switchView(this.dataset.view);
+        });
+      });
+
+      // 1. Chart.js: Compute Efficiency Comparison (GenCast vs Astra Weather)
+      const ctx = document.getElementById('computeChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['구글 딥마인드 젠캐스트', '서울대 아스트라 웨더'],
+          datasets: [{
+            label: '상대 학습 연산자원 (%)',
+            data: [100, 10],
+            backgroundColor: ['#94a3b8', '#0284c7'],
+            borderRadius: 8,
+            barThickness: 44
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  return '상대 연산자원: ' + context.parsed.x + '%';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 110,
+              ticks: {
+                callback: function (v) { return v + '%'; }
+              }
+            }
+          }
+        }
+      });
+
+      // 2. Filterable Method Comparison
+      const methodData = [
+        {
+          type: 'legacy',
+          badge: '기존 전체 연결',
+          title: '모든 지점을 일일이 연결하는 방식',
+          desc: '멀리 떨어진 기상 현상까지 빠짐없이 반영할 수 있지만, 구역 수가 늘어나면 계산량이 제곱(N²)으로 커져 막대한 GPU 자원이 필요합니다.'
+        },
+        {
+          type: 'legacy',
+          badge: '기존 단방향 어텐션',
+          title: '정보를 받는 구역만 상대를 선택하는 방식',
+          desc: '계산량은 줄일 수 있지만, 어떤 구역으로부터도 선택받지 못한 지역의 중요한 기상 정보가 누락될 위험이 있습니다.'
+        },
+        {
+          type: 'kantorovich',
+          badge: '칸토로비치 어텐션',
+          title: '받는 쪽과 보내는 쪽 모두 선택하는 최적 수송 방식',
+          desc: '모든 구역이 정보 교환에 참여해 누락을 막으면서도 꼭 필요한 연결만 효율적으로 맺어, 젠캐스트와 대등한 성능에 연산자원을 10분의 1로 줄였습니다.'
+        }
+      ];
+
+      function renderMethods(filter) {
+        const container = document.getElementById('methodContainer');
+        const items = filter === 'all' ? methodData : methodData.filter((d) => d.type === filter);
+        container.innerHTML = items.map((item) => {
+          const badgeClass = item.type === 'kantorovich'
+            ? 'bg-sky-100 text-sky-800'
+            : 'bg-slate-200 text-slate-700';
+          return `
+            <div class="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="sm:w-36 shrink-0">
+                <span class="inline-block px-2.5 py-1 text-[11px] font-bold rounded ${badgeClass}">${item.badge}</span>
+              </div>
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">${item.title}</h3>
+                <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">${item.desc}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.remove('filter-btn-active');
+            b.classList.add('bg-white', 'text-slate-700');
+          });
+          this.classList.add('filter-btn-active');
+          this.classList.remove('bg-white', 'text-slate-700');
+          renderMethods(this.dataset.filter);
+        });
+      });
+
+      // 3. Curriculum & Inquiry Tabs
+      const tabDetails = {
+        prob: `
+          <div class="space-y-2.5 bg-sky-50/70 p-4 rounded-xl border border-sky-100">
+            <p class="font-bold text-slate-900">하나의 답 대신 '분포'를 예측하는 확률예보</p>
+            <p>고등학교 「확률과 통계」에서 배우는 확률분포처럼, 아스트라 웨더는 내일 강수량을 단일 수치로만 찍지 않고 다양한 기상 전개 양상과 <strong>폭우 발생 확률</strong>을 함께 추정합니다.</p>
+            <p>또한 최적 수송 이론 자체가 두 확률분포 사이의 거리를 재고 한 분포를 다른 분포로 가장 싸게 변형하는 수학적 도구로 현대 AI에서 널리 쓰입니다.</p>
+          </div>
+        `,
+        opt: `
+          <div class="space-y-2.5 bg-indigo-50/60 p-4 rounded-xl border border-indigo-100">
+            <p class="font-bold text-slate-900">행렬과 가중 합으로 푸는 수송 비용 최소화</p>
+            <p>출발지 <i>i</i>에서 도착지 <i>j</i>로 보내는 정보량을 행렬 <i>P</i><sub><i>ij</i></sub>, 이동 비용을 <i>C</i><sub><i>ij</i></sub>라 하면 전체 비용은 &Sigma; <i>C</i><sub><i>ij</i></sub><i>P</i><sub><i>ij</i></sub>가 됩니다. 각 행의 합(보내는 총량)과 각 열의 합(받는 총량)을 맞추면서 이 합을 최소화하는 문제가 바로 칸토로비치 최적 수송 문제입니다.</p>
+          </div>
+        `,
+        inquiry: `
+          <div class="space-y-2.5 bg-emerald-50/60 p-4 rounded-xl border border-emerald-100">
+            <p class="font-bold text-slate-900">탐구 보고서 및 교실 토론 추천 질문</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>탐구 주제 1:</strong> 우리 학교 급식실·물류창고 배분 문제를 3&times;3 수송 행렬로 세우고, 단순 균등 배분과 최소 비용 배분의 비용 차이를 직접 계산해 보기</li>
+              <li><strong>탐구 주제 2:</strong> "더 큰 GPU를 많이 꽂는 경쟁 대신, 수학적 구조 개선으로 연산을 1/10로 줄이는 연구가 AI 산업과 환경(전력 소모)에 어떤 의미를 가질까?" 토론하기</li>
+            </ul>
+          </div>
+        `
+      };
+
+      function renderTab(key) {
+        document.getElementById('tabContent').innerHTML = tabDetails[key];
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('tab-btn-active');
+            b.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          this.classList.add('tab-btn-active');
+          this.classList.remove('bg-slate-100', 'text-slate-700');
+          renderTab(this.dataset.tab);
+        });
+      });
+
+      // 4. Interactive Optimal Transport Simulator (3x3 Northwest-Corner / Min-Cost Greedy)
+      const src1Slider = document.getElementById('src1Slider');
+      const src2Slider = document.getElementById('src2Slider');
+      const distSlider = document.getElementById('distSlider');
+
+      const sourceNames = ['북서쪽 (시베리아)', '남서쪽 (동중국해)', '동쪽 (북태평양)'];
+      const targetNames = ['수도권·강원', '충청·호남', '영남·제주'];
+      const targetDemand = [34, 33, 33]; // sum = 100
+
+      function updateOT() {
+        let s1 = parseInt(src1Slider.value, 10);
+        let s2 = parseInt(src2Slider.value, 10);
+        if (s1 + s2 > 90) {
+          s2 = 90 - s1;
+          src2Slider.value = s2;
+        }
+        const s3 = 100 - s1 - s2;
+        const supply = [s1, s2, s3];
+
+        document.getElementById('src1Val').textContent = s1;
+        document.getElementById('src2Val').textContent = s2;
+        document.getElementById('src3Val').textContent = s3;
+
+        const mult = parseFloat(distSlider.value);
+        document.getElementById('distVal').textContent = mult.toFixed(1) + '배';
+
+        // Cost matrix: diagonal/adjacent = 1, medium = (1+mult)/2, far = mult
+        const costMatrix = [
+          [1.0, (1.0 + mult) / 2, mult],
+          [(1.0 + mult) / 2, 1.0, (1.0 + mult) / 2],
+          [mult, (1.0 + mult) / 2, 1.0]
+        ];
+
+        // Naive all-to-all equal split: each supply sends supply[i]/3 to each target
+        let naiveCost = 0;
+        for (let i = 0; i < 3; i++) {
+          for (let j = 0; j < 3; j++) {
+            naiveCost += (supply[i] / 3) * costMatrix[i][j];
+          }
+        }
+
+        // Optimal transport via Matrix-Minima greedy heuristic (exact for small 3x3 diagonal costs)
+        const remS = supply.slice();
+        const remD = targetDemand.slice();
+        const flow = [
+          [0, 0, 0],
+          [0, 0, 0],
+          [0, 0, 0]
+        ];
+        const pairs = [];
+        for (let i = 0; i < 3; i++) {
+          for (let j = 0; j < 3; j++) {
+            pairs.push({ i, j, c: costMatrix[i][j] });
+          }
+        }
+        pairs.sort((a, b) => a.c - b.c);
+
+        let otCost = 0;
+        let activeCount = 0;
+        for (const p of pairs) {
+          const amt = Math.min(remS[p.i], remD[p.j]);
+          if (amt > 0) {
+            flow[p.i][p.j] = amt;
+            remS[p.i] -= amt;
+            remD[p.j] -= amt;
+            otCost += amt * p.c;
+            activeCount++;
+          }
+        }
+
+        const savingPct = naiveCost > 0 ? ((naiveCost - otCost) / naiveCost) * 100 : 0;
+        document.getElementById('naiveCostVal').textContent = naiveCost.toFixed(1);
+        document.getElementById('otCostVal').textContent = otCost.toFixed(1);
+        document.getElementById('savingVal').textContent = '전달 비용 ' + savingPct.toFixed(1) + '% 절감';
+        document.getElementById('activeLinksCount').textContent = '활성 연결: ' + activeCount + '개 / 9개';
+
+        // Render SVG
+        const svg = document.getElementById('otSvg');
+        const yCoords = [44, 110, 176];
+        let html = '';
+
+        // Draw inactive faint lines first
+        for (let i = 0; i < 3; i++) {
+          for (let j = 0; j < 3; j++) {
+            if (flow[i][j] === 0) {
+              html += `<line x1="165" y1="${yCoords[i]}" x2="475" y2="${yCoords[j]}" stroke="#334155" stroke-width="1" stroke-dasharray="4 4" opacity="0.5" />`;
+            }
+          }
+        }
+
+        // Draw active optimal transport lines
+        for (let i = 0; i < 3; i++) {
+          for (let j = 0; j < 3; j++) {
+            const amt = flow[i][j];
+            if (amt > 0) {
+              const strokeW = Math.max(2, (amt / 50) * 10);
+              const midX = 320;
+              const midY = (yCoords[i] + yCoords[j]) / 2;
+              html += `<line x1="165" y1="${yCoords[i]}" x2="475" y2="${yCoords[j]}" stroke="#38bdf8" stroke-width="${strokeW.toFixed(1)}" stroke-linecap="round" opacity="0.9" />`;
+              html += `<rect x="${midX - 18}" y="${midY - 10}" width="36" height="20" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1" />`;
+              html += `<text x="${midX}" y="${midY + 4}" text-anchor="middle" fill="#e0f2fe" font-size="11" font-weight="bold">${amt}</text>`;
+            }
+          }
+        }
+
+        // Draw source & target nodes
+        for (let i = 0; i < 3; i++) {
+          html += `<rect x="16" y="${yCoords[i] - 20}" width="150" height="40" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />`;
+          html += `<text x="91" y="${yCoords[i] - 2}" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600">${sourceNames[i]}</text>`;
+          html += `<text x="91" y="${yCoords[i] + 13}" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">정보량 ${supply[i]}</text>`;
+
+          html += `<rect x="474" y="${yCoords[i] - 20}" width="150" height="40" rx="10" fill="#1e293b" stroke="#818cf8" stroke-width="1.5" />`;
+          html += `<text x="549" y="${yCoords[i] - 2}" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600">${targetNames[i]}</text>`;
+          html += `<text x="549" y="${yCoords[i] + 13}" text-anchor="middle" fill="#a5b4fc" font-size="11" font-weight="bold">필요량 ${targetDemand[i]}</text>`;
+        }
+
+        svg.innerHTML = html;
+      }
+
+      src1Slider.addEventListener('input', updateOT);
+      src2Slider.addEventListener('input', updateOT);
+      distSlider.addEventListener('input', updateOT);
+
+      document.querySelectorAll('.ot-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const p = this.dataset.preset;
+          if (p === 'balanced') {
+            src1Slider.value = 34;
+            src2Slider.value = 33;
+          } else if (p === 'typhoon') {
+            src1Slider.value = 15;
+            src2Slider.value = 65;
+          } else if (p === 'cold') {
+            src1Slider.value = 65;
+            src2Slider.value = 15;
+          }
+          updateOT();
+        });
+      });
+
+      // Initial renders
+      renderMethods('all');
+      renderTab('prob');
+      updateOT();
+    })();
+  </script>
+</body>
+</html>
