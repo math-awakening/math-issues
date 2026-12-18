@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[수학·AI 이슈] 사이언스誌 2026 '올해의 혁신', 수학을 바꾸는 인공지능</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-btn-active {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+    .filter-btn-active {
+      background-color: #7c3aed;
+      color: #ffffff;
+      border-color: #7c3aed;
+    }
+    .nav-pill-active {
+      background-color: #7c3aed;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(124, 58, 237, 0.35);
+    }
+    .proof-btn-active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-violet-100 selection:text-violet-900">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+    <!-- Top Header -->
+    <header class="bg-gradient-to-br from-slate-900 via-violet-950 to-indigo-950 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-violet-500/20 text-violet-200 border border-violet-400/30">수학·AI 이슈 아카이브</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">2026-12-18 브리핑</span>
+        </div>
+        <!-- Page Switcher -->
+        <nav aria-label="페이지 이동" class="inline-flex rounded-xl bg-slate-950/50 p-1 border border-slate-700">
+          <button type="button" data-view="brief" class="view-nav-btn nav-pill-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            이슈 브리핑
+          </button>
+          <button type="button" data-view="deep" class="view-nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
+            고교 심층 탐구 &amp; 실험실
+          </button>
+        </nav>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+        사이언스誌 2026 '올해의 혁신'은 <br class="hidden sm:inline" />
+        "수학을 바꾸는 인공지능(AI)"
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+        기초 산술도 어려워하던 AI가 수학 난제에 도전하는 시대가 열렸습니다. 왜 하필 '수학'이 첫 무대가 되었는지, 그리고 '정답을 찾는 것'과 '이해하는 것'은 어떻게 다른지 살펴봅니다.
+      </p>
+    </header>
+
+    <!-- VIEW 1: BRIEF OVERVIEW -->
+    <main id="view-brief" class="space-y-6">
+      <!-- Priority 1: Top Source & Verification Block -->
+      <section aria-label="참고 원문 및 검증 링크" class="bg-white border-2 border-violet-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center gap-2 pb-3 border-b border-slate-100">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-violet-600 text-white text-xs font-bold">1</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">참고 원문 및 검증 링크</h2>
+        </div>
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-slate-50 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-slate-500 uppercase">원문 제목</p>
+            <p class="mt-1 font-semibold text-slate-900">[사이테크+] 사이언스誌 "'올해의 혁신'은 수학 바꾸는 인공지능"</p>
+            <p class="mt-2 text-xs text-slate-500">
+              보조 참고:
+              <a href="https://www.eurekalert.org/news-releases/1155717" target="_blank" rel="noopener noreferrer" class="text-violet-700 underline hover:text-violet-900">AAAS</a> ·
+              <a href="https://english.elpais.com/science-tech/2026-12-17/ai-that-turned-mathematics-upside-down-named-scientific-milestone-of-the-year.html" target="_blank" rel="noopener noreferrer" class="text-violet-700 underline hover:text-violet-900">EL PAÍS</a> ·
+              <a href="https://sciencemediacentre.es/en/science-has-chosen-impact-artificial-intelligence-mathematics-scientific-breakthrough-year" target="_blank" rel="noopener noreferrer" class="text-violet-700 underline hover:text-violet-900">SMC Spain</a>
+            </p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-slate-500 uppercase">매체 · 기자 · 보도일</p>
+            <p class="mt-1 font-medium text-slate-800">연합뉴스 (이주영 기자)<br />2026년 12월 18일 송고</p>
+            <p class="mt-1 text-xs text-slate-500">Science 2026 '올해의 혁신' (현지시간 17일 발표)</p>
+          </div>
+          <div class="bg-violet-50 rounded-xl p-3.5 flex flex-col justify-between">
+            <p class="text-xs font-semibold text-violet-700 uppercase">원문 바로가기</p>
+            <a href="https://www.yna.co.kr/view/AKR20261217191700009" target="_blank" rel="noopener noreferrer"
+               class="mt-1.5 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-semibold text-xs sm:text-sm transition">
+              기사 원문 클릭하기 ↗
+            </a>
+            <p class="mt-1.5 text-[11px] text-violet-800 break-all">https://www.yna.co.kr/view/AKR20261217191700009</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Core Summary + Chart -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-6 bg-violet-600 rounded-full inline-block"></span>
+            핵심 이슈 3분 요약
+          </h2>
+          <div class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <p>
+              <strong>1. 'AI가 가져온 수학의 변혁', 2026년 올해의 혁신 선정:</strong> 국제 학술지 <strong>사이언스(Science)</strong>는 17일(현지시간) 한 해 동안 과학계에서 가장 주목할 만한 성과로 AI가 일으킨 수학 연구의 패러다임 변화를 꼽았습니다. 기초적인 산술조차 틀리던 AI가 이제는 유명 미해결 난제의 해법을 제안하는 단계까지 도약했다는 평가입니다.
+            </p>
+            <p>
+              <strong>2. 왜 다른 과학보다 '수학'이 먼저였을까?</strong> 실험실 배양이나 임상시험, 망원경 관측이 필요한 분야와 달리, 수학은 증명의 참·거짓을 비교적 명확히 판별할 수 있습니다. 덕분에 AI가 대규모 시행착오를 반복하며 스스로 해답을 찾아가는 방식이 가장 먼저 폭발적인 성과를 냈습니다.
+            </p>
+            <p>
+              <strong>3. 남은 숙제는 '인간의 이해와 검증':</strong> AI가 내놓은 증명 상당수는 구조가 너무 복잡해 사람이 따라가기 어렵고, 독립적 검증을 완전히 마치지 못한 경우도 많습니다. 사이언스는 이번 선정이 과학의 본질인 <strong>'인간이 서로 이해하고 논의하며 공유하는 지식'</strong>의 가치를 다시 묻는 계기라고 강조했습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">2026년 AI 수학 추측 해결 사례</h3>
+            <p class="text-xs text-slate-500 mt-1">
+              2026년 5월 형식화된 OEIS 추측 <strong>492개</strong> 대상 성과
+              (<a href="https://en.wikipedia.org/wiki/List_of_mathematical_discoveries_made_with_artificial_intelligence" target="_blank" rel="noopener noreferrer" class="underline hover:text-violet-700">참고 목록</a>)
+            </p>
+          </div>
+          <div class="relative h-56 my-3">
+            <canvas id="oeisChart"></canvas>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-snug bg-slate-50 rounded-lg p-2.5 border border-slate-100">
+            ※ 각 팀의 결과는 492개 전체 문항 대비 개별 달성 수이며, 중복 해결 문항 여부는 별도 표기되지 않아 단순 합산하지 않았습니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- Callout Banner to Deep-Dive Page -->
+      <section class="bg-gradient-to-r from-violet-600 to-indigo-600 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold">고등학생 눈높이 개념 해설 + 비교 실험실</span>
+          <h2 class="text-lg sm:text-xl font-bold">'인간의 증명'과 'AI 형식 검증'은 실제로 어떻게 다를까?</h2>
+          <p class="text-xs sm:text-sm text-violet-100">
+            고교 필수 증명 3가지를 인간 설명과 컴퓨터 논리 단계로 나란히 비교해 보고, 탐색·검증 속도의 차이를 직접 실험해 보세요.
+          </p>
+        </div>
+        <button type="button" data-view="deep" class="go-deep-btn shrink-0 px-5 py-3 rounded-xl bg-white text-violet-700 hover:bg-violet-50 font-bold text-sm shadow transition">
+          고교 심층 탐구 &amp; 실험실 열기 →
+        </button>
+      </section>
+
+      <!-- Section 3: Perspectives Filter -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">수학계·과학계 리더들의 엇갈린 시선</h2>
+            <p class="text-xs text-slate-500 mt-0.5">관점 필터를 눌러 기대와 우려의 핵심 발언을 비교해 보세요.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn filter-btn-active px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 transition">전체 보기</button>
+            <button type="button" data-filter="shift" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">변혁 · 역할 전환</button>
+            <button type="button" data-filter="caution" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">신중 · 우려</button>
+          </div>
+        </div>
+        <div id="voicesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- Section 4: High School Curriculum & Inquiry Tabs -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">고등학생을 위한 교과 연계 &amp; 탐구 가이드</h2>
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <button type="button" data-tab="proof" class="tab-btn tab-btn-active px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition">① 공통수학 · 증명과 논리</button>
+          <button type="button" data-tab="algo" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">② 정보 · 탐색과 검증</button>
+          <button type="button" data-tab="inquiry" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">③ 세특 · 토론 탐구 주제</button>
+        </div>
+        <div id="tabContent" class="text-sm sm:text-base text-slate-700 leading-relaxed"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: HIGH SCHOOL DEEP-DIVE & INTERACTIVE LAB -->
+    <section id="view-deep" class="hidden space-y-6">
+      <!-- Top Back Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+        <button type="button" data-view="brief" class="back-brief-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition">
+          ← 이슈 브리핑으로 돌아가기
+        </button>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium">고등학생 눈높이 개념 해설 &amp; 증명·검증 실험실</p>
+      </div>
+
+      <!-- 3 Concept Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-violet-50 text-violet-700 text-xs font-bold">개념 1 · 검증의 명확성</span>
+          <h3 class="text-lg font-bold text-slate-900">왜 하필 수학이 먼저였을까?</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            신약 개발이나 천체 관측은 실제 실험과 긴 기다림이 필요합니다. 반면 수학은 공리와 논리 규칙만으로 <strong>맞다·틀리다를 즉시 검증</strong>할 수 있어, AI가 수없이 시도하고 고치며 실력을 키우기에 가장 유리한 무대였습니다.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">개념 2 · 창문 없는 헬리콥터</span>
+          <h3 class="text-lg font-bold text-slate-900">문제 해결 ≠ 수학의 발전</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            테런스 타오 교수는 AI를 <strong>"폭포까지 직진해 사진만 찍고 돌아오는 창문 없는 헬리콥터"</strong>에 비유했습니다. 목표 지점(정답)에는 도착했지만, 주변 풍경(새로운 개념과 연결고리)을 보지 못해 학문 자체를 넓히기 어렵다는 뜻입니다.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">개념 3 · 사회적 합의로서의 과학</span>
+          <h3 class="text-lg font-bold text-slate-900">인간이 이해해야 '지식'이 된다</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            홀든 소프 Science 편집장은 <strong>"코드 한 줄 한 줄을 공익에 기여하는 지식으로 바꿀 수 있는 인간"</strong>의 역할을 강조했습니다. 검증된 수식이라도 사람이 해석하고 토론해 다음 세대로 전달할 때 비로소 과학적 지식이 됩니다.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Lab A: Human Intuition vs Formal Logic Comparison -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-violet-200 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-violet-600 uppercase tracking-wider">인터랙티브 실험실 ①</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">'인간의 직관적 증명' vs '형식 검증 논리 단계'</h2>
+            <p class="text-sm text-slate-600 mt-1">고교 수학의 대표 명제 3가지를 골라, 사람이 읽는 설명과 컴퓨터 검증기(Lean 스타일 의사코드)가 요구하는 엄밀한 단계를 비교해 보세요.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-proof="odd" class="proof-btn proof-btn-active px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-slate-200 transition">명제 1: 홀수 + 홀수 = 짝수</button>
+          <button type="button" data-proof="sqrt2" class="proof-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">명제 2: &radic;2는 무리수</button>
+          <button type="button" data-proof="primes" class="proof-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">명제 3: 소수는 무한히 많다</button>
+        </div>
+
+        <div id="proofCompareBox" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Interactive Lab B: Search Effort vs Verification Cost (Conceptual) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">인터랙티브 실험실 ② (개념 모형)</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">왜 AI는 증명을 '찾기'보다 '검증'에 기대어 성장할까?</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              추론 단계 수(<i>n</i>)가 길어질 때, 가능한 후보 경로를 뒤지는 비용(단순 모형: 2<sup><i>n</i></sup>)과 완성된 증명을 한 줄씩 확인하는 비용(단순 모형: <i>n</i>)의 비대칭을 확인해 보세요.
+            </p>
+          </div>
+          <div class="sm:w-56 shrink-0 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <label for="stepSlider">증명 단계 수 (n)</label>
+              <span id="stepVal" class="text-indigo-700 font-bold">8단계</span>
+            </div>
+            <input id="stepSlider" type="range" min="3" max="16" value="8" class="w-full accent-indigo-600 cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+            <p class="text-xs text-rose-700 font-medium">단순 탐색 후보 수 (2<sup><i>n</i></sup>)</p>
+            <p id="searchCostVal" class="text-xl font-bold text-rose-800 mt-0.5">256</p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+            <p class="text-xs text-emerald-700 font-medium">논리 검증 단계 수 (<i>n</i>)</p>
+            <p id="verifyCostVal" class="text-xl font-bold text-emerald-800 mt-0.5">8</p>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3">
+            <p class="text-xs text-indigo-700 font-medium">탐색 ÷ 검증 배율</p>
+            <p id="ratioVal" class="text-xl font-bold text-indigo-800 mt-0.5">32.0배</p>
+          </div>
+        </div>
+
+        <div class="relative h-60">
+          <canvas id="asymmetryChart"></canvas>
+        </div>
+        <p class="text-[11px] text-slate-500">
+          ※ 실제 AI 연구의 실측 수치가 아니라, "찾는 과정은 기하급수적으로 어렵지만, 맞는지 확인하는 과정은 상대적으로 단순하다"는 수학 증명의 비대칭성을 보여주는 개념 시각화입니다.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      // 0. View Switcher (Brief <-> Deep-Dive)
+      const viewBrief = document.getElementById('view-brief');
+      const viewDeep = document.getElementById('view-deep');
+      const navButtons = document.querySelectorAll('.view-nav-btn');
+
+      function switchView(target) {
+        if (target === 'deep') {
+          viewBrief.classList.add('hidden');
+          viewDeep.classList.remove('hidden');
+        } else {
+          viewDeep.classList.add('hidden');
+          viewBrief.classList.remove('hidden');
+        }
+        navButtons.forEach((btn) => {
+          if (btn.dataset.view === target) {
+            btn.classList.add('nav-pill-active');
+            btn.classList.remove('text-slate-300');
+          } else {
+            btn.classList.remove('nav-pill-active');
+            btn.classList.add('text-slate-300');
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-view]').forEach((el) => {
+        el.addEventListener('click', function () {
+          switchView(this.dataset.view);
+        });
+      });
+
+      // 1. Chart.js: Verified 2026 OEIS 492 Conjectures Results
+      const oeisCtx = document.getElementById('oeisChart').getContext('2d');
+      new Chart(oeisCtx, {
+        type: 'bar',
+        data: {
+          labels: ['전체 형식화 추측', 'Epoch AI (LLM 다수)', 'Google DeepMind'],
+          datasets: [{
+            label: '문항 수',
+            data: [492, 147, 44],
+            backgroundColor: ['#cbd5e1', '#7c3aed', '#0ea5e9'],
+            borderRadius: 8,
+            barThickness: 36
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  const pct = ((context.parsed.x / 492) * 100).toFixed(1);
+                  return context.parsed.x + '개 (' + pct + '%)';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 520,
+              ticks: {
+                callback: function (v) { return v + '개'; }
+              }
+            }
+          }
+        }
+      });
+
+      // 2. Perspectives Filter Cards
+      const voicesData = [
+        {
+          type: 'shift',
+          badge: '변혁 · 역할 전환',
+          name: '홀든 소프 (Holden Thorp)',
+          role: 'Science 편집장',
+          quote: '"코드 한 줄 한 줄을 공익에 기여하는 지식으로 바꿀 수 있는 인간이 없다면 획기적인 성과도 별 의미가 없다."',
+          note: '과학은 본질적으로 사회적 활동이며 인간이 서로 이해하고 논의해야 지식이 됨을 강조했습니다.'
+        },
+        {
+          type: 'caution',
+          badge: '신중 · 우려',
+          name: '테런스 타오 (Terence Tao)',
+          role: '2006 필즈상 수상자',
+          quote: '"기계가 문제를 해결하고 있지만 수학 분야 자체를 발전시키지는 못하고 있다."',
+          note: 'AI를 폭포로 직진해 사진만 찍고 돌아오는 창문 없는 헬리콥터에 비유했습니다.'
+        },
+        {
+          type: 'shift',
+          badge: '변혁 · 역할 전환',
+          name: '스티븐 스트로가츠 (Steven Strogatz)',
+          role: '수학자',
+          quote: '"당분간은 우리가 증명을 해석하고 설명하는 특별한 능력을 발휘하겠지만, 이 역할 역시 머지않아 기계가 넘어설 것으로 예상한다."',
+          note: '해석과 설명 역할조차 빠르게 변화할 수 있다고 전망했습니다.'
+        },
+        {
+          type: 'caution',
+          badge: '신중 · 우려',
+          name: '호세프 쿠르토 (Josep Curto)',
+          role: 'UOC·IE 비즈니스스쿨 교수 (SMC Spain)',
+          quote: '"답을 계산하는 능력과 과학적 진보를 혼동해서는 안 된다."',
+          note: 'AI 연구 자원이 소수 민간 기업에 집중될 때 투명성과 재현성이 훼손될 수 있다고 경고했습니다.'
+        }
+      ];
+
+      function renderVoices(filter) {
+        const container = document.getElementById('voicesContainer');
+        const items = filter === 'all' ? voicesData : voicesData.filter((d) => d.type === filter);
+        container.innerHTML = items.map((v) => {
+          const badgeCls = v.type === 'shift'
+            ? 'bg-violet-100 text-violet-800'
+            : 'bg-amber-100 text-amber-800';
+          return `
+            <article class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-2.5">
+              <div class="space-y-1.5">
+                <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded ${badgeCls}">${v.badge}</span>
+                <h3 class="text-sm font-bold text-slate-900">${v.name} <span class="text-xs font-normal text-slate-500">· ${v.role}</span></h3>
+                <p class="text-sm text-slate-800 font-medium leading-relaxed">${v.quote}</p>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">${v.note}</p>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.remove('filter-btn-active');
+            b.classList.add('bg-white', 'text-slate-700');
+          });
+          this.classList.add('filter-btn-active');
+          this.classList.remove('bg-white', 'text-slate-700');
+          renderVoices(this.dataset.filter);
+        });
+      });
+
+      // 3. High School Curriculum Tabs
+      const tabDetails = {
+        proof: `
+          <div class="space-y-2.5 bg-violet-50/70 p-4 rounded-xl border border-violet-100">
+            <p class="font-bold text-slate-900">고교 수학 「공통수학」의 명제·증명과 연결하기</p>
+            <p>교과서에서 배우는 대우 증명법, 귀류법은 모두 <strong>가정에서 결론으로 이어지는 논리 사슬</strong>을 빠짐없이 잇는 훈련입니다. AI가 만든 수천~수백만 줄짜리 증명을 검증하는 과정도 결국 같은 원리지만, 길이가 길어질수록 사람이 흐름을 이해하기는 어려워집니다.</p>
+          </div>
+        `,
+        algo: `
+          <div class="space-y-2.5 bg-indigo-50/60 p-4 rounded-xl border border-indigo-100">
+            <p class="font-bold text-slate-900">탐색(Search)과 검증(Verification)의 분리</p>
+            <p>컴퓨터과학에서 어떤 문제들은 <strong>해답을 찾기(탐색)</strong>는 매우 어렵지만 <strong>주어진 해답이 맞는지 확인하기(검증)</strong>는 훨씬 쉽습니다. 수학 난제에서 AI가 빠르게 발전한 핵심 이유도 형식 검증기라는 명확한 채점 기준이 존재하기 때문입니다.</p>
+          </div>
+        `,
+        inquiry: `
+          <div class="space-y-2.5 bg-emerald-50/60 p-4 rounded-xl border border-emerald-100">
+            <p class="font-bold text-slate-900">탐구 보고서 및 교실 토론 추천 질문</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>토론 주제 1:</strong> "AI가 리만 가설을 완벽히 증명했지만 인간 수학자 아무도 그 증명 과정을 직관적으로 이해하지 못한다면, 우리는 그 문제를 '해결했다'고 말할 수 있을까?"</li>
+              <li><strong>토론 주제 2:</strong> "고가의 AI 연산 자원이 소수 기업에 집중될 때, 기초 학문의 투명성과 공공성을 지키기 위해 어떤 규칙이 필요할까?"</li>
+            </ul>
+          </div>
+        `
+      };
+
+      function renderTab(key) {
+        document.getElementById('tabContent').innerHTML = tabDetails[key];
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('tab-btn-active');
+            b.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          this.classList.add('tab-btn-active');
+          this.classList.remove('bg-slate-100', 'text-slate-700');
+          renderTab(this.dataset.tab);
+        });
+      });
+
+      // 4. Lab A: Human Intuition vs Formal Logic Proof Comparator
+      const proofData = {
+        odd: {
+          humanTitle: '사람이 읽는 직관적 설명',
+          humanSteps: [
+            '두 홀수를 각각 2k + 1, 2m + 1 (k, m은 정수)로 둡니다.',
+            '더하면 2k + 2m + 2 = 2(k + m + 1)이 됩니다.',
+            '2의 배수이므로 결과는 항상 짝수입니다!'
+          ],
+          formalTitle: '컴퓨터 검증기가 요구하는 형식 단계 (의사코드)',
+          formalSteps: [
+            '정의: Odd(n) := ∃ k ∈ ℤ, n = 2*k + 1',
+            '정의: Even(n) := ∃ t ∈ ℤ, n = 2*t',
+            '가정: h₁ : a = 2*k + 1, h₂ : b = 2*m + 1',
+            '치환: a + b = (2*k + 1) + (2*m + 1)',
+            '결합·분배법칙 적용: = 2 * (k + m + 1)',
+            '증인 제시(use k + m + 1): ∃ t ∈ ℤ, a + b = 2*t 성립 ✓'
+          ]
+        },
+        sqrt2: {
+          humanTitle: '사람이 읽는 직관적 설명 (귀류법)',
+          humanSteps: [
+            '√2가 유리수라면 서로소인 두 자연수 p, q에 대해 √2 = p/q로 쓸 수 있습니다.',
+            '제곱하면 p² = 2q²이므로 p는 짝수, p = 2r로 두면 q² = 2r²이 되어 q도 짝수입니다.',
+            'p, q가 서로소라는 가정에 모순이므로 √2는 무리수입니다.'
+          ],
+          formalTitle: '컴퓨터 검증기가 요구하는 형식 단계 (의사코드)',
+          formalSteps: [
+            '가정: h : ∃ p q ∈ ℕ, q ≠ 0 ∧ gcd(p,q)=1 ∧ p^2 = 2*q^2',
+            '보조정리 1: 2 ∣ p^2 → 2 ∣ p (소수 2의 성질 명시)',
+            '대입: obtain ⟨r, hr⟩ := h_even_p; rewrite hr',
+            '소거법: 2*(2*r^2) = 2*q^2 → q^2 = 2*r^2',
+            '보조정리 1 재적용: 2 ∣ q',
+            '모순 도출: 2 ∣ gcd(p,q) = 1 → False ✓'
+          ]
+        },
+        primes: {
+          humanTitle: '사람이 읽는 직관적 설명 (유클리드)',
+          humanSteps: [
+            '소수가 유한개(p₁, …, pₙ)뿐이라고 가정합니다.',
+            '모두 곱해 1을 더한 수 N = p₁⋯pₙ + 1을 만듭니다.',
+            'N은 어떤 pᵢ로 나누어도 나머지가 1이므로, N을 나누는 새 소수가 반드시 존재합니다.'
+          ],
+          formalTitle: '컴퓨터 검증기가 요구하는 형식 단계 (의사코드)',
+          formalSteps: [
+            '가정: h_fin : Finite {p ∈ ℕ // Prime p}',
+            '정의: N := (∏ p ∈ S, p) + 1',
+            '증명: N ≥ 2 이므로 PrimeFactor(N) 존재 (보조정리 호출)',
+            '임의의 p ∈ S에 대해 p ∣ ∏ S 이므로 p ∤ (∏ S + 1)',
+            '따라서 새 소인수 q는 q ∉ S 이지만 Prime q',
+            '가정(S가 모든 소수 집합)과 모순 → False ✓'
+          ]
+        }
+      };
+
+      function renderProof(key) {
+        const d = proofData[key];
+        document.getElementById('proofCompareBox').innerHTML = `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-violet-600 inline-block"></span>
+              ${d.humanTitle}
+            </h3>
+            <ol class="list-decimal pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+              ${d.humanSteps.map((s) => `<li>${s}</li>`).join('')}
+            </ol>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2.5 text-slate-100">
+            <h3 class="text-sm font-bold text-emerald-300 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+              ${d.formalTitle}
+            </h3>
+            <ol class="space-y-1.5 text-xs font-mono text-slate-200 leading-relaxed">
+              ${d.formalSteps.map((s, idx) => `<li><span class="text-slate-500 mr-1.5">${idx + 1}.</span>${s}</li>`).join('')}
+            </ol>
+          </div>
+        `;
+      }
+
+      document.querySelectorAll('.proof-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.proof-btn').forEach((b) => {
+            b.classList.remove('proof-btn-active');
+            b.classList.add('bg-white', 'text-slate-700');
+          });
+          this.classList.add('proof-btn-active');
+          this.classList.remove('bg-white', 'text-slate-700');
+          renderProof(this.dataset.proof);
+        });
+      });
+
+      // 5. Lab B: Conceptual Search vs Verification Chart
+      const asymCtx = document.getElementById('asymmetryChart').getContext('2d');
+      const asymChart = new Chart(asymCtx, {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [
+            {
+              label: '단순 탐색 후보 수 (2^n)',
+              data: [],
+              borderColor: '#e11d48',
+              backgroundColor: 'rgba(225, 29, 72, 0.1)',
+              fill: true,
+              tension: 0.3
+            },
+            {
+              label: '논리 검증 단계 수 (n)',
+              data: [],
+              borderColor: '#10b981',
+              backgroundColor: 'rgba(16, 185, 129, 0.1)',
+              fill: true,
+              tension: 0.1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 12 } } }
+          },
+          scales: {
+            y: {
+              type: 'logarithmic',
+              ticks: {
+                callback: function (v) { return Number(v).toLocaleString(); }
+              }
+            }
+          }
+        }
+      });
+
+      function updateAsymmetry() {
+        const n = parseInt(document.getElementById('stepSlider').value, 10);
+        const searchCost = Math.pow(2, n);
+        const verifyCost = n;
+        document.getElementById('stepVal').textContent = n + '단계';
+        document.getElementById('searchCostVal').textContent = searchCost.toLocaleString();
+        document.getElementById('verifyCostVal').textContent = verifyCost.toLocaleString();
+        document.getElementById('ratioVal').textContent = (searchCost / verifyCost).toFixed(1) + '배';
+
+        const labels = [];
+        const sData = [];
+        const vData = [];
+        for (let k = 1; k <= n; k++) {
+          labels.push(k + '단계');
+          sData.push(Math.pow(2, k));
+          vData.push(k);
+        }
+        asymChart.data.labels = labels;
+        asymChart.data.datasets[0].data = sData;
+        asymChart.data.datasets[1].data = vData;
+        asymChart.update();
+      }
+
+      document.getElementById('stepSlider').addEventListener('input', updateAsymmetry);
+
+      // Initial renders
+      renderVoices('all');
+      renderTab('proof');
+      renderProof('odd');
+      updateAsymmetry();
+    })();
+  </script>
+</body>
+</html>
