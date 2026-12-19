@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[수학·과학 이슈] 자연은 왜 운율(Rhyme)을 맞출까? — 서로 다른 현상 속 같은 수학 방정식</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-btn-active {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+    .filter-btn-active {
+      background-color: #0d9488;
+      color: #ffffff;
+      border-color: #0d9488;
+    }
+    .nav-pill-active {
+      background-color: #0d9488;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(13, 148, 136, 0.35);
+    }
+    .dim-btn-active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+    <!-- Top Header -->
+    <header class="bg-gradient-to-br from-slate-900 via-teal-950 to-emerald-950 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-teal-500/20 text-teal-200 border border-teal-400/30">수학·AI 이슈 아카이브</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">2026-12-19 브리핑</span>
+        </div>
+        <!-- Page Switcher -->
+        <nav aria-label="페이지 이동" class="inline-flex rounded-xl bg-slate-950/50 p-1 border border-slate-700">
+          <button type="button" data-view="brief" class="view-nav-btn nav-pill-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            이슈 브리핑
+          </button>
+          <button type="button" data-view="deep" class="view-nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
+            고교 심층 탐구 &amp; 실험실
+          </button>
+        </nav>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+        자연은 왜 운율(Rhyme)을 맞출까? <br class="hidden sm:inline" />
+        서로 다른 현상 속 똑같은 수학 방정식의 비밀
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+        1조 배 이상 규모가 다른 초전도체와 힉스 입자, 만유인력과 전기력, 물과 자석에 똑같은 숫자와 방정식이 나타나는 이유를 고교 수학으로 탐구해 봅니다.
+      </p>
+    </header>
+
+    <!-- VIEW 1: BRIEF OVERVIEW -->
+    <main id="view-brief" class="space-y-6">
+      <!-- Priority 1: Top Source & Verification Block -->
+      <section aria-label="참고 원문 및 검증 링크" class="bg-white border-2 border-teal-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center gap-2 pb-3 border-b border-slate-100">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-teal-600 text-white text-xs font-bold">1</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">참고 원문 및 검증 링크</h2>
+        </div>
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-slate-50 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-slate-500 uppercase">원문 제목</p>
+            <p class="mt-1 font-semibold text-slate-900">Why Does Nature Rhyme?</p>
+            <p class="mt-1 text-xs text-slate-500">Quanta Magazine · Qualia 칼럼 에세이</p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-slate-500 uppercase">매체 · 저자 · 발행일</p>
+            <p class="mt-1 font-medium text-slate-800">Quanta Magazine (Natalie Wolchover)<br />2026년 12월 18일</p>
+            <p class="mt-1 text-xs text-slate-500">응용수학 · 수학적 모델링 · 과학철학</p>
+          </div>
+          <div class="bg-teal-50 rounded-xl p-3.5 flex flex-col justify-between">
+            <p class="text-xs font-semibold text-teal-700 uppercase">원문 바로가기</p>
+            <a href="https://www.quantamagazine.org/why-does-nature-rhyme-20261218/" target="_blank" rel="noopener noreferrer"
+               class="mt-1.5 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs sm:text-sm transition">
+              기사 원문 클릭하기 ↗
+            </a>
+            <p class="mt-1.5 text-[11px] text-teal-800 break-all">https://www.quantamagazine.org/why-does-nature-rhyme-20261218/</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Core Summary + Visual -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-6 bg-teal-600 rounded-full inline-block"></span>
+            핵심 이슈 3분 요약
+          </h2>
+          <div class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <p>
+              <strong>1. 서로 다른 분야에 등장하는 '쌍둥이 방정식':</strong> 물리학에서는 전혀 다른 대상을 다루는데도 수식의 생김새가 똑같은 <strong>'형식적 유추(formal analogies)'</strong>가 자주 등장합니다. 1950년 영국의 과학철학자 메리 헤세가 붙인 이름이며, 푸앵카레(1905)와 파인만(1963) 역시 한 분야의 해법을 다른 분야에 그대로 빌려 쓸 수 있다고 감탄했습니다.
+            </p>
+            <p>
+              <strong>2. 1조 배 규모의 차이를 뛰어넘는 운율:</strong> 만유인력과 쿨롱의 전기력은 3차원 공간의 대칭성 때문에 모두 거리 제곱(1/<i>r</i><sup>2</sup>)에 반비례합니다. 에너지·거리 규모가 <strong>1조(10<sup>12</sup>)배 이상</strong> 다른 초전도성과 힉스 메커니즘도 같은 형태의 4차 에너지 방정식(<i>&minus;ax<sup>2</sup> + bx<sup>4</sup></i>)을 따르며, 물의 임계점과 네오디뮴 자석 상전이에는 소수점 여섯째 자리까지 같은 임계 지수 <strong>0.326419</strong>가 나타납니다.
+            </p>
+            <p>
+              <strong>3. 우연일까, 우주적 진리일까, 인간의 선택일까?</strong> 과학철학자들은 원인을 하나로 단정하지 않습니다. 공간 대칭성 같은 우주적 구조가 드러나는 경우도 있지만, 우리가 계산하기 쉬운 <strong>단순한 1·2차 방정식을 골라 모델링</strong>(예: 작은 각도만 따진 단진자)하기 때문에 닮아 보인다는 시선도 함께 제시됩니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">기사 속 5대 '형식적 유추' 원인 분류</h3>
+            <p class="text-xs text-slate-500 mt-1">Quanta 에세이에 소개된 대표 사례 5쌍 기준</p>
+          </div>
+          <div class="relative h-52 my-3">
+            <canvas id="analogyChart"></canvas>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="bg-teal-50 rounded-lg p-2">
+              <p class="font-bold text-teal-700 text-sm sm:text-base">10<sup>12</sup>배+</p>
+              <p class="text-slate-600">초전도·힉스 규모 차</p>
+            </div>
+            <div class="bg-indigo-50 rounded-lg p-2">
+              <p class="font-bold text-indigo-700 text-sm sm:text-base">0.326419</p>
+              <p class="text-slate-600">물·자석 공통 지수</p>
+            </div>
+            <div class="bg-amber-50 rounded-lg p-2">
+              <p class="font-bold text-amber-700 text-sm sm:text-base">3D → 1/<i>r</i><sup>2</sup></p>
+              <p class="text-slate-600">공간 대칭성 효과</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Callout Banner to Deep-Dive Page -->
+      <section class="bg-gradient-to-r from-teal-600 to-emerald-600 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold">고등학생 눈높이 개념 해설 + 그래프 실험실</span>
+          <h2 class="text-lg sm:text-xl font-bold">4차 함수 W자 곡선과 3D·4D 역제곱 법칙, 직접 그려볼까?</h2>
+          <p class="text-xs sm:text-sm text-teal-100">
+            미분으로 극솟값을 찾는 고교 4차 함수(초전도·힉스 방정식)와 차원별 힘의 감소 곡선을 슬라이더로 직접 조작해 볼 수 있습니다.
+          </p>
+        </div>
+        <button type="button" data-view="deep" class="go-deep-btn shrink-0 px-5 py-3 rounded-xl bg-white text-teal-700 hover:bg-teal-50 font-bold text-sm shadow transition">
+          고교 심층 탐구 &amp; 실험실 열기 →
+        </button>
+      </section>
+
+      <!-- Section 3: Filterable Examples -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">에세이에 등장한 '운율이 맞는' 5쌍의 현상</h2>
+            <p class="text-xs text-slate-500 mt-0.5">유사성이 생기는 원인별로 사례를 걸러서 살펴보세요.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn filter-btn-active px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 transition">전체 보기 (5)</button>
+            <button type="button" data-filter="symmetry" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">공간 · 대칭성</button>
+            <button type="button" data-filter="model" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">단순 방정식 · 모델링</button>
+          </div>
+        </div>
+        <div id="examplesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- Section 4: High School Curriculum & Inquiry Tabs -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">고등학생을 위한 교과 연계 &amp; 탐구 가이드</h2>
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <button type="button" data-tab="geo" class="tab-btn tab-btn-active px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition">① 기하 · 공간과 역제곱</button>
+          <button type="button" data-tab="calc" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">② 수학Ⅱ · 4차함수 극솟값</button>
+          <button type="button" data-tab="inquiry" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">③ 세특 · 토론 탐구 주제</button>
+        </div>
+        <div id="tabContent" class="text-sm sm:text-base text-slate-700 leading-relaxed"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: HIGH SCHOOL DEEP-DIVE & INTERACTIVE LAB -->
+    <section id="view-deep" class="hidden space-y-6">
+      <!-- Top Back Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+        <button type="button" data-view="brief" class="back-brief-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition">
+          ← 이슈 브리핑으로 돌아가기
+        </button>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium">고등학생 눈높이 개념 해설 &amp; 수학적 유추 실험실</p>
+      </div>
+
+      <!-- 3 Concept Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 text-xs font-bold">개념 1 · 유추의 힘과 위험</span>
+          <h3 class="text-lg font-bold text-slate-900">한 번 풀어두면 다른 곳에도 쓴다</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            파인만은 정전기학 방정식이 열전도와 막의 진동에도 똑같이 쓰이는 것을 두고 행운이라 했습니다. 하지만 <strong>지나치게 유추를 확장해</strong> 실제로는 없는 성질까지 참이라고 믿는 함정도 경계해야 합니다.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">개념 2 · 단순화의 선택</span>
+          <h3 class="text-lg font-bold text-slate-900">"작은 각도로 흔들리는 진자"의 비밀</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            물리 수업에서 진자 공식을 배울 때 <strong>sin &theta; &approx; &theta;</strong>라고 단순화합니다. 그렇게 해야 풀기 쉬운 2차 미분방정식이 나오며, RLC 전기회로와 똑같아집니다. 슈테판 하르트만은 "때론 우리가 다룰 수 있는 수학 구조에 현실을 끼워 맞추기도 한다"고 짚었습니다.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-bold">개념 3 · 구조의 과학, 수학</span>
+          <h3 class="text-lg font-bold text-slate-900">탁본을 뜨듯 찾아내는 패턴</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            "수학은 구조를 연구하는 과학이고, 세계는 구조화되어 있다." 기사의 마지막 비유처럼 우리는 현실이라는 거대한 건축물의 평평한 부분에 종이를 대고 <strong>탁본</strong>을 뜨듯 단순한 패턴과 닮음을 발견해 나갑니다.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Lab 1: Quartic Potential Curve (Superconductivity & Higgs) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-teal-200 space-y-5">
+        <div>
+          <span class="text-xs font-semibold text-teal-600 uppercase tracking-wider">인터랙티브 실험실 ① · 수학Ⅱ 미분과 4차함수</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">초전도체와 힉스 메커니즘이 공유하는 'W자 에너지 곡선'</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            에너지 함수 <strong>V(x) = &minus;ax<sup>2</sup> + bx<sup>4</sup></strong>에서 계수 <i>a</i>와 <i>b</i>를 조절해 보세요. 제곱항의 부호가 음수(<i>a</i> &gt; 0)일 때 가장 낮은 에너지 상태가 왜 <i>x</i> = 0이 아닌 두 지점으로 갈라지는지 미분으로 확인할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-5 space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>제곱항 계수 a (&minus;ax<sup>2</sup>)</span>
+                <span id="paramAVal" class="text-teal-700 font-bold">2.0</span>
+              </div>
+              <input id="paramASlider" type="range" min="-2.0" max="4.0" step="0.2" value="2.0" class="w-full accent-teal-600 cursor-pointer" />
+              <p class="text-[11px] text-slate-500 mt-0.5">a &le; 0이면 대칭이 깨지지 않고 x = 0이 최솟값!</p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>사차항 계수 b (+bx<sup>4</sup>)</span>
+                <span id="paramBVal" class="text-indigo-700 font-bold">1.0</span>
+              </div>
+              <input id="paramBSlider" type="range" min="0.4" max="3.0" step="0.2" value="1.0" class="w-full accent-indigo-600 cursor-pointer" />
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-slate-200 text-xs space-y-1.5">
+              <p class="font-bold text-slate-800">도함수 V'(x) = &minus;2ax + 4bx<sup>3</sup> = 0</p>
+              <p id="minStateText" class="text-teal-700 font-semibold">극솟점 계산 중…</p>
+              <p id="minEnergyText" class="text-slate-600">최소 에너지 계산 중…</p>
+            </div>
+          </div>
+
+          <div class="md:col-span-7">
+            <div class="relative h-64">
+              <canvas id="quarticChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Lab 2: Spatial Dimension & Inverse-Power Force Law -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">인터랙티브 실험실 ② · 기하와 공간 차원</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">왜 만유인력과 쿨롱 힘은 1/r<sup>2</sup>으로 줄어들까?</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              한 점에서 퍼져 나가는 힘의 선은 거리가 <i>r</i>인 <i>D</i>차원 구면의 넓이(<i>r</i><sup><i>D</i>&minus;1</sup>에 비례)로 흩어집니다. 차원을 바꿔 비교해 보세요!
+            </p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button type="button" data-dim="2" class="dim-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">2차원 (1/r)</button>
+            <button type="button" data-dim="3" class="dim-btn dim-btn-active px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 transition">3차원 (1/r²)</button>
+            <button type="button" data-dim="4" class="dim-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">4차원 (1/r³)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-4 space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>관측 거리 배수 (r)</span>
+                <span id="distRVal" class="text-indigo-700 font-bold">2.0배</span>
+              </div>
+              <input id="distRSlider" type="range" min="1.0" max="5.0" step="0.5" value="2.0" class="w-full accent-indigo-600 cursor-pointer" />
+            </div>
+            <div class="bg-white rounded-xl p-3 border border-slate-200 text-xs space-y-1">
+              <p id="dimLawLabel" class="font-bold text-slate-900">현재 선택: 3차원 (우리 우주)</p>
+              <p id="forceAtRText" class="text-indigo-700 font-semibold text-sm">힘의 크기: 기준의 25.0% (1/4)</p>
+              <p class="text-[11px] text-slate-500">r = 1에서의 힘의 세기를 100%로 두었을 때의 상대 크기입니다.</p>
+            </div>
+          </div>
+
+          <div class="md:col-span-8">
+            <div class="relative h-60">
+              <canvas id="dimChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      // 0. View Switcher
+      const viewBrief = document.getElementById('view-brief');
+      const viewDeep = document.getElementById('view-deep');
+      const navButtons = document.querySelectorAll('.view-nav-btn');
+
+      function switchView(target) {
+        if (target === 'deep') {
+          viewBrief.classList.add('hidden');
+          viewDeep.classList.remove('hidden');
+        } else {
+          viewDeep.classList.add('hidden');
+          viewBrief.classList.remove('hidden');
+        }
+        navButtons.forEach((btn) => {
+          if (btn.dataset.view === target) {
+            btn.classList.add('nav-pill-active');
+            btn.classList.remove('text-slate-300');
+          } else {
+            btn.classList.remove('nav-pill-active');
+            btn.classList.add('text-slate-300');
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-view]').forEach((el) => {
+        el.addEventListener('click', function () {
+          switchView(this.dataset.view);
+        });
+      });
+
+      // 1. Chart.js: 5 Formal Analogy Pairs by Cause
+      const aCtx = document.getElementById('analogyChart').getContext('2d');
+      new Chart(aCtx, {
+        type: 'bar',
+        data: {
+          labels: ['공간 · 대칭성', '단순 방정식 · 모델링', '통계적 유추'],
+          datasets: [{
+            label: '사례 수 (쌍)',
+            data: [2, 2, 1],
+            backgroundColor: ['#0d9488', '#6366f1', '#f59e0b'],
+            borderRadius: 8,
+            barThickness: 38
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) { return ctx.parsed.x + '쌍'; }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 3,
+              ticks: { stepSize: 1, callback: function (v) { return v + '쌍'; } }
+            }
+          }
+        }
+      });
+
+      // 2. Filterable 5 Examples Cards
+      const examplesData = [
+        {
+          type: 'symmetry',
+          badge: '공간 · 대칭성',
+          title: '만유인력 법칙 ↔ 쿨롱의 법칙',
+          desc: '질량·전하에 비례하고 거리 제곱(1/r²)에 반비례합니다. 3차원 공간의 구 대칭성 때문에 같은 꼴이 나타나며, 4차원 공간이었다면 역세제곱(1/r³)이 되었을 것입니다.'
+        },
+        {
+          type: 'symmetry',
+          badge: '공간 · 대칭성',
+          title: '물의 임계점 ↔ 네오디뮴 자석 상전이',
+          desc: '물 분자와 자석 원자는 전혀 다르지만 3차원 공간에서 위·아래로 흔들리는 대칭성이 같아, 두 시스템 모두 동일한 임계 지수 0.326419를 보입니다.'
+        },
+        {
+          type: 'model',
+          badge: '단순 방정식 · 모델링',
+          title: '초전도성(1950) ↔ 힉스 메커니즘(1960년대)',
+          desc: '에너지·거리 규모가 1조(10¹²)배 이상 차이 나지만, 자발적으로 0이 아닌 최소 상태를 갖는 가장 단순한 4차 방정식(−ax² + bx⁴)을 공유합니다.'
+        },
+        {
+          type: 'model',
+          badge: '단순 방정식 · 모델링',
+          title: '단진자 운동 ↔ RLC 전기회로',
+          desc: '진자가 작은 각도로 흔들린다고 단순화(sin θ ≈ θ)하면 저항·코일·축전기 회로의 전류 진동과 똑같은 2차 미분방정식이 됩니다.'
+        },
+        {
+          type: 'model',
+          badge: '통계적 유추',
+          title: '브라운 운동 ↔ 주식 가격 변동',
+          desc: '공기 분자에 부딪히며 불규칙하게 움직이는 먼지 입자의 방정식이 금융 시장의 주가 변동 모델에도 쓰이는 사례입니다.'
+        }
+      ];
+
+      function renderExamples(filter) {
+        const container = document.getElementById('examplesContainer');
+        const items = filter === 'all' ? examplesData : examplesData.filter((d) => d.type === filter);
+        container.innerHTML = items.map((item) => {
+          const badgeCls = item.type === 'symmetry'
+            ? 'bg-teal-100 text-teal-800'
+            : 'bg-indigo-100 text-indigo-800';
+          return `
+            <article class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+              <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded ${badgeCls}">${item.badge}</span>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">${item.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.desc}</p>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.remove('filter-btn-active');
+            b.classList.add('bg-white', 'text-slate-700');
+          });
+          this.classList.add('filter-btn-active');
+          this.classList.remove('bg-white', 'text-slate-700');
+          renderExamples(this.dataset.filter);
+        });
+      });
+
+      // 3. Curriculum Tabs
+      const tabDetails = {
+        geo: `
+          <div class="space-y-2.5 bg-teal-50/70 p-4 rounded-xl border border-teal-100">
+            <p class="font-bold text-slate-900">구의 겉넓이(4&pi;r²)와 역제곱 법칙</p>
+            <p>한 점에서 사방으로 퍼지는 중력선이나 전기력선은 반지름이 <i>r</i>인 구의 표면을 지나며 넓이 4&pi;<i>r</i><sup>2</sup>만큼 흩어집니다. 따라서 단위 면적당 통과하는 선의 밀도(힘의 세기)는 1/<i>r</i><sup>2</sup>에 비례해 약해집니다.</p>
+          </div>
+        `,
+        calc: `
+          <div class="space-y-2.5 bg-indigo-50/60 p-4 rounded-xl border border-indigo-100">
+            <p class="font-bold text-slate-900">수학Ⅱ 미분법으로 읽는 4차 함수의 극솟값</p>
+            <p>에너지 함수 <i>V(x) = &minus;ax<sup>2</sup> + bx<sup>4</sup></i>을 미분하면 <i>V'(x) = &minus;2ax + 4bx<sup>3</sup> = 2x(2bx<sup>2</sup> &minus; a)</i>입니다. <i>a &gt; 0, b &gt; 0</i>이면 <i>x = 0</i>이 극댓값(불안정)이 되고, <i>x = &plusmn;&radic;(a / 2b)</i>가 가장 낮은 에너지(안정)가 됩니다.</p>
+          </div>
+        `,
+        inquiry: `
+          <div class="space-y-2.5 bg-amber-50/60 p-4 rounded-xl border border-amber-100">
+            <p class="font-bold text-slate-900">탐구 보고서 및 교실 토론 추천 질문</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>탐구 주제 1:</strong> 서로 다른 과목(물리·화학·경제·생물) 교과서에서 똑같은 꼴의 함수(지수함수, 이차함수, 사인함수 등)를 찾아 '형식적 유추' 지도 만들기</li>
+              <li><strong>토론 주제 2:</strong> "자연의 법칙이 정말 단순한 수학으로 쓰여 있는 걸까, 아니면 우리가 이해할 수 있는 단순한 수학으로 자연을 골라 읽는 걸까?"</li>
+            </ul>
+          </div>
+        `
+      };
+
+      function renderTab(key) {
+        document.getElementById('tabContent').innerHTML = tabDetails[key];
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('tab-btn-active');
+            b.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          this.classList.add('tab-btn-active');
+          this.classList.remove('bg-slate-100', 'text-slate-700');
+          renderTab(this.dataset.tab);
+        });
+      });
+
+      // 4. Lab 1: Quartic Potential Curve V(x) = -a x^2 + b x^4
+      const qCtx = document.getElementById('quarticChart').getContext('2d');
+      const quarticChart = new Chart(qCtx, {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [{
+            label: '에너지 V(x) = -ax² + bx⁴',
+            data: [],
+            borderColor: '#0d9488',
+            backgroundColor: 'rgba(13, 148, 136, 0.12)',
+            fill: false,
+            borderWidth: 3,
+            pointRadius: 0,
+            tension: 0.25
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 12 } } }
+          },
+          scales: {
+            x: { title: { display: true, text: '상태 변수 x' } },
+            y: { min: -4, max: 6, title: { display: true, text: '에너지 V(x)' } }
+          }
+        }
+      });
+
+      function updateQuartic() {
+        const a = parseFloat(document.getElementById('paramASlider').value);
+        const b = parseFloat(document.getElementById('paramBSlider').value);
+        document.getElementById('paramAVal').textContent = a.toFixed(1);
+        document.getElementById('paramBVal').textContent = b.toFixed(1);
+
+        const labels = [];
+        const vals = [];
+        for (let x = -2.0; x <= 2.001; x += 0.1) {
+          const xr = Math.round(x * 10) / 10;
+          labels.push(xr.toFixed(1));
+          vals.push(-a * xr * xr + b * Math.pow(xr, 4));
+        }
+        quarticChart.data.labels = labels;
+        quarticChart.data.datasets[0].data = vals;
+        quarticChart.update();
+
+        const minStateEl = document.getElementById('minStateText');
+        const minEnergyEl = document.getElementById('minEnergyText');
+        if (a > 0) {
+          const xMin = Math.sqrt(a / (2 * b));
+          const vMin = -(a * a) / (4 * b);
+          minStateEl.textContent = '극솟점(안정 상태): x = ±' + xMin.toFixed(2) + ' (자발적 대칭성 깨짐!)';
+          minEnergyEl.textContent = '최소 에너지 Vmin = ' + vMin.toFixed(2) + ' (x = 0은 극댓값 0)';
+        } else {
+          minStateEl.textContent = '극솟점(안정 상태): x = 0 (대칭 유지)';
+          minEnergyEl.textContent = '최소 에너지 Vmin = 0.00';
+        }
+      }
+
+      document.getElementById('paramASlider').addEventListener('input', updateQuartic);
+      document.getElementById('paramBSlider').addEventListener('input', updateQuartic);
+
+      // 5. Lab 2: Spatial Dimension & Force Decay (1 / r^(D-1))
+      let currentDim = 3;
+      const dCtx = document.getElementById('dimChart').getContext('2d');
+      const dimChart = new Chart(dCtx, {
+        type: 'line',
+        data: {
+          labels: [],
+          datasets: [{
+            label: '상대 힘의 세기 (%)',
+            data: [],
+            borderColor: '#4f46e5',
+            backgroundColor: 'rgba(79, 70, 229, 0.12)',
+            fill: true,
+            borderWidth: 3,
+            pointRadius: 3,
+            tension: 0.25
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 12 } } },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) { return ctx.parsed.y.toFixed(1) + '%'; }
+              }
+            }
+          },
+          scales: {
+            x: { title: { display: true, text: '거리 배수 r' } },
+            y: { beginAtZero: true, max: 105, title: { display: true, text: '상대 세기 (%)' } }
+          }
+        }
+      });
+
+      function updateDim() {
+        const rSelected = parseFloat(document.getElementById('distRSlider').value);
+        document.getElementById('distRVal').textContent = rSelected.toFixed(1) + '배';
+
+        const exp = currentDim - 1;
+        const labels = [];
+        const vals = [];
+        for (let r = 1.0; r <= 5.01; r += 0.5) {
+          labels.push(r.toFixed(1) + 'r');
+          vals.push((1 / Math.pow(r, exp)) * 100);
+        }
+        dimChart.data.labels = labels;
+        dimChart.data.datasets[0].data = vals;
+        dimChart.data.datasets[0].label = currentDim + '차원 힘의 세기 (1 / r^' + exp + ')';
+        dimChart.update();
+
+        const forcePct = (1 / Math.pow(rSelected, exp)) * 100;
+        const dimNames = { 2: '2차원 (평면 세계)', 3: '3차원 (우리 우주)', 4: '4차원 (가상 공간)' };
+        document.getElementById('dimLawLabel').textContent = '현재 선택: ' + dimNames[currentDim];
+        document.getElementById('forceAtRText').textContent = '거리 ' + rSelected.toFixed(1) + '배에서 힘의 크기: 기준의 ' + forcePct.toFixed(1) + '%';
+      }
+
+      document.querySelectorAll('.dim-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          currentDim = parseInt(this.dataset.dim, 10);
+          document.querySelectorAll('.dim-btn').forEach((b) => {
+            b.classList.remove('dim-btn-active');
+            b.classList.add('bg-white', 'text-slate-700');
+          });
+          this.classList.add('dim-btn-active');
+          this.classList.remove('bg-white', 'text-slate-700');
+          updateDim();
+        });
+      });
+
+      document.getElementById('distRSlider').addEventListener('input', updateDim);
+
+      // Initial renders
+      renderExamples('all');
+      renderTab('geo');
+      updateQuartic();
+      updateDim();
+    })();
+  </script>
+</body>
+</html>
