@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[수학·AI 이슈] OpenAI 'BSD 랭크 추측' 증명 주장 공개 — 주장과 검증의 경계, 그리고 타원곡선</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-btn-active {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+    .filter-btn-active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .nav-pill-active {
+      background-color: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.35);
+    }
+    .preset-btn-active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+    <!-- Top Header -->
+    <header class="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-blue-500/20 text-blue-200 border border-blue-400/30">수학·AI 이슈 아카이브</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">2026-12-20 브리핑</span>
+        </div>
+        <!-- Page Switcher -->
+        <nav aria-label="페이지 이동" class="inline-flex rounded-xl bg-slate-950/50 p-1 border border-slate-700">
+          <button type="button" data-view="brief" class="view-nav-btn nav-pill-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            이슈 브리핑
+          </button>
+          <button type="button" data-view="deep" class="view-nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
+            고교 심층 탐구 &amp; 실험실
+          </button>
+        </nav>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+        OpenAI, 밀레니엄 난제 'BSD 랭크 추측' 증명 주장 공개 <br class="hidden sm:inline" />
+        — 무엇이 주장됐고, 무엇이 검증됐을까?
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+        100만 달러 상금이 걸린 7대 밀레니엄 난제 중 하나인 버치–스위너턴다이어(BSD) 추측의 '랭크 부분'에 대한 모델 생성 원고 4편이 공개됐습니다. 정확한 검증 현황과 타원곡선 수학을 함께 살펴봅니다.
+      </p>
+    </header>
+
+    <!-- VIEW 1: BRIEF OVERVIEW -->
+    <main id="view-brief" class="space-y-6">
+      <!-- Priority 1: Top Source & Verification Block -->
+      <section aria-label="참고 원문 및 검증 링크" class="bg-white border-2 border-blue-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center gap-2 pb-3 border-b border-slate-100">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold">1</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">참고 원문 및 검증 링크</h2>
+        </div>
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-slate-50 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-slate-500 uppercase">원문 제목</p>
+            <p class="mt-1 font-semibold text-slate-900">OpenAI, BSD 랭크 추측의 모델 생성 증명 공개</p>
+            <p class="mt-2 text-xs text-slate-500">
+              보조 참고:
+              <a href="https://thedefiant.io/frontier/ai/openai-claims-proof-of-birch-and-swinnerton-dyer-rank-conjecture" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline hover:text-blue-900">The Defiant</a> ·
+              <a href="https://explainx.ai/blog/openai-birch-swinnerton-dyer-rank-conjecture-preprints-claimed-vs-verified-december-2026" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline hover:text-blue-900">explainX.ai</a>
+            </p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-slate-500 uppercase">매체 · 작성 · 공개일</p>
+            <p class="mt-1 font-medium text-slate-800">Unite.AI (한국어)<br />2026년 12월 19일</p>
+            <p class="mt-1 text-xs text-slate-500">OpenAI 수학 저장소(family 386) 프리프린트 4편 커밋 기준</p>
+          </div>
+          <div class="bg-blue-50 rounded-xl p-3.5 flex flex-col justify-between">
+            <p class="text-xs font-semibold text-blue-700 uppercase">원문 바로가기</p>
+            <a href="https://www.unite.ai/ko/openai-releases-model-generated-proof-of-bsd-rank-conjecture/" target="_blank" rel="noopener noreferrer"
+               class="mt-1.5 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm transition">
+              기사 원문 클릭하기 ↗
+            </a>
+            <p class="mt-1.5 text-[11px] text-blue-800 break-all">https://www.unite.ai/ko/openai-releases-model-generated-proof-of-bsd-rank-conjecture/</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Core Summary + Claimed vs Verified Table -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-6 bg-blue-600 rounded-full inline-block"></span>
+            핵심 이슈 3분 요약
+          </h2>
+          <div class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <p>
+              <strong>1. OpenAI, BSD '랭크 추측' 원고 4편 공개:</strong> 12월 19일 OpenAI가 공개 수학 저장소(family 386)에 모델이 생성한 프리프린트 4편을 올리며, 유리수 위의 모든 타원곡선(<i>y</i><sup>2</sup> = <i>x</i><sup>3</sup> + <i>ax</i> + <i>b</i>)에 대해 <strong>버치–스위너턴다이어(BSD) 추측의 랭크 부분</strong>을 증명했다고 주장했습니다.
+            </p>
+            <p>
+              <strong>2. 전체 추측보다 좁은 범위:</strong> 이번 원고는 서로 독립인 유리점의 개수(대수적 랭크)가 L-함수의 <i>s</i> = 1 영점 중복도(해석적 랭크)와 같다는 항등식을 주장하지만, 첫 번째 0이 아닌 테일러 계수를 포함한 <strong>완전한 산술 공식(강한 형태)</strong>은 다루지 않습니다.
+            </p>
+            <p>
+              <strong>3. 아직 '공식 해결'이 아님:</strong> 클레이 수학연구소는 BSD 추측을 여전히 <strong>미해결</strong>로 분류합니다. 저장소 안내(README)에도 원고를 "다듬어진 학술 논문이 아닌 가공되지 않은 연구 데이터"로 설명하고 있으며, 외부 학계의 독립 심사도 아직 끝나지 않았습니다.
+            </p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3.5 text-xs text-slate-600 border border-slate-200">
+            <strong>연산 규모 참고:</strong> 저장소 README에 따르면 약 4,000개 문제를 통틀어 결과당 ChatGPT Pro 추론 컴퓨팅을 평균 약 <strong>3시간</strong> 사용했습니다.
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">주장(Claimed) vs 검증(Verified) 점검표</h3>
+          <p class="text-xs text-slate-500">2026년 12월 20일 보도 기준</p>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
+              <span class="font-medium text-slate-800">프리프린트 4편 공개</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-bold">확인됨</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-amber-50 border border-amber-200">
+              <span class="font-medium text-slate-800">완전한 BSD 공식 포함 여부</span>
+              <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-xs font-bold">제외(랭크만)</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-rose-50 border border-rose-200">
+              <span class="font-medium text-slate-800">외부 수학계 독립 검증</span>
+              <span class="px-2 py-0.5 rounded bg-rose-600 text-white text-xs font-bold">미완료</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-100 border border-slate-200">
+              <span class="font-medium text-slate-800">기계 검증(Lean) 외부 재현</span>
+              <span class="px-2 py-0.5 rounded bg-slate-600 text-white text-xs font-bold">매체 간 엇갈림</span>
+            </div>
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-slate-100 border border-slate-200">
+              <span class="font-medium text-slate-800">클레이 연구소 공식 인정</span>
+              <span class="px-2 py-0.5 rounded bg-slate-700 text-white text-xs font-bold">미해결 표기</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-snug pt-1">
+            ※ 클레이 수상 규정: 적격 학술지 게재 후 <strong>최소 2년</strong> 경과 및 전 세계 수학계의 일반적 수용 필요.
+          </p>
+        </div>
+      </section>
+
+      <!-- Callout Banner to Deep-Dive Page -->
+      <section class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold">고등학생 눈높이 개념 해설 + 타원곡선 실험실</span>
+          <h2 class="text-lg sm:text-xl font-bold">BSD 추측의 무대 '타원곡선', 직접 그려보고 정수점을 찾아볼까?</h2>
+          <p class="text-xs sm:text-sm text-blue-100">
+            계수 a, b를 조절해 타원곡선 y² = x³ + ax + b의 모양 변화와 곡선 위 정수점을 실시간으로 탐구하는 실험실을 준비했습니다.
+          </p>
+        </div>
+        <button type="button" data-view="deep" class="go-deep-btn shrink-0 px-5 py-3 rounded-xl bg-white text-blue-700 hover:bg-blue-50 font-bold text-sm shadow transition">
+          고교 심층 탐구 &amp; 실험실 열기 →
+        </button>
+      </section>
+
+      <!-- Section 3: Millennium Prize Problems Filter -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">클레이 수학연구소 7대 밀레니엄 난제 현황</h2>
+            <p class="text-xs text-slate-500 mt-0.5">공식 인정 기준(2026년 12월 현재)으로 BSD 추측의 위치를 확인해 보세요.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn filter-btn-active px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 transition">전체 보기 (7)</button>
+            <button type="button" data-filter="solved" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">공식 해결 (1)</button>
+            <button type="button" data-filter="open" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">미해결 (6)</button>
+          </div>
+        </div>
+        <div id="millenniumContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </section>
+
+      <!-- Section 4: High School Curriculum & Inquiry Tabs -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">고등학생을 위한 교과 연계 &amp; 탐구 가이드</h2>
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <button type="button" data-tab="curve" class="tab-btn tab-btn-active px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition">① 대수·기하 · 타원곡선</button>
+          <button type="button" data-tab="rank" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">② 정수론 · 유리점과 랭크</button>
+          <button type="button" data-tab="literacy" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">③ 세특 · AI 뉴스 읽기 기준</button>
+        </div>
+        <div id="tabContent" class="text-sm sm:text-base text-slate-700 leading-relaxed"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: HIGH SCHOOL DEEP-DIVE & INTERACTIVE LAB -->
+    <section id="view-deep" class="hidden space-y-6">
+      <!-- Top Back Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+        <button type="button" data-view="brief" class="back-brief-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition">
+          ← 이슈 브리핑으로 돌아가기
+        </button>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium">고등학생 눈높이 개념 해설 &amp; 타원곡선 실험실</p>
+      </div>
+
+      <!-- 3 Concept Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-xs font-bold">개념 1 · 타원곡선</span>
+          <h3 class="text-lg font-bold text-slate-900">이름은 타원이지만, 삼차방정식 곡선!</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            타원곡선은 <strong>y<sup>2</sup> = x<sup>3</sup> + ax + b</strong> 꼴의 식이 나타내는 곡선입니다. <i>x</i>축을 기준으로 위·아래가 완벽히 대칭이며, 타원의 둘레 길이를 계산하던 연구에서 이름이 유래했습니다. 현대 암호학(ECC)과 정수론의 핵심 도구입니다.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">개념 2 · 랭크(Rank)</span>
+          <h3 class="text-lg font-bold text-slate-900">유리점이 무한히 많은지 알려주는 수</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            타원곡선 위의 유리수 해(유리점)는 특수한 덧셈 규칙으로 새로운 유리점을 계속 만들어낼 수 있습니다. 이때 <strong>독립적인 씨앗 점의 최소 개수</strong>가 바로 '대수적 랭크'입니다. 랭크가 0이면 유리점이 유한개, 1 이상이면 무한히 많습니다.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-bold">개념 3 · 주장을 검증하는 눈</span>
+          <h3 class="text-lg font-bold text-slate-900">프리프린트 공개 ≠ 공식 해결</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            AI가 논문을 쏟아내는 시대에는 <strong>① 정확히 어떤 명제를 주장했는가</strong>(전체 vs 일부), <strong>② 누가 독립적으로 확인했는가</strong>를 먼저 살펴야 합니다. 클레이 연구소도 출판 후 최소 2년의 공동체 검증을 거칩니다.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Lab: Elliptic Curve & Integer Point Explorer -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-blue-200 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">고교 수학 인터랙티브 실험실</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">타원곡선 y² = x³ + ax + b &amp; 정수점 탐색기</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              계수 <i>a</i>, <i>b</i>를 조절하거나 대표 곡선을 선택해 보세요. 곡선의 모양(연결됨 / 고립된 조각)과 <i>x</i> &isin; [&minus;5, 6] 범위의 정수 해를 즉시 표시합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Presets -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 mr-1">대표 타원곡선:</span>
+          <button type="button" data-a="-1" data-b="0" class="preset-btn preset-btn-active px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 transition">y² = x³ &minus; x</button>
+          <button type="button" data-a="0" data-b="-2" class="preset-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">y² = x³ &minus; 2</button>
+          <button type="button" data-a="0" data-b="1" class="preset-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">y² = x³ + 1</button>
+          <button type="button" data-a="-2" data-b="1" class="preset-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">y² = x³ &minus; 2x + 1</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-5 space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <p id="eqDisplay" class="text-center text-lg font-bold text-slate-900 bg-white py-2.5 px-3 rounded-lg border border-slate-200">
+              y² = x³ &minus; x
+            </p>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>계수 a</span>
+                <span id="paramAVal" class="text-blue-700 font-bold">-1</span>
+              </div>
+              <input id="paramASlider" type="range" min="-4" max="4" step="1" value="-1" class="w-full accent-blue-600 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>상수항 b</span>
+                <span id="paramBVal" class="text-indigo-700 font-bold">0</span>
+              </div>
+              <input id="paramBSlider" type="range" min="-4" max="6" step="1" value="0" class="w-full accent-indigo-600 cursor-pointer" />
+            </div>
+
+            <div id="discBox" class="rounded-xl p-3 text-xs border">
+              <p id="discText" class="font-bold"></p>
+              <p class="mt-0.5 text-[11px] opacity-90">판별식 &Delta; = &minus;16(4a³ + 27b²) &ne; 0 이어야 매끄러운 타원곡선입니다.</p>
+            </div>
+
+            <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-2">
+              <p class="text-xs font-bold text-slate-800">발견된 정수 해 (x &isin; [&minus;5, 6])</p>
+              <div id="pointsList" class="flex flex-wrap gap-1.5 text-xs"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-slate-900 rounded-xl p-3 sm:p-4 flex flex-col items-center">
+            <canvas id="ecCanvas" width="600" height="420" class="w-full h-auto rounded-lg bg-slate-950" aria-label="타원곡선 그래프 및 정수점 표시"></canvas>
+            <p class="mt-2 text-[11px] text-slate-400">
+              파란 곡선: y = &plusmn;&radic;(x³ + ax + b) · 노란 점: 탐색된 정수 해 (x, y)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      // 0. View Switcher
+      const viewBrief = document.getElementById('view-brief');
+      const viewDeep = document.getElementById('view-deep');
+      const navButtons = document.querySelectorAll('.view-nav-btn');
+
+      function switchView(target) {
+        if (target === 'deep') {
+          viewBrief.classList.add('hidden');
+          viewDeep.classList.remove('hidden');
+          drawEllipticCurve();
+        } else {
+          viewDeep.classList.add('hidden');
+          viewBrief.classList.remove('hidden');
+        }
+        navButtons.forEach((btn) => {
+          if (btn.dataset.view === target) {
+            btn.classList.add('nav-pill-active');
+            btn.classList.remove('text-slate-300');
+          } else {
+            btn.classList.remove('nav-pill-active');
+            btn.classList.add('text-slate-300');
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-view]').forEach((el) => {
+        el.addEventListener('click', function () {
+          switchView(this.dataset.view);
+        });
+      });
+
+      // 1. Millennium Prize Problems Filter
+      const millenniumData = [
+        { name: '푸앵카레 추측', status: 'solved', badge: '공식 해결', note: '그리고리 페렐만 해결 (2003/2006 인정)' },
+        { name: '버치–스위너턴다이어 추측', status: 'open', badge: '이번 이슈', note: 'OpenAI가 랭크 부분 증명 주장 공개 (검증 미완료)' },
+        { name: '리만 가설', status: 'open', badge: '미해결', note: '소수 분포의 핵심, 클레이 공식 미해결' },
+        { name: 'P-NP 문제', status: 'open', badge: '미해결', note: '계산 복잡도 이론의 대표 난제' },
+        { name: '나비에–스토크스 방정식', status: 'open', badge: '미해결', note: '유체 흐름의 매끄러운 해 존재성 문제' },
+        { name: '양–밀스 질량 간극', status: 'open', badge: '미해결', note: '양자장론의 수학적 기초 문제' },
+        { name: '호지 추측', status: 'open', badge: '미해결', note: '대수기하학의 핵심 난제' }
+      ];
+
+      function renderMillennium(filter) {
+        const container = document.getElementById('millenniumContainer');
+        const items = filter === 'all' ? millenniumData : millenniumData.filter((d) => d.status === filter);
+        container.innerHTML = items.map((item) => {
+          let badgeCls = 'bg-slate-200 text-slate-700';
+          let cardCls = 'bg-slate-50 border-slate-200';
+          if (item.status === 'solved') {
+            badgeCls = 'bg-emerald-100 text-emerald-800';
+            cardCls = 'bg-emerald-50/60 border-emerald-200';
+          } else if (item.badge === '이번 이슈') {
+            badgeCls = 'bg-blue-600 text-white';
+            cardCls = 'bg-blue-50/70 border-blue-300';
+          }
+          return `
+            <article class="border rounded-xl p-3.5 space-y-1.5 ${cardCls}">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-slate-900">${item.name}</h3>
+                <span class="px-2 py-0.5 text-[10px] font-bold rounded ${badgeCls} shrink-0">${item.badge}</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-snug">${item.note}</p>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.remove('filter-btn-active');
+            b.classList.add('bg-white', 'text-slate-700');
+          });
+          this.classList.add('filter-btn-active');
+          this.classList.remove('bg-white', 'text-slate-700');
+          renderMillennium(this.dataset.filter);
+        });
+      });
+
+      // 2. High School Curriculum Tabs
+      const tabDetails = {
+        curve: `
+          <div class="space-y-2.5 bg-blue-50/70 p-4 rounded-xl border border-blue-100">
+            <p class="font-bold text-slate-900">고교 수학의 삼차함수와 제곱근으로 읽는 타원곡선</p>
+            <p><i>y</i><sup>2</sup> = <i>x</i><sup>3</sup> + <i>ax</i> + <i>b</i>는 우변의 삼차식 값이 0 이상인 구간에서만 실수 해 <i>y</i> = &plusmn;&radic;(<i>x</i><sup>3</sup> + <i>ax</i> + <i>b</i>)가 생깁니다. 따라서 오른쪽 끝은 항상 무한히 열려 있고 <i>x</i>축에 대칭인 독특한 모양이 됩니다.</p>
+          </div>
+        `,
+        rank: `
+          <div class="space-y-2.5 bg-indigo-50/60 p-4 rounded-xl border border-indigo-100">
+            <p class="font-bold text-slate-900">정수 해 하나가 무한한 유리 해를 만드는 이유</p>
+            <p>타원곡선 위의 두 점을 잇는 직선은 곡선과 세 번째 점에서 만납니다. 이 점을 <i>x</i>축 대칭시키면 새로운 유리점이 탄생하는 놀라운 '덧셈 법칙'이 성립합니다. BSD 추측의 랭크는 바로 이 덧셈으로 모든 유리점을 만들 때 필요한 최소 출발점의 개수와 관련됩니다.</p>
+          </div>
+        `,
+        literacy: `
+          <div class="space-y-2.5 bg-amber-50/60 p-4 rounded-xl border border-amber-100">
+            <p class="font-bold text-slate-900">AI 난제 해결 뉴스를 비판적으로 읽는 3가지 질문</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>질문 1:</strong> 기사 제목의 "난제 해결"이 원문의 <strong>전체 명제</strong>인지, 일부 조건(예: 랭크 부분)만 다룬 것인지 확인했는가?</li>
+              <li><strong>질문 2:</strong> AI가 작성한 원고를 <strong>외부 연구자나 공식 기관</strong>이 독립적으로 검증했는가?</li>
+              <li><strong>질문 3:</strong> "가공되지 않은 데이터" 같은 저장소의 자체 단서 조항을 함께 읽었는가?</li>
+            </ul>
+          </div>
+        `
+      };
+
+      function renderTab(key) {
+        document.getElementById('tabContent').innerHTML = tabDetails[key];
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('tab-btn-active');
+            b.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          this.classList.add('tab-btn-active');
+          this.classList.remove('bg-slate-100', 'text-slate-700');
+          renderTab(this.dataset.tab);
+        });
+      });
+
+      // 3. Interactive Lab: Elliptic Curve Canvas Explorer
+      const aSlider = document.getElementById('paramASlider');
+      const bSlider = document.getElementById('paramBSlider');
+      const canvas = document.getElementById('ecCanvas');
+      const ctx = canvas.getContext('2d');
+
+      function formatEq(a, b) {
+        let s = 'y² = x³';
+        if (a === 1) s += ' + x';
+        else if (a === -1) s += ' − x';
+        else if (a > 0) s += ' + ' + a + 'x';
+        else if (a < 0) s += ' − ' + Math.abs(a) + 'x';
+
+        if (b > 0) s += ' + ' + b;
+        else if (b < 0) s += ' − ' + Math.abs(b);
+        return s;
+      }
+
+      function drawEllipticCurve() {
+        const a = parseInt(aSlider.value, 10);
+        const b = parseInt(bSlider.value, 10);
+        document.getElementById('paramAVal').textContent = a;
+        document.getElementById('paramBVal').textContent = b;
+        document.getElementById('eqDisplay').textContent = formatEq(a, b);
+
+        // Discriminant check
+        const delta = -16 * (4 * a * a * a + 27 * b * b);
+        const discBox = document.getElementById('discBox');
+        const discText = document.getElementById('discText');
+        if (delta === 0) {
+          discBox.className = 'rounded-xl p-3 text-xs border bg-rose-50 border-rose-200 text-rose-800';
+          discText.textContent = 'Δ = 0 (특이 곡선! 엄밀한 타원곡선이 아닙니다)';
+        } else {
+          discBox.className = 'rounded-xl p-3 text-xs border bg-emerald-50 border-emerald-200 text-emerald-800';
+          discText.textContent = 'Δ = ' + delta.toLocaleString() + ' ≠ 0 (매끄러운 타원곡선)';
+        }
+
+        // Find integer points for x in [-5, 6]
+        const intPoints = [];
+        for (let x = -5; x <= 6; x++) {
+          const rhs = x * x * x + a * x + b;
+          if (rhs >= 0) {
+            const y = Math.round(Math.sqrt(rhs));
+            if (y * y === rhs) {
+              intPoints.push([x, y]);
+              if (y !== 0) intPoints.push([x, -y]);
+            }
+          }
+        }
+
+        const pList = document.getElementById('pointsList');
+        if (intPoints.length === 0) {
+          pList.innerHTML = '<span class="text-slate-500">이 범위에는 정수 해가 없습니다.</span>';
+        } else {
+          pList.innerHTML = intPoints.map(([x, y]) =>
+            `<span class="px-2 py-1 rounded bg-amber-100 text-amber-900 font-semibold border border-amber-200">(${x}, ${y})</span>`
+          ).join('');
+        }
+
+        // Draw Canvas
+        const W = canvas.width;
+        const H = canvas.height;
+        const xMin = -4.5, xMax = 5.5;
+        const yMin = -6.0, yMax = 6.0;
+        const toPxX = (x) => ((x - xMin) / (xMax - xMin)) * W;
+        const toPxY = (y) => H - ((y - yMin) / (yMax - yMin)) * H;
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#020617';
+        ctx.fillRect(0, 0, W, H);
+
+        // Grid
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 1;
+        for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+          const px = toPxX(gx);
+          ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+        }
+        for (let gy = Math.ceil(yMin); gy <= Math.floor(yMax); gy++) {
+          const py = toPxY(gy);
+          ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(W, py); ctx.stroke();
+        }
+
+        // Axes
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(0, toPxY(0)); ctx.lineTo(W, toPxY(0)); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(toPxX(0), 0); ctx.lineTo(toPxX(0), H); ctx.stroke();
+
+        // Curve sampling (upper and lower branches separately)
+        const step = 0.01;
+        ctx.strokeStyle = delta === 0 ? '#fb7185' : '#38bdf8';
+        ctx.lineWidth = 3;
+
+        function drawBranch(sign) {
+          ctx.beginPath();
+          let started = false;
+          for (let x = xMin; x <= xMax; x += step) {
+            const rhs = x * x * x + a * x + b;
+            if (rhs >= 0) {
+              const y = sign * Math.sqrt(rhs);
+              const px = toPxX(x);
+              const py = toPxY(y);
+              if (!started) {
+                ctx.moveTo(px, py);
+                started = true;
+              } else {
+                ctx.lineTo(px, py);
+              }
+            } else {
+              if (started) {
+                ctx.lineTo(toPxX(x - step), toPxY(0));
+                ctx.stroke();
+                ctx.beginPath();
+                started = false;
+              }
+            }
+          }
+          if (started) ctx.stroke();
+        }
+
+        drawBranch(1);
+        drawBranch(-1);
+
+        // Highlight integer points inside viewport
+        for (const [x, y] of intPoints) {
+          if (x >= xMin && x <= xMax && y >= yMin && y <= yMax) {
+            const px = toPxX(x);
+            const py = toPxY(y);
+            ctx.beginPath();
+            ctx.arc(px, py, 6, 0, Math.PI * 2);
+            ctx.fillStyle = '#fbbf24';
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#0f172a';
+            ctx.stroke();
+
+            ctx.fillStyle = '#fef3c7';
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.fillText(`(${x},${y})`, px + 8, py - 6);
+          }
+        }
+      }
+
+      aSlider.addEventListener('input', () => {
+        document.querySelectorAll('.preset-btn').forEach((b) => {
+          b.classList.remove('preset-btn-active');
+          b.classList.add('bg-white', 'text-slate-700');
+        });
+        drawEllipticCurve();
+      });
+
+      bSlider.addEventListener('input', () => {
+        document.querySelectorAll('.preset-btn').forEach((b) => {
+          b.classList.remove('preset-btn-active');
+          b.classList.add('bg-white', 'text-slate-700');
+        });
+        drawEllipticCurve();
+      });
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          aSlider.value = this.dataset.a;
+          bSlider.value = this.dataset.b;
+          document.querySelectorAll('.preset-btn').forEach((b) => {
+            b.classList.remove('preset-btn-active');
+            b.classList.add('bg-white', 'text-slate-700');
+          });
+          this.classList.add('preset-btn-active');
+          this.classList.remove('bg-white', 'text-slate-700');
+          drawEllipticCurve();
+        });
+      });
+
+      // Initial renders
+      renderMillennium('all');
+      renderTab('curve');
+      drawEllipticCurve();
+    })();
+  </script>
+</body>
+</html>
