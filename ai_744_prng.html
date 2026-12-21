@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[수학·AI 이슈] 과학 논문 744편 속 '컴퓨터 난수' 흔적 — 의사난수(PRNG)와 확률의 역습</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-btn-active {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+    .filter-btn-active {
+      background-color: #e11d48;
+      color: #ffffff;
+      border-color: #e11d48;
+    }
+    .nav-pill-active {
+      background-color: #e11d48;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(225, 29, 72, 0.35);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-100 selection:text-rose-900">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+    <!-- Top Header -->
+    <header class="bg-gradient-to-br from-slate-900 via-rose-950 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">수학·AI 이슈 아카이브</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">2026-12-21 브리핑</span>
+        </div>
+        <!-- Page Switcher -->
+        <nav aria-label="페이지 이동" class="inline-flex rounded-xl bg-slate-950/50 p-1 border border-slate-700">
+          <button type="button" data-view="brief" class="view-nav-btn nav-pill-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            이슈 브리핑
+          </button>
+          <button type="button" data-view="deep" class="view-nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
+            고교 심층 탐구 &amp; 실험실
+          </button>
+        </nav>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+        실험값이라더니… 과학 논문 744편 속 '컴퓨터 난수' 흔적 <br class="hidden sm:inline" />
+        — 의사난수(PRNG)의 수학적 규칙이 찾아낸 진실
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+        컴퓨터는 정말로 무작위 숫자를 만들 수 있을까요? 초기값(Seed)만 같으면 똑같은 수열이 반복되는 '의사난수'의 원리로 세계 과학 논문을 검증한 최신 이슈를 살펴봅니다.
+      </p>
+    </header>
+
+    <!-- VIEW 1: BRIEF OVERVIEW -->
+    <main id="view-brief" class="space-y-6">
+      <!-- Priority 1: Top Source & Verification Block -->
+      <section aria-label="참고 원문 및 검증 링크" class="bg-white border-2 border-rose-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center gap-2 pb-3 border-b border-slate-100">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-bold">1</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">참고 원문 및 검증 링크</h2>
+        </div>
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-slate-50 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-slate-500 uppercase">원문 제목</p>
+            <p class="mt-1 font-semibold text-slate-900">실험값이라더니… 세계 과학 논문 744편서 ‘컴퓨터 난수’ 흔적</p>
+            <p class="mt-1 text-xs text-slate-500">블랙라이트 · 메타사이언스 옵서버토리 분석</p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-slate-500 uppercase">매체 · 발행일</p>
+            <p class="mt-1 font-medium text-slate-800">조선일보<br />2026년 12월 20일</p>
+            <p class="mt-1 text-xs text-slate-500">AI 논문 데이터 검증 · 확률 · 컴퓨터 난수</p>
+          </div>
+          <div class="bg-rose-50 rounded-xl p-3.5 flex flex-col justify-between">
+            <p class="text-xs font-semibold text-rose-700 uppercase">원문 바로가기</p>
+            <a href="https://www.chosun.com/economy/tech_it/2026/12/20/5ZG6DZDLS5GRDABEH2OYGST54Y/" target="_blank" rel="noopener noreferrer"
+               class="mt-1.5 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs sm:text-sm transition">
+              기사 원문 클릭하기 ↗
+            </a>
+            <p class="mt-1.5 text-[11px] text-rose-800 break-all">https://www.chosun.com/economy/tech_it/2026/12/20/5ZG6DZDLS5GRDABEH2OYGST54Y/</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Core Summary + Venn / Inclusion-Exclusion Visual -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-6 bg-rose-600 rounded-full inline-block"></span>
+            핵심 이슈 3분 요약
+          </h2>
+          <div class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <p>
+              <strong>1. AI로 수백만 편의 논문 속 '난수 흔적' 추적:</strong> 과학 논문 검증업체 <strong>블랙라이트</strong>(100만 편 이상 분석)와 비영리 단체 <strong>메타사이언스 옵서버토리</strong>(약 800만 편 분석)가 AI로 논문의 공개 데이터를 추출해 컴퓨터 난수와 대조한 결과, 중복 171편을 제외한 총 <strong>744편</strong>에서 컴퓨터 난수 생성 흔적이 발견됐습니다.
+            </p>
+            <p>
+              <strong>2. 왜 난수 흔적을 역추적할 수 있을까?</strong> 컴퓨터 난수 생성 프로그램은 일정한 수학적 계산 규칙과 초기값(Seed)으로 불규칙해 보이는 숫자를 만듭니다. 같은 규칙과 초기값을 쓰면 <strong>똑같은 숫자가 같은 순서로 재현</strong>되는 성질을 역이용한 것입니다.
+            </p>
+            <p>
+              <strong>3. 소수점 아래 14자리 일치, 확률 10<sup>&minus;200</sup>:</strong> PLOS One에 실린 한 육상선수 산소섭취량 논문 수치가 난수 변환값과 소수점 아래 14자리까지 일치해, 우연히 같을 확률이 약 <strong>10<sup>200</sup>분의 1</strong>로 제시됐습니다. 다만 과학계는 난수 흔적만으로 고의 조작이라 단정할 수 없으며, 코딩·데이터 처리 실수와 명확히 구분해야 한다고 지적합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col justify-between space-y-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">포함-배제의 원리로 읽는 744편</h3>
+            <p class="text-xs text-slate-500 mt-0.5">n(A &cup; B) = 500 + 415 &minus; 171 = <strong>744편</strong></p>
+          </div>
+          <!-- Clean SVG Venn Diagram -->
+          <svg viewBox="0 0 360 180" class="w-full h-auto" role="img" aria-label="블랙라이트 500편과 메타사이언스 옵서버토리 415편 중복 171편 벤다이어그램">
+            <circle cx="132" cy="92" r="68" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.5" opacity="0.88" />
+            <circle cx="228" cy="92" r="68" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5" opacity="0.78" />
+            <text x="98" y="84" text-anchor="middle" fill="#9f1239" font-size="13" font-weight="bold">블랙라이트</text>
+            <text x="98" y="106" text-anchor="middle" fill="#881337" font-size="18" font-weight="bold">329</text>
+            <text x="98" y="122" text-anchor="middle" fill="#9f1239" font-size="10">(전체 500)</text>
+
+            <text x="180" y="84" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">중복</text>
+            <text x="180" y="106" text-anchor="middle" fill="#0f172a" font-size="18" font-weight="bold">171</text>
+
+            <text x="262" y="84" text-anchor="middle" fill="#3730a3" font-size="11" font-weight="bold">메타사이언스</text>
+            <text x="262" y="106" text-anchor="middle" fill="#312e81" font-size="18" font-weight="bold">244</text>
+            <text x="262" y="122" text-anchor="middle" fill="#3730a3" font-size="10">(전체 415)</text>
+          </svg>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs">
+            <div class="bg-rose-50 rounded-lg p-2">
+              <p class="font-bold text-rose-700 text-sm sm:text-base">744편</p>
+              <p class="text-slate-600">중복 제외 총계</p>
+            </div>
+            <div class="bg-indigo-50 rounded-lg p-2">
+              <p class="font-bold text-indigo-700 text-sm sm:text-base">14자리</p>
+              <p class="text-slate-600">소수점 일치 사례</p>
+            </div>
+            <div class="bg-slate-100 rounded-lg p-2">
+              <p class="font-bold text-slate-800 text-sm sm:text-base">10<sup>&minus;200</sup></p>
+              <p class="text-slate-600">우연 일치 확률</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Callout Banner to Deep-Dive Page -->
+      <section class="bg-gradient-to-r from-rose-600 to-indigo-600 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold">고등학생 눈높이 개념 해설 + 의사난수 실험실</span>
+          <h2 class="text-lg sm:text-xl font-bold">초기값(Seed)만 같으면 정말 똑같은 '난수'가 나올까?</h2>
+          <p class="text-xs sm:text-sm text-rose-100">
+            나머지 연산(mod)으로 만든 의사난수 생성기에 직접 시드 값을 넣고 재현 실험을 해 보며, 소수점 자리 일치 확률도 계산해 보세요.
+          </p>
+        </div>
+        <button type="button" data-view="deep" class="go-deep-btn shrink-0 px-5 py-3 rounded-xl bg-white text-rose-700 hover:bg-rose-50 font-bold text-sm shadow transition">
+          고교 심층 탐구 &amp; 실험실 열기 →
+        </button>
+      </section>
+
+      <!-- Section 3: Key Cases Filter -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">기사 속 주요 사례와 신중론</h2>
+            <p class="text-xs text-slate-500 mt-0.5">해외 대표 사례와 국내 연구진의 해명·유의점을 나눠 확인하세요.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn filter-btn-active px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 transition">전체 보기</button>
+            <button type="button" data-filter="global" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">해외 · 대표 사례</button>
+            <button type="button" data-filter="local" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">국내 · 신중론</button>
+          </div>
+        </div>
+        <div id="casesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- Section 4: High School Curriculum Tabs -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">고등학생을 위한 교과 연계 &amp; 탐구 가이드</h2>
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <button type="button" data-tab="set" class="tab-btn tab-btn-active px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition">① 공통수학 · 집합과 포함-배제</button>
+          <button type="button" data-tab="prob" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">② 확률과 통계 · 10⁻²⁰⁰의 의미</button>
+          <button type="button" data-tab="ethics" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">③ 세특 · 조작과 오류의 구분</button>
+        </div>
+        <div id="tabContent" class="text-sm sm:text-base text-slate-700 leading-relaxed"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: HIGH SCHOOL DEEP-DIVE & INTERACTIVE LAB -->
+    <section id="view-deep" class="hidden space-y-6">
+      <!-- Top Back Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+        <button type="button" data-view="brief" class="back-brief-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition">
+          ← 이슈 브리핑으로 돌아가기
+        </button>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium">고등학생 눈높이 개념 해설 &amp; 의사난수(PRNG) 실험실</p>
+      </div>
+
+      <!-- 3 Concept Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 text-xs font-bold">개념 1 · 의사난수(PRNG)</span>
+          <h3 class="text-lg font-bold text-slate-900">컴퓨터는 '규칙'으로 무작위를 흉내 낸다</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            일반적인 프로그램의 난수 생성기는 주사위처럼 진짜 우연을 뽑는 게 아니라, <strong>결정론적 수학 공식</strong>(예: <i>X<sub>n+1</sub> = (aX<sub>n</sub> + c) mod m</i>)을 반복해 숫자를 만듭니다. 그래서 초기값(Seed)만 같으면 언제 어디서나 똑같은 숫자가 다시 나옵니다.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">개념 2 · 독립 시행과 곱셈정리</span>
+          <h3 class="text-lg font-bold text-slate-900">10<sup>&minus;200</sup>이 얼마나 작은 수일까?</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            소수점 한 자리가 우연히 맞을 확률은 1/10입니다. 서로 독립인 숫자 14자리가 모두 맞을 확률만 해도 10<sup>&minus;14</sup>(100조 분의 1)이며, 이런 값이 15명분 데이터에서 연달아 맞으면 확률은 순식간에 <strong>10<sup>&minus;200</sup></strong> 수준으로 줄어듭니다.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">개념 3 · 과학적 해석의 원칙</span>
+          <h3 class="text-lg font-bold text-slate-900">우연은 아니지만, 의도는 따로 확인해야</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            확률이 극단적으로 낮다는 것은 <strong>"자연스러운 실측값만으로 생기기 어렵다"</strong>는 뜻입니다. 그러나 그것이 고의적 데이터 조작인지, 테스트용 코드를 실수로 섞은 기술적 오류인지는 원본 데이터와 재현 검증으로 구분해야 합니다.
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Lab 1: Linear Congruential Generator (LCG) Seed Reproducibility Lab -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-rose-200 space-y-5">
+        <div>
+          <span class="text-xs font-semibold text-rose-600 uppercase tracking-wider">인터랙티브 실험실 ① · 나머지 연산과 의사난수</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">초기값(Seed) 재현 실험기: X<sub>n+1</sub> = (1103515245·X<sub>n</sub> + 12345) mod 2<sup>31</sup></h2>
+          <p class="text-sm text-slate-600 mt-1">
+            원하는 정수 초기값(Seed)을 넣고 실행해 보세요. <strong>같은 Seed로 두 번 돌린 결과</strong>와 <strong>Seed를 1만 바꾼 결과</strong>를 한눈에 비교할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <label for="seedInput" class="text-xs sm:text-sm font-bold text-slate-800">초기값(Seed):</label>
+          <input id="seedInput" type="number" value="42" min="1" max="999999" class="w-28 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-900 focus:outline-none focus:border-rose-500" />
+          <button type="button" id="runPrngBtn" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition">
+            난수 6개 생성 &amp; 비교하기
+          </button>
+          <button type="button" id="randomSeedBtn" class="px-3 py-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-semibold transition">
+            다른 Seed 무작위 선택
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-slate-900 text-white rounded-xl p-4 space-y-2">
+            <p class="font-bold text-rose-300" id="run1Title">실행 A (Seed = 42)</p>
+            <ol id="run1List" class="space-y-1 font-mono text-slate-200"></ol>
+          </div>
+          <div class="bg-slate-900 text-white rounded-xl p-4 space-y-2">
+            <p class="font-bold text-emerald-300" id="run2Title">실행 B (같은 Seed = 42 재실행)</p>
+            <ol id="run2List" class="space-y-1 font-mono text-emerald-200"></ol>
+          </div>
+          <div class="bg-slate-900 text-white rounded-xl p-4 space-y-2">
+            <p class="font-bold text-sky-300" id="run3Title">실행 C (Seed + 1 = 43)</p>
+            <ol id="run3List" class="space-y-1 font-mono text-sky-200"></ol>
+          </div>
+        </div>
+        <p class="text-xs text-slate-600 bg-rose-50/70 border border-rose-100 rounded-xl p-3">
+          <strong>관찰 포인트:</strong> 실행 A와 실행 B는 소수점 아래 6자리까지 <strong>100% 동일</strong>합니다. 반면 Seed를 겨우 1 바꾼 실행 C는 완전히 다른 숫자가 나옵니다. 바로 이 '재현성' 덕분에 검증 프로그램이 논문 속 숫자가 컴퓨터 난수인지 역추적할 수 있습니다.
+        </p>
+      </div>
+
+      <!-- Interactive Lab 2: Decimal Digit Match Probability -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+          <div>
+            <span class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">인터랙티브 실험실 ② · 독립 시행과 로그 눈금</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">소수점 아래 k자리까지 우연히 일치할 확률은?</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              단일 숫자 1개에서 소수점 아래 <i>k</i>자리가 모두 우연히 맞을 확률(10<sup>&minus;<i>k</i></sup>)을 비교해 보세요.
+            </p>
+          </div>
+          <div class="sm:w-56 shrink-0 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+              <label for="digitSlider">일치 자리수 (k)</label>
+              <span id="digitVal" class="text-indigo-700 font-bold">14자리</span>
+            </div>
+            <input id="digitSlider" type="range" min="1" max="14" value="14" class="w-full accent-indigo-600 cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-center">
+          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3">
+            <p class="text-xs text-indigo-700 font-medium">숫자 1개가 소수점 k자리까지 일치할 확률</p>
+            <p id="singleProbVal" class="text-xl font-bold text-indigo-900 mt-0.5">1 / 100,000,000,000,000</p>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+            <p class="text-xs text-rose-700 font-medium">기사 속 PLOS One 사례(다수 데이터 일치)</p>
+            <p class="text-xl font-bold text-rose-900 mt-0.5">약 1 / 10<sup>200</sup></p>
+          </div>
+        </div>
+
+        <div class="relative h-56">
+          <canvas id="probChart"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      // 0. View Switcher
+      const viewBrief = document.getElementById('view-brief');
+      const viewDeep = document.getElementById('view-deep');
+      const navButtons = document.querySelectorAll('.view-nav-btn');
+
+      function switchView(target) {
+        if (target === 'deep') {
+          viewBrief.classList.add('hidden');
+          viewDeep.classList.remove('hidden');
+        } else {
+          viewDeep.classList.add('hidden');
+          viewBrief.classList.remove('hidden');
+        }
+        navButtons.forEach((btn) => {
+          if (btn.dataset.view === target) {
+            btn.classList.add('nav-pill-active');
+            btn.classList.remove('text-slate-300');
+          } else {
+            btn.classList.remove('nav-pill-active');
+            btn.classList.add('text-slate-300');
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-view]').forEach((el) => {
+        el.addEventListener('click', function () {
+          switchView(this.dataset.view);
+        });
+      });
+
+      // 1. Key Cases Filter Cards
+      const casesData = [
+        {
+          type: 'global',
+          badge: '해외 · 대표 사례',
+          title: 'PLOS One 육상 선수 15명 산소섭취량 논문',
+          desc: '컴퓨터로 생성한 난수를 일정한 방식으로 변환하자 논문의 실측 수치와 소수점 아래 14자리까지 일치했습니다. 우연 일치 확률은 약 10의 200제곱 분의 1로 분석됐습니다.'
+        },
+        {
+          type: 'global',
+          badge: '해외 · 자체 검증',
+          title: '노벨 화학상 베이커 교수 연구실 (워싱턴대)',
+          desc: '인공 단백질 나노입자 논문에서 데이터 이상이 제기되자 공식 사과 후 전자현미경 사진 67장에서 2,369개를 재측정했으며, 논문 200여 편을 AI로 자체 검증해 추가 3편의 문제 소지를 확인했습니다.'
+        },
+        {
+          type: 'local',
+          badge: '국내 · 파장',
+          title: '국가과학기술자 후보 2명 참여 논문 포함',
+          desc: 'A 교수의 양자점 LED 밝기 변동 데이터와 B 교수의 습도 변색 소재 그래프 8개(매트랩 난수 흔적)가 블랙라이트 목록에 포함됐습니다.'
+        },
+        {
+          type: 'local',
+          badge: '신중론 · 해명',
+          title: '"고의 조작과 기술적 오류는 구분해야"',
+          desc: 'B 교수는 가로축에 더할 값이 세로축에 더해진 코딩 실수라며 원본 데이터로 재현을 확인했다고 해명했습니다. 과학계 일각도 테스트용 데이터 혼입 등 다양한 가능성을 언급했습니다.'
+        }
+      ];
+
+      function renderCases(filter) {
+        const container = document.getElementById('casesContainer');
+        const items = filter === 'all' ? casesData : casesData.filter((d) => d.type === filter);
+        container.innerHTML = items.map((c) => {
+          const badgeCls = c.type === 'global'
+            ? 'bg-rose-100 text-rose-800'
+            : 'bg-indigo-100 text-indigo-800';
+          return `
+            <article class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+              <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded ${badgeCls}">${c.badge}</span>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">${c.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${c.desc}</p>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.remove('filter-btn-active');
+            b.classList.add('bg-white', 'text-slate-700');
+          });
+          this.classList.add('filter-btn-active');
+          this.classList.remove('bg-white', 'text-slate-700');
+          renderCases(this.dataset.filter);
+        });
+      });
+
+      // 2. Curriculum Tabs
+      const tabDetails = {
+        set: `
+          <div class="space-y-2.5 bg-rose-50/70 p-4 rounded-xl border border-rose-100">
+            <p class="font-bold text-slate-900">두 기관의 적발 목록을 합칠 때 왜 171을 뺄까?</p>
+            <p>블랙라이트 목록(A) 500편과 메타사이언스 옵서버토리 목록(B) 415편을 그대로 더하면 915편이 되지만, 양쪽 모두에 들어간 <strong>교집합 171편이 두 번 세어집니다.</strong> 따라서 공통수학에서 배우는 포함-배제의 원리 <i>n(A &cup; B) = n(A) + n(B) &minus; n(A &cap; B)</i>에 따라 <strong>744편</strong>이 됩니다.</p>
+          </div>
+        `,
+        prob: `
+          <div class="space-y-2.5 bg-indigo-50/60 p-4 rounded-xl border border-indigo-100">
+            <p class="font-bold text-slate-900">희귀 사건의 확률과 통계적 가설검정</p>
+            <p>우연히 일어날 확률이 10<sup>&minus;200</sup>에 가깝다는 것은 우주 전체의 원자 수(약 10<sup>80</sup>개)를 아득히 뛰어넘는 희박함입니다. 고교 「확률과 통계」의 귀무가설 기각 논리와 맞닿아 있습니다.</p>
+          </div>
+        `,
+        ethics: `
+          <div class="space-y-2.5 bg-emerald-50/60 p-4 rounded-xl border border-emerald-100">
+            <p class="font-bold text-slate-900">탐구 보고서 및 교실 토론 추천 질문</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>탐구 주제 1:</strong> 파이썬이나 스프레드시트에서 <code>seed</code>를 고정했을 때와 안 했을 때 난수 결과를 비교하고, 왜 AI가 의사난수 흔적을 탐지할 수 있는지 정리하기</li>
+              <li><strong>토론 주제 2:</strong> "데이터 검증 AI가 과거 수백만 편 논문의 오류를 한꺼번에 찾아내는 시대, 과학자는 연구 윤리와 코드 관리에서 무엇을 바꿔야 할까?"</li>
+            </ul>
+          </div>
+        `
+      };
+
+      function renderTab(key) {
+        document.getElementById('tabContent').innerHTML = tabDetails[key];
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('tab-btn-active');
+            b.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          this.classList.add('tab-btn-active');
+          this.classList.remove('bg-slate-100', 'text-slate-700');
+          renderTab(this.dataset.tab);
+        });
+      });
+
+      // 3. Lab 1: LCG PRNG Simulator (using BigInt for exact 31-bit arithmetic)
+      function generateLcg(seed, count) {
+        let state = BigInt(Math.max(1, Math.floor(Math.abs(seed))));
+        const a = 1103515245n;
+        const c = 12345n;
+        const m = 2147483648n; // 2^31
+        const out = [];
+        for (let i = 0; i < count; i++) {
+          state = (a * state + c) % m;
+          const u = Number(state) / 2147483648;
+          out.push(u.toFixed(6));
+        }
+        return out;
+      }
+
+      function renderPrng() {
+        const seedInput = document.getElementById('seedInput');
+        let seed = parseInt(seedInput.value, 10);
+        if (isNaN(seed) || seed < 1) {
+          seed = 42;
+          seedInput.value = 42;
+        }
+        const run1 = generateLcg(seed, 6);
+        const run2 = generateLcg(seed, 6);
+        const run3 = generateLcg(seed + 1, 6);
+
+        document.getElementById('run1Title').textContent = '실행 A (Seed = ' + seed + ')';
+        document.getElementById('run2Title').textContent = '실행 B (같은 Seed = ' + seed + ' 재실행)';
+        document.getElementById('run3Title').textContent = '실행 C (Seed + 1 = ' + (seed + 1) + ')';
+
+        document.getElementById('run1List').innerHTML = run1.map((v, i) => `<li>#${i + 1}: ${v}</li>`).join('');
+        document.getElementById('run2List').innerHTML = run2.map((v, i) => `<li>#${i + 1}: ${v} ✓</li>`).join('');
+        document.getElementById('run3List').innerHTML = run3.map((v, i) => `<li>#${i + 1}: ${v}</li>`).join('');
+      }
+
+      document.getElementById('runPrngBtn').addEventListener('click', renderPrng);
+      document.getElementById('randomSeedBtn').addEventListener('click', () => {
+        document.getElementById('seedInput').value = Math.floor(Math.random() * 9999) + 1;
+        renderPrng();
+      });
+
+      // 4. Lab 2: Decimal Digit Match Probability Chart
+      const pCtx = document.getElementById('probChart').getContext('2d');
+      const probChart = new Chart(pCtx, {
+        type: 'bar',
+        data: {
+          labels: [],
+          datasets: [{
+            label: '일치 확률의 음의 지수 (-log10 P)',
+            data: [],
+            backgroundColor: [],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) { return '확률: 1 / 10^' + ctx.parsed.y; }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 15,
+              title: { display: true, text: '1 / 10^k (지수 k)' }
+            }
+          }
+        }
+      });
+
+      function updateProb() {
+        const k = parseInt(document.getElementById('digitSlider').value, 10);
+        document.getElementById('digitVal').textContent = k + '자리';
+        const denom = Math.pow(10, k).toLocaleString();
+        document.getElementById('singleProbVal').textContent = '1 / ' + denom;
+
+        const labels = [];
+        const data = [];
+        const colors = [];
+        for (let i = 1; i <= 14; i++) {
+          labels.push(i + '자리');
+          data.push(i);
+          colors.push(i === k ? '#e11d48' : '#cbd5e1');
+        }
+        probChart.data.labels = labels;
+        probChart.data.datasets[0].data = data;
+        probChart.data.datasets[0].backgroundColor = colors;
+        probChart.update();
+      }
+
+      document.getElementById('digitSlider').addEventListener('input', updateProb);
+
+      // Initial renders
+      renderCases('all');
+      renderTab('set');
+      renderPrng();
+      updateProb();
+    })();
+  </script>
+</body>
+</html>
