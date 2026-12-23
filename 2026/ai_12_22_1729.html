@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[수학·AI 이슈] 12월 22일 국가 수학의 날 — 라마누잔의 유산과 택시 수 1729</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-btn-active {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+    .filter-btn-active {
+      background-color: #d97706;
+      color: #ffffff;
+      border-color: #d97706;
+    }
+    .nav-pill-active {
+      background-color: #d97706;
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(217, 119, 6, 0.35);
+    }
+    .target-btn-active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-100 selection:text-amber-900">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+    <!-- Top Header -->
+    <header class="bg-gradient-to-br from-slate-900 via-amber-950 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">수학·AI 이슈 아카이브</span>
+          <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">2026-12-23 브리핑</span>
+        </div>
+        <!-- Page Switcher -->
+        <nav aria-label="페이지 이동" class="inline-flex rounded-xl bg-slate-950/50 p-1 border border-slate-700">
+          <button type="button" data-view="brief" class="view-nav-btn nav-pill-active px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+            이슈 브리핑
+          </button>
+          <button type="button" data-view="deep" class="view-nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition">
+            고교 심층 탐구 &amp; 실험실
+          </button>
+        </nav>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+        12월 22일 '국가 수학의 날' — AI가 난제를 푸는 2026년, <br class="hidden sm:inline" />
+        다시 떠오르는 라마누잔의 직관과 창의성
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+        매년 12월 22일은 스리니바사 라마누잔의 탄생일을 기리는 인도의 '국가 수학의 날'입니다. 3,900개의 공식을 남긴 그의 유산과 유명한 택시 수 1729를 함께 탐구해 봅니다.
+      </p>
+    </header>
+
+    <!-- VIEW 1: BRIEF OVERVIEW -->
+    <main id="view-brief" class="space-y-6">
+      <!-- Priority 1: Top Source & Verification Block -->
+      <section aria-label="참고 원문 및 검증 링크" class="bg-white border-2 border-amber-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center gap-2 pb-3 border-b border-slate-100">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-bold">1</span>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">참고 원문 및 검증 링크</h2>
+        </div>
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-slate-50 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-slate-500 uppercase">원문 제목</p>
+            <p class="mt-1 font-semibold text-slate-900">National Mathematics Day 2026: Why India celebrates Ramanujan's legacy</p>
+            <p class="mt-1 text-xs text-slate-500">2026 국가 수학의 날: 라마누잔의 유산을 기리는 이유</p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3.5">
+            <p class="text-xs font-semibold text-slate-500 uppercase">매체 · 필자 · 발행일</p>
+            <p class="mt-1 font-medium text-slate-800">Business Standard (Princess Sonika)<br />2026년 12월 22일</p>
+            <p class="mt-1 text-xs text-slate-500">수학사 · 정수론 · 수학적 창의성</p>
+          </div>
+          <div class="bg-amber-50 rounded-xl p-3.5 flex flex-col justify-between">
+            <p class="text-xs font-semibold text-amber-800 uppercase">원문 바로가기</p>
+            <a href="https://www.business-standard.com/india-news/national-mathematics-day-2026-who-is-srinivasa-ramanujan-check-details-nc-126122200362_1.html" target="_blank" rel="noopener noreferrer"
+               class="mt-1.5 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs sm:text-sm transition">
+              기사 원문 클릭하기 ↗
+            </a>
+            <p class="mt-1.5 text-[11px] text-amber-900 break-all">https://www.business-standard.com/india-news/national-mathematics-day-2026-who-is-srinivasa-ramanujan-check-details-nc-126122200362_1.html</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Core Summary + Key Numbers -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-6 bg-amber-600 rounded-full inline-block"></span>
+            핵심 이슈 3분 요약
+          </h2>
+          <div class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <p>
+              <strong>1. 12월 22일 '국가 수학의 날':</strong> 인도는 천재 수학자 <strong>스리니바사 라마누잔(Srinivasa Ramanujan)</strong>의 탄생일인 12월 22일을 매년 국가 수학의 날로 기념하며, 학생들의 수학적 호기심과 문제 해결 열정을 북돋우고 있습니다.
+            </p>
+            <p>
+              <strong>2. 32세의 짧은 생애, 약 3,900개의 발견:</strong> 인도 정부(PIB) 자료에 따르면 라마누잔은 공식적인 고등 교육의 문턱을 넘기 어려운 환경에서도 독학으로 약 <strong>3,900개의 수학적 공식과 방정식</strong>을 발견했습니다. 이후 영국 케임브리지대 G. H. 하디(G. H. Hardy) 교수와의 협업으로 세계 수학계에 이름을 알렸습니다.
+            </p>
+            <p>
+              <strong>3. AI 수학 시대가 되묻는 '수학의 본질':</strong> 2026년 들어 AI가 리만 가설이나 나비에-스토크스 방정식 같은 오랜 난제를 건드렸다는 뉴스가 쏟아지고 있습니다. 기사에서는 라마누잔의 날이 주는 메시지로 <strong>"수학은 숫자와 공식만이 아니라 호기심·창의성·논리로 새로운 가능성을 찾는 학문"</strong>임을 강조합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col justify-between space-y-3">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">숫자로 보는 라마누잔</h3>
+          <div class="grid grid-cols-1 gap-3">
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-amber-800">인도 국가 수학의 날</p>
+                <p class="text-xs text-slate-600 mt-0.5">라마누잔 탄생일 기념</p>
+              </div>
+              <p class="text-2xl font-bold text-amber-700">12월 22일</p>
+            </div>
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-indigo-800">독립적으로 남긴 수학적 결과</p>
+                <p class="text-xs text-slate-600 mt-0.5">인도 정부(PIB) 발표 기준</p>
+              </div>
+              <p class="text-2xl font-bold text-indigo-700">약 3,900개</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-slate-700">타계 당시 나이</p>
+                <p class="text-xs text-slate-500 mt-0.5">1920년 4월 26일 별세</p>
+              </div>
+              <p class="text-2xl font-bold text-slate-900">만 32세</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Callout Banner to Deep-Dive Page -->
+      <section class="bg-gradient-to-r from-amber-600 to-orange-600 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold">고등학생 눈높이 개념 해설 + 택시 수 1729 실험실</span>
+          <h2 class="text-lg sm:text-xl font-bold">서로 다른 두 세제곱의 합으로 표현되는 신비한 수, 직접 찾아볼까?</h2>
+          <p class="text-xs sm:text-sm text-amber-100">
+            하디가 "재미없는 숫자"라고 말했던 1729를 라마누잔이 어떻게 바라봤는지 알아보고, a³ + b³ 슬라이더로 택시 수(1729, 4104, 13832)를 직접 분해해 보세요.
+          </p>
+        </div>
+        <button type="button" data-view="deep" class="go-deep-btn shrink-0 px-5 py-3 rounded-xl bg-white text-amber-700 hover:bg-amber-50 font-bold text-sm shadow transition">
+          고교 심층 탐구 &amp; 실험실 열기 →
+        </button>
+      </section>
+
+      <!-- Section 3: Filterable Highlights -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">핵심 포인트 모아보기</h2>
+            <p class="text-xs text-slate-500 mt-0.5">라마누잔의 발자취와 2026년 AI 수학 시대의 시사점을 비교해 보세요.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn filter-btn-active px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 transition">전체 보기</button>
+            <button type="button" data-filter="legacy" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">생애 · 업적</button>
+            <button type="button" data-filter="ai" class="filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">2026 AI 시대</button>
+          </div>
+        </div>
+        <div id="highlightsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- Section 4: High School Curriculum Tabs -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">고등학생을 위한 교과 연계 &amp; 탐구 가이드</h2>
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <button type="button" data-tab="cube" class="tab-btn tab-btn-active px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition">① 공통수학 · 곱셈공식과 세제곱의 합</button>
+          <button type="button" data-tab="proof" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">② 수학과 AI · 직관과 형식 검증</button>
+          <button type="button" data-tab="inquiry" class="tab-btn px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 transition">③ 세특 · 수학자 탐구 보고서 팁</button>
+        </div>
+        <div id="tabContent" class="text-sm sm:text-base text-slate-700 leading-relaxed"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: HIGH SCHOOL DEEP-DIVE & INTERACTIVE LAB -->
+    <section id="view-deep" class="hidden space-y-6">
+      <!-- Top Back Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+        <button type="button" data-view="brief" class="back-brief-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition">
+          ← 이슈 브리핑으로 돌아가기
+        </button>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium">고등학생 눈높이 개념 해설 &amp; 택시 수 1729 실험실</p>
+      </div>
+
+      <!-- 3 Concept Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-bold">개념 1 · 직관 vs 증명</span>
+          <h3 class="text-lg font-bold text-slate-900">라마누잔의 노트와 하디의 엄밀함</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            라마누잔은 놀라운 직관으로 수많은 공식을 발견했고, 하디는 이를 유럽 수학계의 엄밀한 논리 체계로 증명·정리하는 데 힘을 보탰습니다. <strong>'발견'과 '검증'의 완벽한 협업</strong>은 오늘날 AI와 인간 수학자의 관계와도 닮아 있습니다.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">개념 2 · 하디-라마누잔 수</span>
+          <h3 class="text-lg font-bold text-slate-900">1729 = 1³ + 12³ = 9³ + 10³</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            1729는 <strong>서로 다른 두 양의 정수의 세제곱의 합으로 두 가지 방식으로 표현되는 가장 작은 자연수</strong>입니다. 하디가 병문안을 오며 탄 택시 번호 1729를 평범한 숫자라 말하자, 라마누잔이 곧바로 이 성질을 답했다는 일화로 유명합니다.
+          </p>
+        </article>
+
+        <article class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">개념 3 · 인수분해 연결</span>
+          <h3 class="text-lg font-bold text-slate-900">a³ + b³ = (a+b)(a²−ab+b²)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            고교 공통수학의 세제곱의 합 인수분해 공식을 쓰면 1729를 빠르게 확인할 수 있습니다. 예를 들어 <i>9³ + 10³ = (9+10)(81−90+100) = 19 × 91 = 1729</i>, <i>1³ + 12³ = 13 × 133 = 1729</i>입니다!
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Lab: Taxicab Number Explorer -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-amber-200 space-y-5">
+        <div>
+          <span class="text-xs font-semibold text-amber-700 uppercase tracking-wider">고교 수학 인터랙티브 실험실</span>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">세제곱의 합(a³ + b³) 택시 수 탐색기</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            목표 택시 수를 고른 뒤 <i>a</i>, <i>b</i> 슬라이더를 조절해 <strong>a³ + b³ = 목표 수</strong>가 되는 조합을 직접 찾아보세요!
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 mr-1">목표 택시 수:</span>
+          <button type="button" data-target="1729" class="target-btn target-btn-active px-3.5 py-1.5 text-xs font-bold rounded-lg border border-slate-200 transition">1729 (1번째)</button>
+          <button type="button" data-target="4104" class="target-btn px-3.5 py-1.5 text-xs font-bold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">4104 (2번째)</button>
+          <button type="button" data-target="13832" class="target-btn px-3.5 py-1.5 text-xs font-bold rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">13832 (3번째)</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-5 space-y-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>자연수 a</span>
+                <span id="aVal" class="text-amber-700 font-bold">9 (a³ = 729)</span>
+              </div>
+              <input id="aSlider" type="range" min="1" max="24" step="1" value="9" class="w-full accent-amber-600 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span>자연수 b</span>
+                <span id="bVal" class="text-indigo-700 font-bold">10 (b³ = 1,000)</span>
+              </div>
+              <input id="bSlider" type="range" min="1" max="24" step="1" value="10" class="w-full accent-indigo-600 cursor-pointer" />
+            </div>
+
+            <div id="sumStatusBox" class="rounded-xl p-3.5 border text-center space-y-1">
+              <p id="sumExpr" class="text-lg font-bold font-mono">9³ + 10³ = 1,729</p>
+              <p id="sumMsg" class="text-xs font-semibold"></p>
+            </div>
+
+            <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-1.5 text-xs">
+              <p class="font-bold text-slate-700">찾아야 할 두 가지 표현:</p>
+              <p id="hintText" class="text-slate-600"></p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="text-sm font-bold text-slate-900">두 세제곱의 비율 비교 (내 조합 vs 정답 조합)</h3>
+            <div class="relative h-64">
+              <canvas id="taxiChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      // 0. View Switcher
+      const viewBrief = document.getElementById('view-brief');
+      const viewDeep = document.getElementById('view-deep');
+      const navButtons = document.querySelectorAll('.view-nav-btn');
+
+      function switchView(target) {
+        if (target === 'deep') {
+          viewBrief.classList.add('hidden');
+          viewDeep.classList.remove('hidden');
+          updateTaxi();
+        } else {
+          viewDeep.classList.add('hidden');
+          viewBrief.classList.remove('hidden');
+        }
+        navButtons.forEach((btn) => {
+          if (btn.dataset.view === target) {
+            btn.classList.add('nav-pill-active');
+            btn.classList.remove('text-slate-300');
+          } else {
+            btn.classList.remove('nav-pill-active');
+            btn.classList.add('text-slate-300');
+          }
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-view]').forEach((el) => {
+        el.addEventListener('click', function () {
+          switchView(this.dataset.view);
+        });
+      });
+
+      // 1. Highlights Filter Cards
+      const highlightsData = [
+        {
+          type: 'legacy',
+          badge: '생애 · 업적',
+          title: '독학으로 일궈낸 약 3,900개의 공식',
+          desc: '인도 정부(PIB) 발표에 따르면 라마누잔은 생애 동안 독립적으로 약 3,900개의 수학적 결과(공식·방정식)를 발견해 현대 정수론과 해석학에 큰 유산을 남겼습니다.'
+        },
+        {
+          type: 'legacy',
+          badge: '협업',
+          title: '케임브리지대 G. H. 하디와의 만남',
+          desc: '라마누잔이 보낸 편지를 알아본 하디 교수와의 협업은, 독창적 직관과 엄밀한 증명이 만나 세계적 성취로 이어진 대표적 사례입니다.'
+        },
+        {
+          type: 'ai',
+          badge: '2026 AI 시대',
+          title: 'AI 난제 도전 물결 속 수학자의 역할',
+          desc: '2026년 AI 모델들이 리만 가설이나 나비에-스토크스 방정식 같은 오랜 난제 풀이에 잇달아 도전하면서, 인간 수학자의 직관과 검증의 가치가 더욱 주목받고 있습니다.'
+        },
+        {
+          type: 'ai',
+          badge: '메시지',
+          title: '숫자를 넘어 호기심·창의성·논리로',
+          desc: '국가 수학의 날은 단순히 공식을 외우는 날이 아니라, 라마누잔처럼 호기심과 창의성을 바탕으로 새로운 수학적 가능성을 탐색하도록 격려하는 날입니다.'
+        }
+      ];
+
+      function renderHighlights(filter) {
+        const container = document.getElementById('highlightsContainer');
+        const items = filter === 'all' ? highlightsData : highlightsData.filter((d) => d.type === filter);
+        container.innerHTML = items.map((item) => {
+          const cls = item.type === 'legacy' ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-800';
+          return `
+            <article class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+              <span class="inline-block px-2 py-0.5 text-[11px] font-bold rounded ${cls}">${item.badge}</span>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">${item.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.desc}</p>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.filter-btn').forEach((b) => {
+            b.classList.remove('filter-btn-active');
+            b.classList.add('bg-white', 'text-slate-700');
+          });
+          this.classList.add('filter-btn-active');
+          this.classList.remove('bg-white', 'text-slate-700');
+          renderHighlights(this.dataset.filter);
+        });
+      });
+
+      // 2. Curriculum Tabs
+      const tabDetails = {
+        cube: `
+          <div class="space-y-2.5 bg-amber-50/70 p-4 rounded-xl border border-amber-100">
+            <p class="font-bold text-slate-900">인수분해 공식으로 만나는 택시 수 1729</p>
+            <p>공통수학의 세제곱의 합 공식 <i>a³ + b³ = (a + b)(a² &minus; ab + b²)</i>을 적용하면 복잡한 세제곱 계산 없이도 1729 = 13 × 133 = 19 × 91처럼 두 가지 분해를 바로 확인할 수 있습니다.</p>
+          </div>
+        `,
+        proof: `
+          <div class="space-y-2.5 bg-indigo-50/60 p-4 rounded-xl border border-indigo-100">
+            <p class="font-bold text-slate-900">라마누잔-하디 협업과 AI-인간 협업의 닮은 점</p>
+            <p>라마누잔이 증명 없는 대담한 추측(직관)을 던지고 하디가 이를 엄밀하게 증명했듯, 오늘날 AI가 거대한 후보 증명을 제안하면 인간 수학자와 기계 검증기가 그 참·거짓과 의미를 해독합니다.</p>
+          </div>
+        `,
+        inquiry: `
+          <div class="space-y-2.5 bg-emerald-50/60 p-4 rounded-xl border border-emerald-100">
+            <p class="font-bold text-slate-900">탐구 보고서·세특 확장 아이디어</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>아이디어 1:</strong> 파이썬 반복문으로 10,000 이하의 모든 택시 수(1729, 4104 등)를 찾는 알고리즘 작성해 보기</li>
+              <li><strong>아이디어 2:</strong> "만약 라마누잔이 2026년에 AI 증명 도구를 만났다면 어떤 연구를 했을까?"를 주제로 수학과 기술의 관계 에세이 쓰기</li>
+            </ul>
+          </div>
+        `
+      };
+
+      function renderTab(key) {
+        document.getElementById('tabContent').innerHTML = tabDetails[key];
+      }
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('tab-btn-active');
+            b.classList.add('bg-slate-100', 'text-slate-700');
+          });
+          this.classList.add('tab-btn-active');
+          this.classList.remove('bg-slate-100', 'text-slate-700');
+          renderTab(this.dataset.tab);
+        });
+      });
+
+      // 3. Interactive Lab: Taxicab Number Explorer
+      const taxiDefs = {
+        1729: { pairs: [[1, 12], [9, 10]], hint: '1³ + 12³  또는  9³ + 10³' },
+        4104: { pairs: [[2, 16], [9, 15]], hint: '2³ + 16³  또는  9³ + 15³' },
+        13832: { pairs: [[2, 24], [18, 20]], hint: '2³ + 24³  또는  18³ + 20³' }
+      };
+      let currentTarget = 1729;
+
+      const tCtx = document.getElementById('taxiChart').getContext('2d');
+      const taxiChart = new Chart(tCtx, {
+        type: 'bar',
+        data: {
+          labels: ['내 선택 (a³+b³)', '표현 1', '표현 2'],
+          datasets: [
+            { label: '작은 세제곱', data: [], backgroundColor: '#d97706', borderRadius: 4 },
+            { label: '큰 세제곱', data: [], backgroundColor: '#4f46e5', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true },
+            y: { stacked: true, beginAtZero: true }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+          }
+        }
+      });
+
+      function updateTaxi() {
+        const a = parseInt(document.getElementById('aSlider').value, 10);
+        const b = parseInt(document.getElementById('bSlider').value, 10);
+        const a3 = a * a * a;
+        const b3 = b * b * b;
+        const sum = a3 + b3;
+
+        document.getElementById('aVal').textContent = `${a} (a³ = ${a3.toLocaleString()})`;
+        document.getElementById('bVal').textContent = `${b} (b³ = ${b3.toLocaleString()})`;
+        document.getElementById('sumExpr').textContent = `${a}³ + ${b}³ = ${sum.toLocaleString()}`;
+
+        const box = document.getElementById('sumStatusBox');
+        const msg = document.getElementById('sumMsg');
+        if (sum === currentTarget) {
+          box.className = 'rounded-xl p-3.5 border text-center space-y-1 bg-emerald-50 border-emerald-300 text-emerald-900';
+          msg.textContent = `정답! 목표 택시 수 ${currentTarget.toLocaleString()}를 찾았습니다! ✓`;
+        } else {
+          const diff = sum - currentTarget;
+          box.className = 'rounded-xl p-3.5 border text-center space-y-1 bg-white border-slate-200 text-slate-800';
+          msg.textContent = `목표(${currentTarget.toLocaleString()})와의 차이: ${diff > 0 ? '+' : ''}${diff.toLocaleString()}`;
+        }
+
+        const def = taxiDefs[currentTarget];
+        document.getElementById('hintText').textContent = def.hint;
+
+        const [p1, p2] = def.pairs;
+        const lo = Math.min(a3, b3);
+        const hi = Math.max(a3, b3);
+
+        taxiChart.data.labels = [
+          `내 선택 (${Math.min(a,b)}³+${Math.max(a,b)}³)`,
+          `표현 1 (${p1[0]}³+${p1[1]}³)`,
+          `표현 2 (${p2[0]}³+${p2[1]}³)`
+        ];
+        taxiChart.data.datasets[0].data = [lo, p1[0] ** 3, p2[0] ** 3];
+        taxiChart.data.datasets[1].data = [hi, p1[1] ** 3, p2[1] ** 3];
+        taxiChart.update();
+      }
+
+      document.getElementById('aSlider').addEventListener('input', updateTaxi);
+      document.getElementById('bSlider').addEventListener('input', updateTaxi);
+
+      document.querySelectorAll('.target-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          currentTarget = parseInt(this.dataset.target, 10);
+          document.querySelectorAll('.target-btn').forEach((b) => {
+            b.classList.remove('target-btn-active');
+            b.classList.add('bg-white', 'text-slate-700');
+          });
+          this.classList.add('target-btn-active');
+          this.classList.remove('bg-white', 'text-slate-700');
+          updateTaxi();
+        });
+      });
+
+      // Initial renders
+      renderHighlights('all');
+      renderTab('cube');
+      updateTaxi();
+    })();
+  </script>
+</body>
+</html>
