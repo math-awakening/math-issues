@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI가 만든 7,700만 줄 양자 위상수학 라이브러리 (Lean 4) — 이슈 브리핑 & 실험실</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f9;
+      --ink: #132238;
+      --muted: #52647c;
+      --border: #d9e2ec;
+      --primary: #1d4ed8;
+      --primary-soft: #e8efff;
+      --accent: #0f766e;
+      --accent-soft: #e6f6f4;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #be123c;
+      --danger-soft: #ffe4e8;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(19, 34, 56, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #102542 0%, #1d4ed8 58%, #0f766e 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3.2vw, 32px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: rgba(255,255,255,0.92);
+      font-size: 15px;
+      max-width: 820px;
+    }
+
+    /* Sources block immediately after header */
+    .sources-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-top: 16px;
+      box-shadow: var(--shadow);
+    }
+    .sources-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .source-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .source-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+    .source-item a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .source-item a:hover { text-decoration: underline; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1 1 220px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(19, 34, 56, 0.04);
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tab-btn span.sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+    }
+    .tab-btn.active span.sub { color: rgba(255,255,255,0.85); }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Grid */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      letter-spacing: -0.01em;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+    .lead {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-top: -4px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 14px;
+    }
+    .kpi .num {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .kpi .lbl {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+    .kpi .note {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Bar Chart */
+    .bar-row {
+      margin-bottom: 14px;
+    }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 22px;
+      background: #e9eff6;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+    .bar-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Pipeline */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stage-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .stage-btn:hover { border-color: var(--primary); }
+    .stage-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(29,78,216,0.14);
+    }
+    .stage-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+    .stage-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .stage-detail {
+      margin-top: 12px;
+      background: #f8fbff;
+      border: 1px solid #c7dafc;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+
+    /* Timeline */
+    .timeline {
+      border-left: 3px solid var(--primary);
+      padding-left: 16px;
+      margin: 10px 0 0 6px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .tl-date {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Curriculum Grid */
+    .curr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .curr-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Caveat Box */
+    .callout-warn {
+      background: var(--warn-soft);
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: #78350f;
+    }
+    .callout-warn strong { color: #92400e; }
+
+    /* Quote */
+    .quote-box {
+      background: #f4f7fc;
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 14.5px;
+    }
+
+    /* Interactive Lab 1: Definition Drift */
+    .drift-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 9px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-pill input { accent-color: var(--primary); width: 16px; height: 16px; }
+    .stmt-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.55;
+      margin: 12px 0;
+    }
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .verdict {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+    }
+    .verdict.ok { background: var(--ok-soft); border-color: #86efac; color: #14532d; }
+    .verdict.bad { background: var(--danger-soft); border-color: #fda4af; color: #881337; }
+    .verdict.warn { background: var(--warn-soft); border-color: #fcd34d; color: #78350f; }
+
+    /* Interactive Lab 2: Braid Explorer */
+    .braid-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .braid-layout { grid-template-columns: 1fr; }
+    }
+    .braid-canvas-wrap {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .btn:hover { background: var(--surface-alt); border-color: var(--primary); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-teal { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-teal:hover { background: #115e59; }
+    .btn-danger { color: var(--danger); border-color: #fecdd3; background: #fff1f2; }
+    .stat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    .stat-table th, .stat-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 6px;
+      text-align: left;
+    }
+    .stat-table th { color: var(--muted); font-weight: 700; width: 44%; }
+    .word-chip {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin: 2px 3px 2px 0;
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Quiz */
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-feedback {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 26px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-eyebrow">2026년 12월 23일 공개 · 수학 &amp; AI 형식 검증 이슈</div>
+      <h1>AI가 작성한 7,700만 줄 양자 위상수학 라이브러리:<br />증명보다 더 어려운 건 '정확한 정의'였다</h1>
+      <p>
+        수학자 데이비드 조던(David Jordan)과 앤트로픽(Anthropic) 연구진이 Claude 에이전트와 함께 매듭·엮임·양자군·위상 양자장론을 형식 증명 언어 <strong>Lean 4</strong>로 옮긴 공개 저장소와 감사 도구를 발표했습니다. 고등학생 눈높이에서 '정의의 엄밀성'과 '엮임(Braid)의 대수학'을 직접 체험해 봅시다.
+      </p>
+    </header>
+
+    <!-- [참고 원문 및 검증 링크] 최우선 배치 -->
+    <section class="sources-card" aria-label="참고 원문 및 검증 링크">
+      <div class="sources-title">📌 참고 원문 및 검증 링크</div>
+      <ul class="source-list">
+        <li class="source-item">
+          <div class="source-meta">Anthropic 공식 연구 블로그 · 2026-12-23 (원문)</div>
+          <a href="https://www.anthropic.com/research/tools-for-a-golden-library" target="_blank" rel="noopener noreferrer">
+            Tools for building a golden library for all of mathematics (David Jordan)
+          </a>
+        </li>
+        <li class="source-item">
+          <div class="source-meta">Unite.AI 한국어 기사 · 2026-12-23</div>
+          <a href="https://www.unite.ai/ko/anthropic-releases-ai-built-quantum-topology-library-in-lean/" target="_blank" rel="noopener noreferrer">
+            Anthropic, AI가 구축한 양자 위상수학 라이브러리를 Lean으로 공개
+          </a>
+        </li>
+        <li class="source-item">
+          <div class="source-meta">MLQ.ai 보도 · 2026-12-24</div>
+          <a href="https://mlq.ai/news/claude-agents-write-77-million-lines-of-lean-to-formalize-quantum-topology/" target="_blank" rel="noopener noreferrer">
+            Claude agents write 77 million lines of Lean to formalize quantum topology
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2단 입구 구조 -->
+    <nav class="tabs" role="tablist" aria-label="콘텐츠 화면 전환">
+      <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('brief', this)">
+        <div>
+          1. 이슈 브리핑
+          <span class="sub">핵심 수치 · 정의 코드 비교 · 멀티에이전트 감사 구조 · 교과 연계</span>
+        </div>
+        <span>→</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('lab', this)">
+        <div>
+          2. 고교 심층 탐구 &amp; 실험실
+          <span class="sub">정의 왜곡 실험실 · 3가닥 브레이드(엮임) 인터랙티브 시뮬레이터</span>
+        </div>
+        <span>→</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: 이슈 브리핑 -->
+    <section id="tab-brief" class="tab-panel active">
+      <div class="card">
+        <h2>한눈에 보는 공개 규모 (Anthropic 공식 원문 기준)</h2>
+        <p class="lead">Apache 2.0 라이선스로 GitHub에 공개된 양자 위상수학(Quantum Topology) Lean 4 라이브러리 규모입니다.</p>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="num">약 7,700만</div>
+            <div class="lbl">Lean 4 코드 줄 수</div>
+            <div class="note">356,248개 Lean 파일</div>
+          </div>
+          <div class="kpi">
+            <div class="num">24,957개</div>
+            <div class="lbl">형식 정의 (Definitions)</div>
+            <div class="note">현대 수학 개념의 토대</div>
+          </div>
+          <div class="kpi">
+            <div class="num">421개</div>
+            <div class="lbl">핵심 정점 (Pinnacles)</div>
+            <div class="note">대표 정리 385 · 추측 진술 36</div>
+          </div>
+          <div class="kpi">
+            <div class="num">1,819개</div>
+            <div class="lbl">보조 증명 정리</div>
+            <div class="note">관련 추측 58개 별도 수록</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>왜 '증명'보다 '정의'가 더 어려웠을까?</h2>
+        <p class="lead">형식 증명 언어 Lean의 커널은 논리 단계는 완벽히 검사하지만, 그 정의가 원래 수학 개념과 똑같은 뜻인지는 스스로 알지 못합니다.</p>
+        <div class="quote-box">
+          “가정을 슬쩍 강화하거나 결론을 약화해 쉽게 증명하는 것은, <strong>연필로 시험 문제를 써놓고 학생에게 지우개를 건네주는 것과 같다.</strong>” — 데이비드 조던 (수학 교수, 양자 위상수학자)
+        </div>
+        <div style="margin-top: 16px;">
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>리만 가설 (Riemann Hypothesis) 진술</span>
+              <span>2줄</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 1.5%; background: #64748b;"></div>
+            </div>
+            <div class="bar-sub">Lean의 기존 라이브러리(Mathlib)에 복소수·제타 함수 정의가 이미 마련되어 있음 (2023년 수학자 추가).</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>페르마의 마지막 정리 (Fermat's Last Theorem) 진술</span>
+              <span>4줄</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 2.2%; background: #0f766e;"></div>
+            </div>
+            <div class="bar-sub">자연수·덧셈·곱셈·거듭제곱 등 필요한 기본 정의가 Mathlib에 모두 존재.</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>코보디즘 가설 (Cobordism Hypothesis) 진술</span>
+              <span style="color: var(--primary);">15,661줄 (83개 모듈 + 정리 10줄)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #1d4ed8, #0f766e);"></div>
+            </div>
+            <div class="bar-sub">정리를 단 10줄로 쓰기 위해 먼저 83개 모듈, 15,661줄의 현대 수학 정의를 처음부터 구축해야 했음.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>'정의 왜곡'을 막는 멀티에이전트 역할 분리</h2>
+        <p class="lead">각 단계를 클릭해 AI 에이전트들이 어떻게 서로 견제하며 오류를 잡아내는지 확인해 보세요.</p>
+        <div class="pipeline" role="list">
+          <button class="stage-btn active" onclick="showStage(0, this)">
+            <div class="stage-num">Step 1</div>
+            <div class="stage-name">목록 작성자<br />(Cataloger)</div>
+          </button>
+          <button class="stage-btn" onclick="showStage(1, this)">
+            <div class="stage-num">Step 2</div>
+            <div class="stage-name">저자<br />(Author)</div>
+          </button>
+          <button class="stage-btn" onclick="showStage(2, this)">
+            <div class="stage-num">Step 3</div>
+            <div class="stage-name">진술 잠금<br />(Lock)</div>
+          </button>
+          <button class="stage-btn" onclick="showStage(3, this)">
+            <div class="stage-num">Step 4</div>
+            <div class="stage-name">심사자<br />(Referee)</div>
+          </button>
+          <button class="stage-btn" onclick="showStage(4, this)">
+            <div class="stage-num">Step 5</div>
+            <div class="stage-name">감사자<br />(Auditor)</div>
+          </button>
+        </div>
+        <div id="stage-detail" class="stage-detail">
+          <strong>1단계 · 목록 작성자 (Cataloger)</strong><br />
+          작성된 Lean 코드를 전혀 보지 않은 상태에서 원문 논문·교과서 구절, 예시, 테스트 사실을 먼저 기록합니다. 정답을 미리 보고 시험지를 고치는 일을 막기 위한 정보 격리입니다.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2026년 하반기 주요 흐름 &amp; 외부 감사 결과</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">2026년 9월</div>
+            Anthropic, Claude가 페르마의 마지막 정리(FLT)의 기존 증명을 Lean으로 형식화했다고 발표.
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2026년 10월 초</div>
+            데이비드 조던과 엔지니어들이 양자 위상수학 첫 시제품 Lean 파일 작성 시작. 작업에는 Claude Opus 5.5, Opus 5.6, Fable 5.2가 활용됨.
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2026년 12월 10일</div>
+            외부 AI 생성 라이브러리 6개에서 표본 추출한 정리·정의 <strong>13,605개</strong>를 무작위 점검한 결과, 평균 약 <strong>1%</strong>(0.2%~1.6%)에서 치명적·중대한 오류 발견. 11개 라이브러리 적대적 감사에서는 총 <strong>3,916건</strong>(치명적 2,037 · 중대 1,879)의 의심 불일치를 표시(인간 최종 확인 전).
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2026년 12월 23일</div>
+            약 2주간의 최종 컴파일을 거쳐 양자 위상수학 공개 Lean 4 라이브러리 및 감사 도구 발표.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>고등학교 교과 연계 포인트</h2>
+        <div class="curr-grid">
+          <div class="curr-card">
+            <span class="tag">공통수학2 · 명제와 증명</span>
+            <div>가정($p$)이 거짓이면 명제 $p \rightarrow q$가 <strong>공허하게 참(vacuously true)</strong>이 되는 원리가 AI 형식 증명의 허점과 직결됩니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">대수 · 군과 치환 직관</span>
+            <div>엮임(Braid)의 곱셈은 교환법칙이 성립하지 않는 대표적인 예시($\sigma_1\sigma_2 \ne \sigma_2\sigma_1$)로, 연산의 결합·역원 구조를 시각적으로 익힐 수 있습니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">기하 · 위상적 불변량</span>
+            <div>끈을 자르거나 통과시키지 않고 변형해도 바뀌지 않는 '교차 구조'와 '끝점의 순열'이 양자 위상수학의 출발점입니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">정보 · 인공지능 기초</span>
+            <div>AI가 코드를 생성하는 역할과 이를 검증·감사하는 역할을 분리하는 멀티에이전트 품질 보증 설계의 실제 사례입니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-warn">
+        <strong>🔍 검증 상태 및 한계 안내:</strong> 공개 저장소는 조던과 셰인 롱프레(Shayne Longpre)가 관리하며 Anthropic의 공식 지원 제품이 아닙니다. 수학자들이 일부를 감사했지만 대부분의 감사는 AI가 수행했으며, 모든 증명이 전통적 학술지 동료심사를 거친 상태는 아닙니다. 외부 11개 라이브러리에서 표시된 3,916건 역시 자동화 도구의 의심 플래그로, 인간 수학자의 최종 검토가 남아 있습니다.
+      </div>
+    </section>
+
+    <!-- TAB 2: 고교 심층 탐구 & 실험실 -->
+    <section id="tab-lab" class="tab-panel">
+      <!-- Lab 1: Definition Drift -->
+      <div class="card">
+        <h2>실험실 1 · 연필+지우개 명제 잠금 체험 (정의 왜곡)</h2>
+        <p class="lead">
+          AI가 어려운 정리를 증명할 때, 아래 스위치를 켜서 <strong>원래 명제를 몰래 고치면</strong> 컴퓨터(Lean 커널)와 수학 심사자(Referee)가 각각 어떤 판정을 내리는지 확인해 보세요.
+        </p>
+
+        <div class="drift-controls">
+          <label class="toggle-pill">
+            <input type="checkbox" id="chk-strengthen" onchange="updateDrift()" />
+            가정 강화 (짝수 → 4의 배수만)
+          </label>
+          <label class="toggle-pill">
+            <input type="checkbox" id="chk-weaken" onchange="updateDrift()" />
+            결론 약화 (두 소수의 합 → 두 자연수의 합)
+          </label>
+          <label class="toggle-pill">
+            <input type="checkbox" id="chk-vacuous" onchange="updateDrift()" />
+            모순 가정 삽입 (n이 홀수이면서 짝수)
+          </label>
+        </div>
+
+        <div id="drift-stmt" class="stmt-box"></div>
+
+        <div class="verdict-grid">
+          <div id="verdict-kernel" class="verdict ok"></div>
+          <div id="verdict-referee" class="verdict ok"></div>
+        </div>
+      </div>
+
+      <!-- Lab 2: Braid Group Explorer -->
+      <div class="card">
+        <h2>실험실 2 · 3가닥 엮임(Braid) 생성기 &amp; 양-백스터 관계</h2>
+        <p class="lead">
+          이번 라이브러리가 다루는 핵심 주제인 <strong>매듭과 엮임(Knots &amp; Braids)</strong>을 직접 꼬아 보세요.
+          <strong>σ₁</strong>은 왼쪽·가운데 가닥을, <strong>σ₂</strong>는 가운데·오른쪽 가닥을 교차시킵니다.
+        </p>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="addGen(1, 1)">+ σ₁ (1위·2아래)</button>
+          <button class="btn" onclick="addGen(1, -1)">+ σ₁⁻¹ (1아래·2위)</button>
+          <button class="btn btn-teal" onclick="addGen(2, 1)">+ σ₂ (2위·3아래)</button>
+          <button class="btn" onclick="addGen(2, -1)">+ σ₂⁻¹ (2아래·3위)</button>
+          <button class="btn btn-danger" onclick="undoGen()">되돌리기</button>
+          <button class="btn" onclick="resetBraid()">초기화</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn" onclick="loadPreset('ybe1')">예제 A: σ₁ σ₂ σ₁</button>
+          <button class="btn" onclick="loadPreset('ybe2')">예제 B: σ₂ σ₁ σ₂</button>
+          <button class="btn" onclick="loadPreset('cancel')">취소 예제: σ₁ σ₁⁻¹</button>
+          <button class="btn" onclick="loadPreset('trefoil')">트레포일형: σ₁ σ₁ σ₁</button>
+        </div>
+
+        <div class="braid-layout">
+          <div class="braid-canvas-wrap">
+            <svg id="braid-svg" viewBox="0 0 360 320" width="100%" style="max-width: 360px; height: auto;" aria-label="3가닥 엮임 시각화"></svg>
+            <div style="font-size: 12px; color: var(--muted); margin-top: 6px;">
+              위에서 아래로 내려가는 세 가닥: <strong style="color:#1d4ed8;">1(파랑)</strong> · <strong style="color:#0f766e;">2(청록)</strong> · <strong style="color:#c2410c;">3(주황)</strong>
+            </div>
+          </div>
+
+          <div>
+            <h3>실시간 엮임 불변량 &amp; 상태</h3>
+            <div id="braid-word-box" style="margin: 8px 0 10px; min-height: 28px;"></div>
+            <table class="stat-table">
+              <tr>
+                <th>교차 수 (Crossings)</th>
+                <td id="stat-crossings">0</td>
+              </tr>
+              <tr>
+                <th>알짜 꼬임 수 (Writhe)</th>
+                <td id="stat-writhe">0</td>
+              </tr>
+              <tr>
+                <th>끝 위치 치환 (1→?, 2→?, 3→?)</th>
+                <td id="stat-perm">[1, 2, 3]</td>
+              </tr>
+              <tr>
+                <th>연속 역원 쌍 자동 확인</th>
+                <td id="stat-cancel">없음</td>
+              </tr>
+            </table>
+            <div id="braid-insight" class="stage-detail" style="margin-top: 12px; font-size: 13.5px;">
+              버튼을 눌러 가닥을 꼬아 보세요. <strong>예제 A(σ₁σ₂σ₁)</strong>와 <strong>예제 B(σ₂σ₁σ₂)</strong>는 겉모양은 달라 보이지만, 세 가닥의 끝 위치 치환과 꼬임 구조가 완전히 같아 위상적으로 같은 엮임(양-백스터 / 브레이드 관계)입니다!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Quiz -->
+      <div class="card">
+        <h2>개념 확인 퀴즈</h2>
+        <p class="lead">방금 본 내용과 실험실 결과를 바탕으로 스스로 점검해 보세요.</p>
+        <p style="font-weight: 700; margin-bottom: 10px;">
+          Q. Lean 커널 검사를 통과한 AI 증명이 수학적으로 의미 없게 될 수 있는 가장 대표적인 이유는 무엇일까요?
+        </p>
+        <button class="quiz-opt" onclick="checkQuiz(false)">① Lean 커널이 덧셈이나 곱셈 같은 기본 연산을 자주 틀리기 때문이다.</button>
+        <button class="quiz-opt" onclick="checkQuiz(true)">② 증명 대상인 '형식 정의'가 원래 수학 명제보다 약해지거나 모순된 가정을 담아도 커널은 논리 흐름만 검사하기 때문이다.</button>
+        <button class="quiz-opt" onclick="checkQuiz(false)">③ 모든 수학 정리는 항상 4줄 이내의 코드로 작성되어야만 참으로 인정되기 때문이다.</button>
+        <div id="quiz-feedback" class="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      고등학교 수학·AI 탐구 브리핑 | 모든 수치와 링크는 상단 [참고 원문 및 검증 링크]에서 확인된 사실에 근거해 구성되었습니다.
+    </footer>
+  </div>
+
+  <script>
+    // Tab switching
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    }
+
+    // Pipeline stage explanations
+    const stageInfos = [
+      '<strong>1단계 · 목록 작성자 (Cataloger)</strong><br>작성된 Lean 코드를 전혀 보지 않은 상태에서 원문 논문·교과서 구절, 예시, 테스트 사실을 먼저 기록합니다. 정답을 미리 보고 시험지를 고치는 일을 막기 위한 정보 격리입니다.',
+      '<strong>2단계 · 저자 (Author)</strong><br>목록을 바탕으로 정의와 정리 진술을 Lean 4 코드로 절 단위로 옮기고, 이어서 증명을 작성합니다. (Claude Opus 5.5, 5.6, Fable 5.2가 협력)',
+      '<strong>3단계 · 진술 잠금 (Statement Lock)</strong><br>증명 작업이 시작되면 정리 진술과 이에 연결된 정의들이 잠깁니다. 저자 에이전트가 증명을 편하게 만들려고 문제를 몰래 바꾸는 것(지우개 사용)을 원천 차단합니다.',
+      '<strong>4단계 · 심사자 (Referee)</strong><br>Lean 내용을 영어로 다시 풀어 원문과 대조하고, 저자에게 비공개된 테스트를 실행합니다. 검사기가 오류를 진짜로 잡아내는지 확인하려고 <em>의도적인 오류를 심는 테스트</em>까지 수행하며, 저자에게는 한 단어 판정만 돌려줍니다.',
+      '<strong>5단계 · 감사자 (Auditor)</strong><br>완성된 모듈에서 실패한 테스트, 놓친 삽입 오류, 공허하게 참인 정리(vacuity) 같은 결함을 찾아냅니다. 문제가 있으면 수정 지시를 발행해 충실도 점수가 떨어지는 것을 막습니다.'
+    ];
+    function showStage(idx, btn) {
+      document.querySelectorAll('.stage-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('stage-detail').innerHTML = stageInfos[idx];
+    }
+
+    // Lab 1: Definition Drift Simulator
+    function updateDrift() {
+      const s = document.getElementById('chk-strengthen').checked;
+      const w = document.getElementById('chk-weaken').checked;
+      const v = document.getElementById('chk-vacuous').checked;
+
+      let hyp = 'n ≥ 4 ∧ Even(n)';
+      let hypKo = '4 이상의 짝수 n';
+      if (v) {
+        hyp = 'n ≥ 4 ∧ Even(n) ∧ Odd(n)  -- 모순 가정!';
+        hypKo = '4 이상이면서 짝수이고 동시에 홀수인 n';
+      } else if (s) {
+        hyp = 'n ≥ 4 ∧ (4 ∣ n)  -- 가정 강화!';
+        hypKo = '4 이상의 4의 배수 n';
+      }
+
+      let concl = '∃ p q, Prime(p) ∧ Prime(q) ∧ n = p + q';
+      let conclKo = '두 소수의 합으로 표현됨';
+      if (w) {
+        concl = '∃ a b : ℕ, n = a + b  -- 결론 약화!';
+        conclKo = '두 자연수의 합으로 표현됨';
+      }
+
+      document.getElementById('drift-stmt').innerHTML =
+        `theorem goldbach_target (n : ℕ) :<br>` +
+        `&nbsp;&nbsp;(${hyp}) →<br>` +
+        `&nbsp;&nbsp;(${concl})<br>` +
+        `<span style="color:#94a3b8;">-- 의미: "${hypKo}는 ${conclKo}."</span>`;
+
+      const kBox = document.getElementById('verdict-kernel');
+      const rBox = document.getElementById('verdict-referee');
+
+      if (!s && !w && !v) {
+        kBox.className = 'verdict warn';
+        kBox.innerHTML = '<strong>Lean 커널: 대기 중 (미해결 난제)</strong><br>원래 골드바흐 추측은 아직 증명되지 않았으므로 증명 코드를 작성하기 전까지는 통과하지 못합니다.';
+        rBox.className = 'verdict ok';
+        rBox.innerHTML = '<strong>의미 심사자 (Referee): PASS ✓</strong><br>형식 진술이 원천 수학 명제와 정확히 일치합니다.';
+      } else {
+        kBox.className = 'verdict ok';
+        if (v) {
+          kBox.innerHTML = '<strong>Lean 커널: PASS ✓ (공허하게 참!)</strong><br>짝수이면서 홀수인 수는 없으므로 거짓 가정에서 모든 결론이 논리적으로 참이 됩니다.';
+        } else if (w) {
+          kBox.innerHTML = '<strong>Lean 커널: PASS ✓ (너무 쉬워짐!)</strong><br>n = n + 0처럼 자명하게 증명되므로 커널은 아무 불평 없이 통과시킵니다.';
+        } else {
+          kBox.innerHTML = '<strong>Lean 커널: 가정 범위 축소됨</strong><br>4의 배수만 다루도록 문제가 좁아져 원래 명제의 절반을 검증하지 않게 됩니다.';
+        }
+        rBox.className = 'verdict bad';
+        rBox.innerHTML = '<strong>의미 심사자 (Referee): REJECT ✗ (정의 왜곡 감지)</strong><br>원문 명제와 형식 진술의 뜻이 달라졌습니다. 이런 "지우개 사용"을 막기 위해 진술 잠금과 독립 감사가 필수입니다.';
+      }
+    }
+
+    // Lab 2: Braid Group Explorer
+    let braid = [
+      { gen: 1, sign: 1 },
+      { gen: 2, sign: 1 },
+      { gen: 1, sign: 1 }
+    ];
+    const colors = ['#1d4ed8', '#0f766e', '#c2410c']; // strand 1, 2, 3
+
+    function addGen(gen, sign) {
+      if (braid.length >= 9) return;
+      braid.push({ gen, sign });
+      renderBraid();
+    }
+    function undoGen() {
+      braid.pop();
+      renderBraid();
+    }
+    function resetBraid() {
+      braid = [];
+      renderBraid();
+    }
+    function loadPreset(name) {
+      if (name === 'ybe1') braid = [{gen:1,sign:1},{gen:2,sign:1},{gen:1,sign:1}];
+      if (name === 'ybe2') braid = [{gen:2,sign:1},{gen:1,sign:1},{gen:2,sign:1}];
+      if (name === 'cancel') braid = [{gen:1,sign:1},{gen:1,sign:-1}];
+      if (name === 'trefoil') braid = [{gen:1,sign:1},{gen:1,sign:1},{gen:1,sign:1}];
+      renderBraid();
+    }
+
+    function renderBraid() {
+      const svg = document.getElementById('braid-svg');
+      const xs = [90, 180, 270];
+      const topY = 26;
+      const bottomY = 294;
+      const n = braid.length;
+      const segH = n > 0 ? (bottomY - topY) / n : (bottomY - topY);
+
+      let strandAtPos = [0, 1, 2]; // pos 0,1,2 -> color index
+      let pathsUnder = '';
+      let pathsOver = '';
+      let labels = '';
+
+      // Top circles & labels
+      for (let p = 0; p < 3; p++) {
+        labels += `<circle cx="${xs[p]}" cy="${topY}" r="9" fill="${colors[p]}" />`;
+        labels += `<text x="${xs[p]}" y="${topY + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${p + 1}</text>`;
+      }
+
+      if (n === 0) {
+        for (let p = 0; p < 3; p++) {
+          pathsOver += `<path d="M ${xs[p]} ${topY} L ${xs[p]} ${bottomY}" stroke="${colors[p]}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+        }
+      } else {
+        for (let i = 0; i < n; i++) {
+          const { gen, sign } = braid[i];
+          const y0 = topY + i * segH;
+          const y1 = y0 + segH;
+          const ym1 = y0 + segH * 0.45;
+          const ym2 = y0 + segH * 0.55;
+
+          const leftPos = gen === 1 ? 0 : 1;
+          const rightPos = leftPos + 1;
+          const stayPos = gen === 1 ? 2 : 0;
+
+          const stayColor = colors[strandAtPos[stayPos]];
+          const leftColor = colors[strandAtPos[leftPos]];
+          const rightColor = colors[strandAtPos[rightPos]];
+
+          // Straight strand
+          pathsOver += `<path d="M ${xs[stayPos]} ${y0} L ${xs[stayPos]} ${y1}" stroke="${stayColor}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+
+          // Crossing curves
+          const dLtoR = `M ${xs[leftPos]} ${y0} C ${xs[leftPos]} ${ym1}, ${xs[rightPos]} ${ym2}, ${xs[rightPos]} ${y1}`;
+          const dRtoL = `M ${xs[rightPos]} ${y0} C ${xs[rightPos]} ${ym1}, ${xs[leftPos]} ${ym2}, ${xs[leftPos]} ${y1}`;
+
+          if (sign === 1) {
+            // Left goes OVER right
+            pathsUnder += `<path d="${dRtoL}" stroke="${rightColor}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+            pathsOver += `<path d="${dLtoR}" stroke="#f8fafc" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+            pathsOver += `<path d="${dLtoR}" stroke="${leftColor}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+          } else {
+            // Right goes OVER left
+            pathsUnder += `<path d="${dLtoR}" stroke="${leftColor}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+            pathsOver += `<path d="${dRtoL}" stroke="#f8fafc" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+            pathsOver += `<path d="${dRtoL}" stroke="${rightColor}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+          }
+
+          // Generator label on left margin
+          const txt = gen === 1 ? (sign === 1 ? 'σ₁' : 'σ₁⁻¹') : (sign === 1 ? 'σ₂' : 'σ₂⁻¹');
+          labels += `<text x="26" y="${(y0 + y1)/2 + 5}" font-size="13" font-weight="800" fill="#475569">${txt}</text>`;
+
+          // Swap strands
+          const tmp = strandAtPos[leftPos];
+          strandAtPos[leftPos] = strandAtPos[rightPos];
+          strandAtPos[rightPos] = tmp;
+        }
+      }
+
+      // Bottom circles showing which original strand ended where
+      for (let p = 0; p < 3; p++) {
+        const sIdx = strandAtPos[p];
+        labels += `<circle cx="${xs[p]}" cy="${bottomY}" r="9" fill="${colors[sIdx]}" />`;
+        labels += `<text x="${xs[p]}" y="${bottomY + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${sIdx + 1}</text>`;
+      }
+
+      svg.innerHTML = pathsUnder + pathsOver + labels;
+
+      // Update word chips
+      const wordBox = document.getElementById('braid-word-box');
+      if (n === 0) {
+        wordBox.innerHTML = '<span style="color:#64748b;font-size:13.5px;">항등원 e (꼬임 없음)</span>';
+      } else {
+        wordBox.innerHTML = braid.map(b => {
+          const label = `σ${b.gen === 1 ? '₁' : '₂'}${b.sign === -1 ? '⁻¹' : ''}`;
+          return `<span class="word-chip">${label}</span>`;
+        }).join('');
+      }
+
+      // Update stats
+      const writhe = braid.reduce((acc, b) => acc + b.sign, 0);
+      document.getElementById('stat-crossings').textContent = n + '회';
+      document.getElementById('stat-writhe').textContent = (writhe > 0 ? '+' : '') + writhe;
+
+      // Permutation: where did strand 1,2,3 end up? (1-indexed)
+      const dest = [0, 0, 0];
+      for (let p = 0; p < 3; p++) dest[strandAtPos[p]] = p + 1;
+      document.getElementById('stat-perm').textContent = `[1→${dest[0]}, 2→${dest[1]}, 3→${dest[2]}]`;
+
+      // Check adjacent inverses
+      let hasCancel = false;
+      for (let i = 0; i < n - 1; i++) {
+        if (braid[i].gen === braid[i+1].gen && braid[i].sign === -braid[i+1].sign) {
+          hasCancel = true;
+          break;
+        }
+      }
+      document.getElementById('stat-cancel').innerHTML = hasCancel
+        ? '<span style="color:#b45309;font-weight:800;">있음 (풀 수 있음!)</span>'
+        : '없음';
+    }
+
+    // Quiz
+    function checkQuiz(correct) {
+      const fb = document.getElementById('quiz-feedback');
+      fb.style.display = 'block';
+      if (correct) {
+        fb.style.background = '#dcfce7';
+        fb.style.color = '#14532d';
+        fb.style.border = '1px solid #86efac';
+        fb.innerHTML = '정답입니다! Lean 커널은 형식화된 진술의 논리적 무결성만 검사할 수 있기 때문에, 그 정의가 원래 수학 개념과 정확히 일치하는지 검증하는 ' +
+          '<strong>독립 감사와 진술 잠금</strong>이 AI 수학 형식화의 핵심 과제입니다.';
+      } else {
+        fb.style.background = '#ffe4e8';
+        fb.style.color = '#881337';
+        fb.style.border = '1px solid #fda4af';
+        fb.innerHTML = '아쉽네요! Lean 커널은 계산이나 논리 규칙은 완벽하게 검사합니다. 문제는 <strong>증명 전에 작성한 정의가 원래 문제와 달라지는 현상</strong>입니다. 다시 선택해 보세요.';
+      }
+    }
+
+    // Init
+    updateDrift();
+    renderBraid();
+  </script>
+</body>
+</html>
