@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사진을 자르고 모자이크해도 진짜임을 증명하는 수학: Stele — 이슈 브리핑 &amp; 실험실</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --ink: #132238;
+      --muted: #52647c;
+      --border: #d9e2ec;
+      --primary: #0f766e;
+      --primary-soft: #e6f6f4;
+      --indigo: #3730a3;
+      --indigo-soft: #eef2ff;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --danger: #be123c;
+      --danger-soft: #ffe4e8;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(19, 34, 56, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b2533 0%, #0f766e 56%, #3730a3 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3.2vw, 31px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: rgba(255,255,255,0.92);
+      font-size: 15px;
+      max-width: 820px;
+    }
+
+    /* Sources block immediately after header */
+    .sources-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-top: 16px;
+      box-shadow: var(--shadow);
+    }
+    .sources-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 10px;
+    }
+    .source-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .source-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+    .source-item a {
+      color: var(--indigo);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .source-item a:hover { text-decoration: underline; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1 1 220px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(19, 34, 56, 0.04);
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+    }
+    .tab-btn span.sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.24);
+    }
+    .tab-btn.active span.sub { color: rgba(255,255,255,0.85); }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 19px; letter-spacing: -0.01em; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .lead { font-size: 14.5px; color: var(--muted); margin-top: -2px; margin-bottom: 14px; }
+
+    /* KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kpi .num {
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .kpi .lbl { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 4px; }
+    .kpi .note { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Flow steps */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .flow-step {
+      background: #f8fbff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--indigo);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .flow-step .step-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--indigo);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Bars */
+    .bar-row { margin-bottom: 14px; }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .bar-track {
+      height: 22px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .bar-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* Curriculum */
+    .curr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .curr-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    /* Warning box */
+    .callout-note {
+      background: var(--amber-soft);
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: #78350f;
+    }
+
+    /* Lab 1: Photo Edit & Proof Simulator */
+    .photo-lab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .photo-lab-grid { grid-template-columns: 1fr; }
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .btn:hover { border-color: var(--primary); background: var(--surface-alt); }
+    .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-danger { color: var(--danger); border-color: #fecdd3; background: #fff1f2; }
+    .btn-danger.active { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    .pixel-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .pixel-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 52px);
+      grid-template-rows: repeat(4, 52px);
+      gap: 4px;
+      justify-content: center;
+      margin: 8px auto 10px;
+    }
+    .px {
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.92);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .verdict {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+    .verdict.ok { background: var(--ok-soft); border-color: #86efac; color: #14532d; }
+    .verdict.bad { background: var(--danger-soft); border-color: #fda4af; color: #881337; }
+
+    /* Lab 2: Lattice Commitment Mini Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      align-items: center;
+    }
+    .slider-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .slider-card input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      margin-top: 6px;
+    }
+    .math-out {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      margin-top: 12px;
+    }
+
+    /* Quiz */
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-feedback {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 26px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-eyebrow">2026년 12월 25일 보도 · 양자내성 암호 &amp; 영지식증명</div>
+      <h1>사진을 자르고 모자이크해도 '진짜 원본'임을 증명한다:<br />격자 암호와 영지식증명을 결합한 Stele</h1>
+      <p>
+        싱가포르국립대(NUS) 연구진 2명이 카메라 원본 사진을 자르거나 흑백·모자이크 처리해도 출처 증명이 깨지지 않으면서, 양자컴퓨터 공격에도 버틸 수 있도록 설계한 사진 검증 시스템 <strong>Stele</strong>를 발표했습니다. 격자 암호의 행렬 연산과 영지식증명(ZKP)의 아이디어를 직접 체험해 봅시다.
+      </p>
+    </header>
+
+    <!-- [참고 원문 및 검증 링크] 최우선 배치 -->
+    <section class="sources-card" aria-label="참고 원문 및 검증 링크">
+      <div class="sources-title">📌 참고 원문 및 검증 링크</div>
+      <ul class="source-list">
+        <li class="source-item">
+          <div class="source-meta">Quantum Zeitgeist 보도 · 2026-12-25</div>
+          <a href="https://quantumzeitgeist.com/stele-image-provenance-post-quantum-photo-edits/" target="_blank" rel="noopener noreferrer">
+            Camera signatures that survive photo edits could also resist quantum attack
+          </a>
+        </li>
+        <li class="source-item">
+          <div class="source-meta">IACR Cryptology ePrint Archive · 2026-12-22 공개</div>
+          <a href="https://eprint.iacr.org/2026/3532" target="_blank" rel="noopener noreferrer">
+            IACR ePrint 2026/3532 (원문 프리프린트)
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2단 입구 구조 -->
+    <nav class="tabs" role="tablist" aria-label="콘텐츠 화면 전환">
+      <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('brief', this)">
+        <div>
+          1. 이슈 브리핑
+          <span class="sub">핵심 수치 · 작동 4단계 · 속도 비교 · 고교 교과 연계</span>
+        </div>
+        <span>→</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('lab', this)">
+        <div>
+          2. 고교 심층 탐구 &amp; 실험실
+          <span class="sub">사진 편집 vs C2PA·Stele 검증 · 격자 지문(mod 17) 계산기</span>
+        </div>
+        <span>→</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: 이슈 브리핑 -->
+    <section id="tab-brief" class="tab-panel active">
+      <div class="card">
+        <h2>한눈에 보는 Stele 성능 지표</h2>
+        <p class="lead">기존 사진 출처 표준(C2PA)은 사진을 자르기만 해도 서명이 깨지는 한계가 있었습니다. Stele는 양자내성 격자 약정과 영지식증명으로 이를 보완했습니다.</p>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="num">2,560 B</div>
+            <div class="lbl">격자 약정(지문) 크기</div>
+            <div class="note">카메라가 계산하는 이미지 지문</div>
+          </div>
+          <div class="kpi">
+            <div class="num">0.14~0.72초</div>
+            <div class="lbl">서버 증명 생성 시간</div>
+            <div class="note">AMD 8코어 · 12~30MP · 7종 편집</div>
+          </div>
+          <div class="kpi">
+            <div class="num">577~1,355배</div>
+            <div class="lbl">기존 시스템 대비 가속</div>
+            <div class="note">30MP 자르기·흑백 기준 (vs HyperVerITAS)</div>
+          </div>
+          <div class="kpi">
+            <div class="num">1.46~3.37초</div>
+            <div class="lbl">카메라 측 준비 시간</div>
+            <div class="note">Sony BIONZ XR급 테스트 보드</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>어떻게 가려진 얼굴을 숨긴 채 '원본 편집'을 증명할까?</h2>
+        <div class="flow">
+          <div class="flow-step">
+            <div class="step-tag">Step 1 · 촬영 순간</div>
+            카메라가 원본 픽셀들로 <strong>격자 약정(lattice commitment)</strong>이라는 2,560바이트 지문을 만듭니다. 양자컴퓨터도 쉽게 역산하지 못하는 수학 문제에 기반합니다.
+          </div>
+          <div class="flow-step">
+            <div class="step-tag">Step 2 · 양자내성 서명</div>
+            생성된 지문에 미국 표준화 양자내성 전자서명 방식인 <strong>ML-DSA-65</strong>로 카메라가 서명합니다.
+          </div>
+          <div class="flow-step">
+            <div class="step-tag">Step 3 · 정당한 편집</div>
+            언론사 편집자가 자르기(crop), 흑백(grayscale), 블러(blur), 크기 조정(resize), 가림(redaction) 등을 적용합니다.
+          </div>
+          <div class="flow-step">
+            <div class="step-tag">Step 4 · 영지식증명 제출</div>
+            편집본이 원본에서 규칙대로 만들어졌다는 <strong>영지식증명(ZKP)</strong>만 첨부합니다. 원본 픽셀 정보는 공개하지 않아 모자이크한 얼굴은 안전하게 숨겨집니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>처리 시간 비교 (카메라 준비 vs 서버 증명)</h2>
+        <p class="lead">서버에서는 1초 미만으로 매우 빠르지만, 촬영 직후 카메라 내부 연산 시간(1.46~3.37초)을 줄이는 것이 상용화 과제입니다.</p>
+        <div class="bar-row">
+          <div class="bar-label">
+            <span>AMD 8코어 서버 — 증명 생성 (12~30MP, 7종 편집)</span>
+            <span style="color: var(--primary);">0.14 ~ 0.72초</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 21%; background: linear-gradient(90deg, #0f766e, #14b8a6);"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">
+            <span>테스트 보드(BIONZ XR급) — 카메라 측 준비 시간</span>
+            <span style="color: var(--indigo);">1.46 ~ 3.37초</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #3730a3, #6366f1);"></div>
+          </div>
+          <div class="bar-sub">실제 카메라 기기 내부에서 구동한 결과는 아니며, 빠른 연속 촬영 시 지연이 체감될 수 있는 수준입니다.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>고등학교 교과 연계 포인트</h2>
+        <div class="curr-grid">
+          <div class="curr-card">
+            <span class="tag">공통수학1 · 행렬</span>
+            <div>격자 약정의 핵심은 픽셀 벡터 <strong>x</strong>에 공개 행렬 <strong>A</strong>를 곱해 짧은 지문 벡터로 압축하는 선형결합 연산입니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">대수 · 나머지 연산</span>
+            <div>큰 수 q로 나눈 나머지 세계(모듈러 산술)에서 작은 오차 벡터 <strong>e</strong>를 더하면, 결과를 보고 원본 <strong>x</strong>를 되찾기가 극도로 어려워집니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">정보 · 보안과 암호</span>
+            <div>기존 C2PA 전자서명과 달리, 영지식증명(ZKP)은 <strong>비밀 정보는 공개하지 않고 사실 여부만 증명</strong>하는 현대 암호 기술의 대표 사례입니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">사회 · 미디어 리터러시</span>
+            <div>AI 합성 이미지·딥페이크가 늘어나는 시대에 보도 사진의 진위를 촬영부터 지면 게재까지 유지하는 신뢰 인프라가 됩니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-note">
+        <strong>🔍 한계 및 검증 상태 안내:</strong> 이 논문은 동료심사 전 프리프린트 서버(IACR ePrint)에 2026년 12월 22일 공개되었습니다. 보안 증명은 '정직한 카메라(honest camera)'를 가정하므로 카메라 하드웨어 자체가 변조된 경우에는 위조를 막지 못하며, 아직 실제 상용 카메라 내부에서 테스트되지 않았습니다.
+      </div>
+    </section>
+
+    <!-- TAB 2: 고교 심층 탐구 & 실험실 -->
+    <section id="tab-lab" class="tab-panel">
+      <!-- Lab 1: Photo edit provenance -->
+      <div class="card">
+        <h2>실험실 1 · 편집해도 살아남는 서명 체험 (C2PA vs Stele)</h2>
+        <p class="lead">
+          4×4 단순 사진에서 아래 편집 버튼을 눌러 보세요. <strong>일반 전자서명(C2PA)</strong>과 <strong>Stele(영지식증명)</strong>의 판정이 어떻게 갈리는지 바로 비교할 수 있습니다.
+        </p>
+
+        <div class="btn-group">
+          <button class="btn active" id="ed-orig" onclick="applyEdit('orig')">원본 그대로</button>
+          <button class="btn" id="ed-crop" onclick="applyEdit('crop')">자르기 (Crop)</button>
+          <button class="btn" id="ed-gray" onclick="applyEdit('gray')">흑백 변환</button>
+          <button class="btn" id="ed-blur" onclick="applyEdit('blur')">얼굴 모자이크 (Blur)</button>
+          <button class="btn btn-danger" id="ed-fake" onclick="applyEdit('fake')">악의적 합성·조작</button>
+        </div>
+
+        <div class="photo-lab-grid">
+          <div class="pixel-box">
+            <div style="font-size:13px; font-weight:800; color:var(--muted);">편집된 결과 이미지 (4×4 픽셀 모형)</div>
+            <div id="pixel-grid" class="pixel-grid"></div>
+            <div id="edit-desc" style="font-size:13px; color:var(--muted);"></div>
+          </div>
+          <div>
+            <div id="v-c2pa" class="verdict ok"></div>
+            <div id="v-stele" class="verdict ok"></div>
+            <div style="background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:12px 14px; font-size:13px;">
+              <strong>핵심 원리:</strong> Stele는 "이 편집본이 ML-DSA-65로 서명된 2,560바이트 원본 지문에서 <em>허용된 수학 연산(자르기·흑백·블러 등)</em>을 거쳐 나왔다"는 사실만 영지식증명으로 보증합니다.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab 2: Lattice Commitment Toy Calculator -->
+      <div class="card">
+        <h2>실험실 2 · 초간단 격자 약정(지문) 행렬 계산기 (mod 17)</h2>
+        <p class="lead">
+          실제 Stele는 거대한 격자 행렬을 쓰지만, 원리는 고교 <strong>행렬 곱셈 + 나머지 연산(mod 17)</strong>과 같습니다.
+          픽셀 값 x₁, x₂ 또는 오차 e를 움직여 지문 <strong>c = A·x + e (mod 17)</strong>가 어떻게 변하는지 확인하세요.
+        </p>
+
+        <div class="calc-grid">
+          <div class="slider-card">
+            <div style="display:flex; justify-content:space-between; font-weight:800;">
+              <span>픽셀 값 x₁</span><span id="lbl-x1">5</span>
+            </div>
+            <input type="range" id="in-x1" min="0" max="16" value="5" oninput="updateLattice()" />
+          </div>
+          <div class="slider-card">
+            <div style="display:flex; justify-content:space-between; font-weight:800;">
+              <span>픽셀 값 x₂</span><span id="lbl-x2">9</span>
+            </div>
+            <input type="range" id="in-x2" min="0" max="16" value="9" oninput="updateLattice()" />
+          </div>
+          <div class="slider-card">
+            <div style="display:flex; justify-content:space-between; font-weight:800;">
+              <span>오차 값 e₁ (비밀 노이즈)</span><span id="lbl-e1">2</span>
+            </div>
+            <input type="range" id="in-e1" min="0" max="3" value="2" oninput="updateLattice()" />
+          </div>
+        </div>
+
+        <div id="lattice-out" class="math-out"></div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="card">
+        <h2>개념 확인 퀴즈</h2>
+        <p style="font-weight: 700; margin-bottom: 10px;">
+          Q. Stele에서 언론사 편집자가 사람의 얼굴을 모자이크 처리한 뒤 '영지식증명'을 첨부하면 어떤 장점이 있나요?
+        </p>
+        <button class="quiz-opt" onclick="checkQuiz(false)">① 모자이크된 사진을 누구나 다시 선명한 원본 얼굴로 복원할 수 있다.</button>
+        <button class="quiz-opt" onclick="checkQuiz(true)">② 원본의 모자이크 전 얼굴은 숨긴 채, 서명된 진짜 원본에서 정당하게 편집됐다는 사실만 증명할 수 있다.</button>
+        <button class="quiz-opt" onclick="checkQuiz(false)">③ 카메라 하드웨어가 해킹되어 가짜 영상을 넣어도 자동으로 걸러낸다.</button>
+        <div id="quiz-feedback" class="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      고등학교 수학·AI 탐구 브리핑 | 모든 수치와 링크는 상단 [참고 원문 및 검증 링크]에서 확인된 사실에 근거해 구성되었습니다.
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    }
+
+    // Lab 1: Photo Edit Simulation
+    const origColors = [
+      '#3b82f6','#60a5fa','#60a5fa','#3b82f6',
+      '#60a5fa','#f59e0b','#f59e0b','#60a5fa',
+      '#60a5fa','#d97706','#d97706','#60a5fa',
+      '#10b981','#059669','#059669','#10b981'
+    ];
+    const labels = [
+      '하늘','하늘','하늘','하늘',
+      '하늘','얼굴','얼굴','하늘',
+      '하늘','얼굴','얼굴','하늘',
+      '배경','배경','배경','배경'
+    ];
+
+    function toGray(hex) {
+      const r = parseInt(hex.slice(1,3), 16);
+      const g = parseInt(hex.slice(3,5), 16);
+      const b = parseInt(hex.slice(5,7), 16);
+      const v = Math.round(0.299*r + 0.587*g + 0.114*b);
+      return `rgb(${v},${v},${v})`;
+    }
+
+    function applyEdit(mode) {
+      document.querySelectorAll('[id^="ed-"]').forEach(b => b.classList.remove('active'));
+      document.getElementById('ed-' + mode).classList.add('active');
+
+      const grid = document.getElementById('pixel-grid');
+      const desc = document.getElementById('edit-desc');
+      const c2pa = document.getElementById('v-c2pa');
+      const stele = document.getElementById('v-stele');
+
+      let html = '';
+      for (let i = 0; i < 16; i++) {
+        let bg = origColors[i];
+        let txt = labels[i];
+        let opacity = 1;
+
+        if (mode === 'crop' && (i % 4 === 0 || i % 4 === 3)) {
+          bg = '#e2e8f0'; txt = '제거'; opacity = 0.45;
+        } else if (mode === 'gray') {
+          bg = toGray(origColors[i]);
+        } else if (mode === 'blur' && labels[i] === '얼굴') {
+          bg = '#94a3b8'; txt = '블러';
+        } else if (mode === 'fake' && (i === 5 || i === 6)) {
+          bg = '#be123c'; txt = '위조!';
+        }
+
+        html += `<div class="px" style="background:${bg}; opacity:${opacity}; color:${opacity < 1 ? '#475569' : '#fff'};">${txt}</div>`;
+      }
+      grid.innerHTML = html;
+
+      if (mode === 'orig') {
+        desc.textContent = '카메라가 촬영 직후 격자 지문(2,560B)과 ML-DSA-65 서명을 붙인 원본입니다.';
+        c2pa.className = 'verdict ok';
+        c2pa.innerHTML = '<strong>기존 C2PA 서명: 통과 ✓</strong><br>단 1픽셀도 바뀌지 않았으므로 서명이 유효합니다.';
+        stele.className = 'verdict ok';
+        stele.innerHTML = '<strong>Stele 영지식증명: 통과 ✓</strong><br>서명된 원본 지문과 정확히 일치합니다.';
+      } else if (mode === 'crop' || mode === 'gray' || mode === 'blur') {
+        const name = mode === 'crop' ? '자르기(Crop)' : mode === 'gray' ? '흑백 변환' : '얼굴 모자이크(Blur)';
+        desc.textContent = `허용된 보도 편집(${name})이 적용되었습니다. 원본 얼굴 픽셀은 외부에 공개하지 않습니다.`;
+        c2pa.className = 'verdict bad';
+        c2pa.innerHTML = `<strong>기존 C2PA 서명: 깨짐 ✗</strong><br>${name}으로 픽셀 해시값이 달라져 진위 증명이 사라집니다.`;
+        stele.className = 'verdict ok';
+        stele.innerHTML = `<strong>Stele 영지식증명: 통과 ✓</strong><br>${mode === 'blur' ? '가려진 얼굴 원본은 숨긴 채, ' : ''}진짜 원본에서 정당한 ${name}이 수행됐음을 증명합니다.`;
+      } else {
+        desc.textContent = '허용된 편집 규칙을 어기고 얼굴 픽셀을 임의로 바꿔치기한 조작 이미지입니다.';
+        c2pa.className = 'verdict bad';
+        c2pa.innerHTML = '<strong>기존 C2PA 서명: 깨짐 ✗</strong><br>픽셀이 변경되어 서명이 무효화되었습니다.';
+        stele.className = 'verdict bad';
+        stele.innerHTML = '<strong>Stele 영지식증명: 위조 탐지 ✗</strong><br>서명된 원본 지문에서 허용된 편집만으로 이 결과를 만들 수 없으므로 증명이 실패합니다.';
+      }
+    }
+
+    // Lab 2: Lattice Commitment mod 17
+    function updateLattice() {
+      const x1 = parseInt(document.getElementById('in-x1').value, 10);
+      const x2 = parseInt(document.getElementById('in-x2').value, 10);
+      const e1 = parseInt(document.getElementById('in-e1').value, 10);
+      document.getElementById('lbl-x1').textContent = x1;
+      document.getElementById('lbl-x2').textContent = x2;
+      document.getElementById('lbl-e1').textContent = e1;
+
+      const A = [[3, 7], [11, 5]];
+      const c1 = (A[0][0]*x1 + A[0][1]*x2 + e1) % 17;
+      const c2 = (A[1][0]*x1 + A[1][1]*x2 + 1) % 17;
+
+      document.getElementById('lattice-out').innerHTML =
+        `공개 행렬 A = [ [3, 7], [11, 5] ] &nbsp; (법 q = 17)<br>` +
+        `c₁ ≡ (3×${x1} + 7×${x2} + ${e1}) mod 17 = ${3*x1 + 7*x2 + e1} mod 17 = <span style="color:#5eead4;font-weight:800;">${c1}</span><br>` +
+        `c₂ ≡ (11×${x1} + 5×${x2} + 1) mod 17 = ${11*x1 + 5*x2 + 1} mod 17 = <span style="color:#5eead4;font-weight:800;">${c2}</span><br>` +
+        `<span style="color:#94a3b8;">→ 최종 압축 지문: c = [${c1}, ${c2}]  (실제 Stele에서는 2,560바이트로 압축)</span>`;
+    }
+
+    // Quiz
+    function checkQuiz(correct) {
+      const fb = document.getElementById('quiz-feedback');
+      fb.style.display = 'block';
+      if (correct) {
+        fb.style.background = '#dcfce7';
+        fb.style.color = '#14532d';
+        fb.style.border = '1px solid #86efac';
+        fb.innerHTML = '정답입니다! 영지식증명은 <strong>원본의 민감한 정보(가려진 얼굴 등)는 노출하지 않고</strong>, 서명된 원본에서 허용된 편집이 수행됐다는 사실만 검증할 수 있게 해 줍니다.';
+      } else {
+        fb.style.background = '#ffe4e8';
+        fb.style.color = '#881337';
+        fb.style.border = '1px solid #fda4af';
+        fb.innerHTML = '아쉽네요! 영지식증명은 원본 복원이나 카메라 해킹 방어가 아니라, <strong>비밀 정보를 숨긴 채 편집의 정당성만 증명</strong>하는 기술입니다.';
+      }
+    }
+
+    // Init
+    applyEdit('orig');
+    updateLattice();
+  </script>
+</body>
+</html>
