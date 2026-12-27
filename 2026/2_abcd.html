@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사다리 대신 2차원 지도 위의 무한: ABCD 가설 — 이슈 브리핑 &amp; 실험실</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f1f4fa;
+      --ink: #132238;
+      --muted: #52647c;
+      --border: #d9e2ec;
+      --primary: #6d28d9;
+      --primary-soft: #f3e8ff;
+      --teal: #0f766e;
+      --teal-soft: #e6f6f4;
+      --blue: #1d4ed8;
+      --blue-soft: #e8efff;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --danger: #be123c;
+      --danger-soft: #ffe4e8;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(19, 34, 56, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #6d28d9 56%, #0f766e 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3.2vw, 31px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: rgba(255,255,255,0.92);
+      font-size: 15px;
+      max-width: 820px;
+    }
+
+    /* Sources block immediately after header */
+    .sources-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-top: 16px;
+      box-shadow: var(--shadow);
+    }
+    .sources-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 10px;
+    }
+    .source-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .source-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+    .source-item a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .source-item a:hover { text-decoration: underline; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1 1 220px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(19, 34, 56, 0.04);
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+    }
+    .tab-btn span.sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(109, 40, 217, 0.24);
+    }
+    .tab-btn.active span.sub { color: rgba(255,255,255,0.85); }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 19px; letter-spacing: -0.01em; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .lead { font-size: 14.5px; color: var(--muted); margin-top: -2px; margin-bottom: 14px; }
+
+    /* Comparison Cards */
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .cmp-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      background: var(--surface-alt);
+      font-size: 14px;
+    }
+    .cmp-box.ac { border-top: 4px solid var(--blue); }
+    .cmp-box.ad { border-top: 4px solid var(--primary); }
+    .cmp-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .cmp-badge.blue { background: var(--blue-soft); color: var(--blue); }
+    .cmp-badge.purple { background: var(--primary-soft); color: var(--primary); }
+
+    /* Rule Box */
+    .rule-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: center;
+      margin: 14px 0;
+      font-size: clamp(16px, 2.3vw, 20px);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .rule-box span.sub {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+
+    /* Timeline */
+    .timeline {
+      border-left: 3px solid var(--primary);
+      padding-left: 16px;
+      margin: 10px 0 0 6px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .tl-date { font-size: 12px; font-weight: 800; color: var(--primary); }
+
+    /* Curriculum */
+    .curr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .curr-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    /* Callout */
+    .callout-note {
+      background: var(--amber-soft);
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: #78350f;
+    }
+
+    /* Lab 1: 2D Map */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+    .map-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.active-p { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.active-q { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .result-banner {
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .res-le { background: var(--ok-soft); border-color: #86efac; color: #14532d; }
+    .res-ge { background: var(--blue-soft); border-color: #93c5fd; color: #1e3a8a; }
+    .res-inc { background: var(--danger-soft); border-color: #fda4af; color: #881337; }
+    .res-eq { background: var(--primary-soft); border-color: #c4b5fd; color: #4c1d95; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    /* Lab 2: Finite vs Infinite */
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .slider-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .slider-card input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+    /* Quiz */
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-feedback {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 26px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-eyebrow">2026년 12월 26일 과학 보도 · 집합론 &amp; 무한의 크기 (PNAS 게재)</div>
+      <h1>무한의 크기를 사다리가 아니라<br />'2차원 지도' 위에 정렬하는 새 규칙: ABCD 가설</h1>
+      <p>
+        빈 공과대학(TU Wien)의 수학자 윌리엄 찬(William Chan)이 표준 규칙인 '선택공리' 대신 무한 게임 규칙인 '결정성 공리'를 채택했을 때, 수많은 무한집합의 크기가 놀랍도록 단순한 <strong>ABCD 가설</strong>로 분류됨을 PNAS 논문에 발표했습니다. 직접 2차원 무한 지도를 클릭해 보세요!
+      </p>
+    </header>
+
+    <!-- [참고 원문 및 검증 링크] 최우선 배치 -->
+    <section class="sources-card" aria-label="참고 원문 및 검증 링크">
+      <div class="sources-title">📌 참고 원문 및 검증 링크</div>
+      <ul class="source-list">
+        <li class="source-item">
+          <div class="source-meta">Earth.com 과학 보도 · 2026-12-26</div>
+          <a href="https://www.earth.com/science/infinity-comes-in-different-sizes-and-mathematicians-just-found-a-surprisingly-simple-way-to-sort-them/" target="_blank" rel="noopener noreferrer">
+            Infinity comes in different sizes, and mathematicians just found a surprisingly simple way to sort them
+          </a>
+        </li>
+        <li class="source-item">
+          <div class="source-meta">PNAS 원문 논문 · 2026-10-29 온라인 / 2026-11-03 123권 44호</div>
+          <a href="https://www.pnas.org/doi/10.1073/pnas.2621223123" target="_blank" rel="noopener noreferrer">
+            The ABCD hypothesis — William Chan (DOI: 10.1073/pnas.2621223123)
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2단 입구 구조 -->
+    <nav class="tabs" role="tablist" aria-label="콘텐츠 화면 전환">
+      <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('brief', this)">
+        <div>
+          1. 이슈 브리핑
+          <span class="sub">선택공리 vs 결정성 공리 · ABCD 가설 · 연구 역사 · 교과 연계</span>
+        </div>
+        <span>→</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('lab', this)">
+        <div>
+          2. 고교 심층 탐구 &amp; 실험실
+          <span class="sub">2차원 무한 지도 비교기 · 유한수 반례 확인기 · 퀴즈</span>
+        </div>
+        <span>→</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: 이슈 브리핑 -->
+    <section id="tab-brief" class="tab-panel active">
+      <div class="card">
+        <h2>핵심 아이디어: 사다리(1차원)에서 지도(2차원)로</h2>
+        <p class="lead">
+          수를 셀 줄 모르는 아이도 사과와 오렌지를 하나씩 짝지어 보면 어느 쪽이 많은지 알 수 있습니다. 칸토어가 시작한 '일대일 대응'으로 무한집합의 크기를 비교할 때, 어떤 기본 규칙(공리)을 고르느냐에 따라 무한의 지형이 완전히 달라집니다.
+        </p>
+
+        <div class="cmp-grid">
+          <div class="cmp-box ac">
+            <span class="cmp-badge blue">표준 수학 우주 · 선택공리 (AC)</span>
+            <div><strong>한 줄로 선 사다리</strong></div>
+            <p style="margin:6px 0 0;">비어 있지 않은 상자가 무한히 많아도 각 상자에서 하나씩 꺼낼 수 있다는 규칙입니다. 그 결과 <strong>어떤 두 무한집합을 골라도 크기를 비교</strong>할 수 있어, 모든 무한이 사다리 칸처럼 일렬로 늘어섭니다.</p>
+          </div>
+          <div class="cmp-box ad">
+            <span class="cmp-badge purple">대안 수학 우주 · 결정성 공리 (AD)</span>
+            <div><strong>2차원 지도 위의 점들</strong></div>
+            <p style="margin:6px 0 0;">두 사람이 자연수를 번갈아 부르는 <strong>무한 게임</strong>에 항상 어느 한쪽의 필승 전략이 존재한다는 규칙입니다. 선택공리와 모순되므로 둘을 함께 쓸 수 없으며, <strong>서로 크기를 비교할 수 없는 무한 쌍</strong>이 나타납니다.</p>
+          </div>
+        </div>
+
+        <div class="rule-box">
+          |A<sup>B</sup>| ≤ |C<sup>D</sup>| &nbsp; ⟺ &nbsp; A ≤ C &nbsp; 그리고 &nbsp; B ≤ D
+          <span class="sub">단, 무한 기수 A, B, C, D는 B ≤ A, D ≤ C를 만족 (ABCD 가설 — 결정성 공리 AD와 V = L(ℝ) 아래 Θ 미만에서 성립)</span>
+        </div>
+        <p style="font-size:13.8px; color:var(--muted); margin:0;">
+          만약 <strong>A &lt; C</strong>이면서 <strong>B &gt; D</strong>라면, A<sup>B</sup>와 C<sup>D</sup>는 어느 쪽이 더 크다고도 할 수 없는 <strong>'비교 불가능한'</strong> 관계가 됩니다. 그래서 각 무한의 크기가 한 줄 사다리가 아니라 좌표 (A, B)를 가진 <strong>2차원 지도 위의 한 점</strong>처럼 놓이게 됩니다.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>무한의 크기 연구 흐름 타임라인</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">19세기 말 · 게오르그 칸토어</div>
+            짝수 집합과 자연수 집합은 일대일 대응으로 크기가 같지만, 실수 집합은 자연수보다 더 큰 무한임을 증명.
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">1900년 · 다비트 힐베르트</div>
+            '자연수와 실수 사이에 다른 크기의 무한이 있는가?'(연속체 가설)를 23대 수학 문제의 1번으로 제시. 이후 괴델과 코헨이 표준 공리계에서는 참·거짓을 정할 수 없음을 증명.
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">1960년대 · 집합론 학계</div>
+            선택공리(AC)의 대안으로 무한 게임에 기반한 <strong>결정성 공리(Axiom of Determinacy, AD)</strong> 정립.
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2026년 10월~12월 · 윌리엄 찬 (TU Wien)</div>
+            결정성 공리(AD)와 V = L(ℝ) 조건에서 Θ 미만의 무한 거듭제곱 크기들이 <strong>ABCD 가설</strong>을 따른다는 증명을 PNAS에 게재 (12월 26일 Earth.com 보도).
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>고등학교 교과 연계 포인트</h2>
+        <div class="curr-grid">
+          <div class="curr-card">
+            <span class="tag">공통수학2 · 집합과 함수</span>
+            <div><strong>일대일 대응</strong>으로 집합의 크기를 비교하는 개념과, 집합 X에서 Y로 가는 모든 함수의 집합 Y<sup>X</sup>(거듭제곱의 집합론적 뜻)로 자연스럽게 이어집니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">공통수학2 · 명제와 공리</span>
+            <div>같은 수학 대상이라도 <strong>어떤 공리(AC vs AD)를 전제하느냐</strong>에 따라 정리의 참·거짓과 구조 전체가 달라집니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">대수 · 지수 비교</span>
+            <div>유한한 자연수에서는 2² = 4 &gt; 3¹ = 3처럼 반례가 즉시 생기지만, 무한 기수에서는 반대로 좌표식 부분순서(ABCD)가 성립한다는 대비가 핵심입니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">심화 탐구 · 부분순서</span>
+            <div>모든 원소를 줄 세울 수 있는 전순서(사다리)와, 일부 쌍은 비교할 수 없는 <strong>부분순서(2차원 지도)</strong>의 차이를 시각적으로 배울 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-note">
+        <strong>🔍 적용 범위 및 한계 안내:</strong> 이 증명은 수학 우주 전체가 아니라 <strong>실수로부터 구성되는 우주 L(ℝ) 내부의 Θ 미만 구간</strong>에서, 결정성 공리(AD)를 가정할 때 성립합니다. 전체 우주에서의 무모순성(global consistency)은 아직 알려지지 않았으며, 유한한 자연수에서는 ABCD 가설이 성립하지 않습니다.
+      </div>
+    </section>
+
+    <!-- TAB 2: 고교 심층 탐구 & 실험실 -->
+    <section id="tab-lab" class="tab-panel">
+      <!-- Lab 1: 2D Infinity Map -->
+      <div class="card">
+        <h2>실험실 1 · 2차원 무한 지도 비교기 (ABCD 가설)</h2>
+        <p class="lead">
+          조건 <strong>B ≤ A</strong>를 만족하는 격자점(아래쪽 삼각형 영역)을 클릭해 두 무한의 크기 <strong>P = A<sup>B</sup></strong>(보라)와 <strong>Q = C<sup>D</sup></strong>(청록)를 비교해 보세요!
+        </p>
+
+        <div class="btn-group">
+          <button class="btn active-p" id="mode-p" onclick="setSelectMode('P')">보라색 점 P(A, B) 고르기</button>
+          <button class="btn" id="mode-q" onclick="setSelectMode('Q')">청록색 점 Q(C, D) 고르기</button>
+          <button class="btn" onclick="presetIncomparable()">비교 불가능 예제 보기</button>
+        </div>
+
+        <div class="lab-grid">
+          <div class="map-stage">
+            <svg id="map-svg" viewBox="0 0 360 320" width="100%" style="max-width: 360px; height: auto;" aria-label="ABCD 가설 2차원 무한 지도"></svg>
+            <div class="legend">
+              <span><i class="dot" style="background:#bbf7d0; border:1px solid #16a34a;"></i> P보다 작거나 같음</span>
+              <span><i class="dot" style="background:#bfdbfe; border:1px solid #2563eb;"></i> P보다 크거나 같음</span>
+              <span><i class="dot" style="background:#fecdd3; border:1px solid #e11d48;"></i> P와 비교 불가능</span>
+            </div>
+          </div>
+
+          <div>
+            <div id="map-result" class="result-banner res-inc"></div>
+            <div style="background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:14px; font-size:13.5px; line-height:1.7;">
+              <div><strong>P (보라)</strong> = <span id="lbl-p"></span></div>
+              <div><strong>Q (청록)</strong> = <span id="lbl-q"></span></div>
+              <hr style="border:none; border-top:1px solid var(--border); margin:10px 0;" />
+              <div id="map-explain"></div>
+            </div>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:10px;">
+              ※ 축의 ω, ω₁, ω₂, ω₃, ω₄는 예시용으로 배치한 무한 기수 단계입니다. B ≤ A 조건 때문에 왼쪽 위 영역은 비어 있습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab 2: Finite counterexample checker -->
+      <div class="card">
+        <h2>실험실 2 · 유한수에서는 왜 ABCD 가설이 깨질까?</h2>
+        <p class="lead">
+          보통의 자연수(유한수)로 슬라이더를 움직여, <strong>A &lt; C이고 B &gt; D</strong>인데도 실제 크기 비교가 완벽하게 가능한 반례를 확인해 보세요!
+        </p>
+
+        <div class="slider-grid">
+          <div class="slider-card">
+            <div style="display:flex; justify-content:space-between; font-weight:800;"><span>밑 A</span><span id="fa-lbl">2</span></div>
+            <input type="range" id="fa" min="2" max="6" value="2" oninput="updateFinite()" />
+          </div>
+          <div class="slider-card">
+            <div style="display:flex; justify-content:space-between; font-weight:800;"><span>지수 B</span><span id="fb-lbl">3</span></div>
+            <input type="range" id="fb" min="1" max="5" value="3" oninput="updateFinite()" />
+          </div>
+          <div class="slider-card">
+            <div style="display:flex; justify-content:space-between; font-weight:800;"><span>밑 C</span><span id="fc-lbl">5</span></div>
+            <input type="range" id="fc" min="2" max="6" value="5" oninput="updateFinite()" />
+          </div>
+          <div class="slider-card">
+            <div style="display:flex; justify-content:space-between; font-weight:800;"><span>지수 D</span><span id="fd-lbl">1</span></div>
+            <input type="range" id="fd" min="1" max="5" value="1" oninput="updateFinite()" />
+          </div>
+        </div>
+        <div id="finite-out" class="result-banner res-eq"></div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="card">
+        <h2>개념 확인 퀴즈</h2>
+        <p style="font-weight: 700; margin-bottom: 10px;">
+          Q. ABCD 가설이 성립하는 결정성 공리(AD) 우주에서, 두 무한 A<sup>B</sup>와 C<sup>D</sup>(단, B≤A, D≤C)가 <strong>서로 크기를 비교할 수 없는</strong> 경우는 언제인가요?
+        </p>
+        <button class="quiz-opt" onclick="checkQuiz(false)">① A = C이고 B = D일 때</button>
+        <button class="quiz-opt" onclick="checkQuiz(false)">② A ≤ C이고 B ≤ D일 때</button>
+        <button class="quiz-opt" onclick="checkQuiz(true)">③ A &lt; C이면서 B &gt; D처럼 밑과 지수의 대소가 서로 엇갈릴 때</button>
+        <div id="quiz-feedback" class="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      고등학교 수학·AI 탐구 브리핑 | 모든 수치와 링크는 상단 [참고 원문 및 검증 링크]에서 확인된 사실에 근거해 구성되었습니다.
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    }
+
+    // Lab 1: 2D Infinity Map
+    const cardNames = ['ω', 'ω₁', 'ω₂', 'ω₃', 'ω₄'];
+    let P = { a: 2, b: 2 };
+    let Q = { a: 3, b: 1 };
+    let selectMode = 'P';
+
+    function setSelectMode(m) {
+      selectMode = m;
+      document.getElementById('mode-p').className = 'btn' + (m === 'P' ? ' active-p' : '');
+      document.getElementById('mode-q').className = 'btn' + (m === 'Q' ? ' active-q' : '');
+    }
+
+    function presetIncomparable() {
+      P = { a: 2, b: 2 };
+      Q = { a: 4, b: 1 };
+      renderMap();
+    }
+
+    function pickCell(a, b) {
+      if (b > a) return;
+      if (selectMode === 'P') P = { a, b };
+      else Q = { a, b };
+      renderMap();
+    }
+
+    function renderMap() {
+      const svg = document.getElementById('map-svg');
+      const ox = 56, oy = 266, step = 52;
+      let out = '';
+
+      // Axes
+      out += `<line x1="${ox}" y1="${oy}" x2="${ox + step*5}" y2="${oy}" stroke="#475569" stroke-width="2" />`;
+      out += `<line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy - step*5}" stroke="#475569" stroke-width="2" />`;
+      out += `<text x="${ox + step*2.5}" y="308" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">밑 크기 A (Base) →</text>`;
+      out += `<text x="16" y="${oy - step*2.5}" text-anchor="middle" font-size="12" font-weight="800" fill="#334155" transform="rotate(-90 16 ${oy - step*2.5})">지수 크기 B (Exponent) →</text>`;
+
+      // Axis labels
+      for (let i = 0; i < 5; i++) {
+        out += `<text x="${ox + i*step + step/2}" y="${oy + 18}" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${cardNames[i]}</text>`;
+        out += `<text x="${ox - 16}" y="${oy - i*step - step/2 + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${cardNames[i]}</text>`;
+      }
+
+      // Cells where B <= A
+      for (let a = 0; a < 5; a++) {
+        for (let b = 0; b <= a; b++) {
+          const x = ox + a * step + 3;
+          const y = oy - (b + 1) * step + 3;
+          const w = step - 6;
+
+          let fill = '#f1f5f9', stroke = '#cbd5e1';
+          if (a === P.a && b === P.b) {
+            fill = '#e9d5ff'; stroke = '#6d28d9';
+          } else if (a <= P.a && b <= P.b) {
+            fill = '#dcfce7'; stroke = '#22c55e';
+          } else if (a >= P.a && b >= P.b) {
+            fill = '#dbeafe'; stroke = '#3b82f6';
+          } else {
+            fill = '#ffe4e8'; stroke = '#f43f5e';
+          }
+
+          out += `<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="1.6" style="cursor:pointer;" onclick="pickCell(${a},${b})" />`;
+
+          if (a === P.a && b === P.b) {
+            out += `<circle cx="${x+w/2}" cy="${y+w/2}" r="12" fill="#6d28d9" style="pointer-events:none;"/>`;
+            out += `<text x="${x+w/2}" y="${y+w/2+4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" style="pointer-events:none;">P</text>`;
+          } else if (a === Q.a && b === Q.b) {
+            out += `<circle cx="${x+w/2}" cy="${y+w/2}" r="12" fill="#0f766e" style="pointer-events:none;"/>`;
+            out += `<text x="${x+w/2}" y="${y+w/2+4}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" style="pointer-events:none;">Q</text>`;
+          } else {
+            out += `<text x="${x+w/2}" y="${y+w/2+4}" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" style="pointer-events:none;">${cardNames[a]}^${cardNames[b]}</text>`;
+          }
+        }
+      }
+
+      svg.innerHTML = out;
+
+      // Result comparison
+      document.getElementById('lbl-p').innerHTML = `<strong>(${cardNames[P.a]})<sup>${cardNames[P.b]}</sup></strong>`;
+      document.getElementById('lbl-q').innerHTML = `<strong>(${cardNames[Q.a]})<sup>${cardNames[Q.b]}</sup></strong>`;
+
+      const res = document.getElementById('map-result');
+      const exp = document.getElementById('map-explain');
+
+      if (P.a === Q.a && P.b === Q.b) {
+        res.className = 'result-banner res-eq';
+        res.innerHTML = '<strong>판정: |P| = |Q| (같은 크기)</strong>';
+        exp.textContent = '밑과 지수가 모두 같으므로 두 무한집합의 크기가 동일합니다.';
+      } else if (P.a <= Q.a && P.b <= Q.b) {
+        res.className = 'result-banner res-le';
+        res.innerHTML = '<strong>판정: |P| ≤ |Q| (Q가 더 크거나 같음)</strong>';
+        exp.textContent = '밑(A ≤ C)과 지수(B ≤ D)가 모두 Q 쪽이 크거나 같으므로 ABCD 가설에 의해 크기 비교가 성립합니다.';
+      } else if (Q.a <= P.a && Q.b <= P.b) {
+        res.className = 'result-banner res-ge';
+        res.innerHTML = '<strong>판정: |Q| ≤ |P| (P가 더 크거나 같음)</strong>';
+        exp.textContent = '밑(C ≤ A)과 지수(D ≤ B)가 모두 P 쪽이 크거나 같으므로 P가 더 큰 무한입니다.';
+      } else {
+        res.className = 'result-banner res-inc';
+        res.innerHTML = '<strong>판정: 비교 불가능! (Incomparable)</strong>';
+        exp.textContent = '한쪽은 밑이 크고 다른 쪽은 지수가 더 큽니다. 결정성 공리(AD) 우주의 ABCD 가설에서는 어느 쪽이 크다고 말할 수 없습니다!';
+      }
+    }
+
+    // Lab 2: Finite counterexample
+    function updateFinite() {
+      const a = parseInt(document.getElementById('fa').value, 10);
+      const b = parseInt(document.getElementById('fb').value, 10);
+      const c = parseInt(document.getElementById('fc').value, 10);
+      const d = parseInt(document.getElementById('fd').value, 10);
+
+      document.getElementById('fa-lbl').textContent = a;
+      document.getElementById('fb-lbl').textContent = b;
+      document.getElementById('fc-lbl').textContent = c;
+      document.getElementById('fd-lbl').textContent = d;
+
+      const ab = Math.pow(a, b);
+      const cd = Math.pow(c, d);
+      const out = document.getElementById('finite-out');
+      const crossed = (a < c && b > d) || (a > c && b < d);
+
+      const cmpSym = ab < cd ? '&lt;' : (ab > cd ? '&gt;' : '=');
+      out.className = 'result-banner ' + (crossed ? 'res-inc' : 'res-le');
+      out.innerHTML =
+        `<strong>${a}<sup>${b}</sup> = ${ab} &nbsp; ${cmpSym} &nbsp; ${c}<sup>${d}</sup> = ${cd}</strong><br>` +
+        (crossed
+          ? `밑(${a} vs ${c})과 지수(${b} vs ${d})가 서로 엇갈렸지만, 유한수에서는 언제나 <strong>${ab} ${cmpSym} ${cd}</strong>로 정확히 비교됩니다. (ABCD 가설 반례!)`
+          : `밑과 지수 중 한쪽이 모두 크거나 같으므로 방향이 일치합니다. 밑과 지수가 엇갈리도록 조절해 보세요!`);
+    }
+
+    // Quiz
+    function checkQuiz(correct) {
+      const fb = document.getElementById('quiz-feedback');
+      fb.style.display = 'block';
+      if (correct) {
+        fb.style.background = '#dcfce7';
+        fb.style.color = '#14532d';
+        fb.style.border = '1px solid #86efac';
+        fb.innerHTML = '정답입니다! 밑과 지수의 대소 방향이 서로 엇갈리면 ABCD 가설에 의해 두 무한의 크기를 비교할 수 없습니다. 그래서 무한들이 한 줄 사다리가 아니라 2차원 지도처럼 배열됩니다.';
+      } else {
+        fb.style.background = '#ffe4e8';
+        fb.style.color = '#881337';
+        fb.style.border = '1px solid #fda4af';
+        fb.innerHTML = '아쉽네요! A ≤ C이고 B ≤ D라면 크기 비교가 가능합니다. 실험실 1에서 분홍색(비교 불가능) 영역의 좌표를 확인해 보세요!';
+      }
+    }
+
+    // Init
+    renderMap();
+    updateFinite();
+  </script>
+</body>
+</html>
