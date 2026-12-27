@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>양자 보행이 완벽히 고르게 퍼지는 순환 네트워크는 단 4개뿐 — 이슈 브리핑 &amp; 실험실</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --ink: #132238;
+      --muted: #52647c;
+      --border: #d9e2ec;
+      --primary: #4338ca;
+      --primary-soft: #eef2ff;
+      --teal: #0f766e;
+      --teal-soft: #e6f6f4;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --danger: #be123c;
+      --danger-soft: #ffe4e8;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(19, 34, 56, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 56%, #0f766e 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3.2vw, 31px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: rgba(255,255,255,0.92);
+      font-size: 15px;
+      max-width: 820px;
+    }
+
+    /* Sources block immediately after header */
+    .sources-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-top: 16px;
+      box-shadow: var(--shadow);
+    }
+    .sources-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 10px;
+    }
+    .source-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .source-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+    .source-item a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .source-item a:hover { text-decoration: underline; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1 1 220px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(19, 34, 56, 0.04);
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+    }
+    .tab-btn span.sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(67, 56, 202, 0.24);
+    }
+    .tab-btn.active span.sub { color: rgba(255,255,255,0.85); }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      letter-spacing: -0.01em;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .lead {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-top: -2px;
+      margin-bottom: 14px;
+    }
+
+    /* Four Shapes Gallery */
+    .shape-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .shape-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .shape-card .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      margin-bottom: 6px;
+    }
+    .shape-card .title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+    .shape-card .meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Timeline */
+    .timeline {
+      border-left: 3px solid var(--primary);
+      padding-left: 16px;
+      margin: 10px 0 0 6px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .tl-date {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Curriculum */
+    .curr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .curr-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    /* Comparison Box */
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .cmp-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      background: #f9fbff;
+    }
+    .cmp-box strong { color: var(--primary); }
+
+    /* Lab */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .btn:hover { border-color: var(--primary); background: var(--surface-alt); }
+    .btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn.fail-active {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+    .btn-teal:hover { background: #115e59; }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+    .graph-stage {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .slider-wrap {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    .slider-wrap input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      margin-top: 6px;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .status-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid #86efac; }
+    .status-no { background: var(--amber-soft); color: var(--amber); border: 1px solid #fcd34d; }
+    .status-fail { background: var(--danger-soft); color: var(--danger); border: 1px solid #fda4af; }
+
+    /* Bar probs */
+    .prob-row { margin-bottom: 9px; }
+    .prob-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .prob-track {
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+    .prob-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4338ca, #0f766e);
+      border-radius: 999px;
+      transition: width 0.06s linear;
+    }
+    .target-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #be123c;
+      z-index: 2;
+    }
+
+    .callout-note {
+      background: var(--amber-soft);
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: #78350f;
+    }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-feedback {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 26px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-eyebrow">2026년 12월 24일 보도 · 그래프 이론 &amp; 양자 보행(Quantum Walk)</div>
+      <h1>양자 입자가 모든 꼭짓점에 완벽히 고르게 퍼지는<br />순환 네트워크는 단 4개뿐이었다</h1>
+      <p>
+        중국 난징항공항천대학(NUAA)의 시왕 차오(Xiwang Cao)와 가오쥔 뤄(Gaojun Luo) 수학자가 2003년부터 이어진 고리형 네트워크 추측을 해결했습니다. 무한히 많은 대칭 네트워크 중 양자 보행의 <strong>즉각적 균일 혼합(instantaneous uniform mixing)</strong>이 일어나는 모양이 정확히 4개뿐임을 증명한 연구를 살펴보고, 직접 확률 파동을 움직여 봅시다.
+      </p>
+    </header>
+
+    <!-- [참고 원문 및 검증 링크] 최우선 배치 -->
+    <section class="sources-card" aria-label="참고 원문 및 검증 링크">
+      <div class="sources-title">📌 참고 원문 및 검증 링크</div>
+      <ul class="source-list">
+        <li class="source-item">
+          <div class="source-meta">Quantum Zeitgeist 보도 · 2026-12-24</div>
+          <a href="https://quantumzeitgeist.com/circulant-graph-quantum-walks-instantaneous-uniform-mixing/" target="_blank" rel="noopener noreferrer">
+            Only four simple networks let a quantum walk spread out perfectly evenly
+          </a>
+        </li>
+        <li class="source-item">
+          <div class="source-meta">arXiv 프리프린트 (기사 내 기재 원문 링크)</div>
+          <a href="https://arxiv.org/abs/2612.38598" target="_blank" rel="noopener noreferrer">
+            Instantaneous uniform mixing on circulant graphs (Xiwang Cao, Gaojun Luo)
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2단 입구 구조 -->
+    <nav class="tabs" role="tablist" aria-label="콘텐츠 화면 전환">
+      <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('brief', this)">
+        <div>
+          1. 이슈 브리핑
+          <span class="sub">유일한 4가지 그래프 · 고전 vs 양자 보행 · 연구 계보 · 교과 연계</span>
+        </div>
+        <span>→</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('lab', this)">
+        <div>
+          2. 고교 심층 탐구 &amp; 실험실
+          <span class="sub">6종 순환 그래프 양자 보행 시뮬레이터 · 균일 혼합 시점 찾기</span>
+        </div>
+        <span>→</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: 이슈 브리핑 -->
+    <section id="tab-brief" class="tab-panel active">
+      <div class="card">
+        <h2>무한한 순환 그래프 중 살아남은 단 4개의 모양</h2>
+        <p class="lead">
+          <strong>순환 그래프(Circulant graph)</strong>는 꼭짓점들을 원 위에 똑같이 배치하고, 모든 꼭짓점이 동일한 패턴의 간선으로 연결된 대칭 네트워크입니다. 이 중 어느 한 순간에 모든 꼭짓점에 있을 확률이 정확히 1/n으로 똑같아지는 네트워크는 다음 <strong>4개뿐</strong>입니다.
+        </p>
+
+        <div class="shape-grid">
+          <div class="shape-card">
+            <span class="badge">균일 혼합 가능</span>
+            <svg viewBox="0 0 120 96" width="110" height="88" aria-label="K2 그래프">
+              <line x1="26" y1="48" x2="94" y2="48" stroke="#4338ca" stroke-width="4" />
+              <circle cx="26" cy="48" r="10" fill="#4338ca" />
+              <circle cx="94" cy="48" r="10" fill="#0f766e" />
+            </svg>
+            <div class="title">두 점 연결 (K₂)</div>
+            <div class="meta">목표 확률 1/2 · 최초 시점 t = π/4</div>
+          </div>
+
+          <div class="shape-card">
+            <span class="badge">단순 고리 중 유일 #1</span>
+            <svg viewBox="0 0 120 96" width="110" height="88" aria-label="C3 삼각형 그래프">
+              <polygon points="60,16 24,78 96,78" fill="none" stroke="#4338ca" stroke-width="4" />
+              <circle cx="60" cy="16" r="9" fill="#4338ca" />
+              <circle cx="24" cy="78" r="9" fill="#0f766e" />
+              <circle cx="96" cy="78" r="9" fill="#0f766e" />
+            </svg>
+            <div class="title">삼각형 (C₃ = K₃)</div>
+            <div class="meta">목표 확률 1/3 · 최초 시점 t = 2π/9</div>
+          </div>
+
+          <div class="shape-card">
+            <span class="badge">단순 고리 중 유일 #2</span>
+            <svg viewBox="0 0 120 96" width="110" height="88" aria-label="C4 사각형 그래프">
+              <polygon points="60,14 96,48 60,82 24,48" fill="none" stroke="#4338ca" stroke-width="4" />
+              <circle cx="60" cy="14" r="9" fill="#4338ca" />
+              <circle cx="96" cy="48" r="9" fill="#0f766e" />
+              <circle cx="60" cy="82" r="9" fill="#0f766e" />
+              <circle cx="24" cy="48" r="9" fill="#0f766e" />
+            </svg>
+            <div class="title">사각형 (C₄)</div>
+            <div class="meta">목표 확률 1/4 · 최초 시점 t = π/4</div>
+          </div>
+
+          <div class="shape-card">
+            <span class="badge">균일 혼합 가능</span>
+            <svg viewBox="0 0 120 96" width="110" height="88" aria-label="K4 완전그래프">
+              <polygon points="60,14 96,48 60,82 24,48" fill="none" stroke="#4338ca" stroke-width="3.5" />
+              <line x1="60" y1="14" x2="60" y2="82" stroke="#4338ca" stroke-width="3" />
+              <line x1="24" y1="48" x2="96" y2="48" stroke="#4338ca" stroke-width="3" />
+              <circle cx="60" cy="14" r="9" fill="#4338ca" />
+              <circle cx="96" cy="48" r="9" fill="#0f766e" />
+              <circle cx="60" cy="82" r="9" fill="#0f766e" />
+              <circle cx="24" cy="48" r="9" fill="#0f766e" />
+            </svg>
+            <div class="title">완전 사각형 (K₄)</div>
+            <div class="meta">목표 확률 1/4 · 최초 시점 t = π/4</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>고전 랜덤 보행 vs 양자 보행: 무엇이 다를까?</h2>
+        <div class="cmp-grid">
+          <div class="cmp-box">
+            <strong>고전적 랜덤 보행 (Random Walk)</strong><br />
+            동전을 던져 이웃한 꼭짓점으로 이동하는 과정입니다. 시간이 충분히 지나면 대부분의 연결된 네트워크에서 확률이 <strong>일정한 정상 상태로 가라앉아</strong> 계속 유지됩니다.
+          </div>
+          <div class="cmp-box">
+            <strong>양자 보행 (Quantum Walk)</strong><br />
+            입자가 파동처럼 여러 경로를 동시에 타고 간섭하며 움직입니다. 시간이 지나도 절대 한곳에 머물거나 가라앉지 않고 <strong>끊임없이 진동</strong>하기 때문에, 단 한 순간이라도 완벽히 똑같아지는 시점(1/n)이 존재하는지가 핵심 질문이 됩니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>연구 배경과 23년 만의 진전</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">2003년</div>
+            고리 모양(cycle) 네트워크에서의 양자 보행 균일 혼합 가능성에 관한 추측이 제기됨.
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">과거 선행 연구</div>
+            지수함수의 대수적 독립성을 다루는 <strong>샤누엘 추측(Schanuel's conjecture)</strong>을 가정해야만 부분적으로 다룰 수 있었음.
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2026년 12월 24일 보도</div>
+            난징항공항천대학의 시왕 차오·가오쥔 뤄는 최근 Lean으로 형식 검증된 샤누엘 정리 증명에 기반해 순환 그래프 중 균일 혼합이 가능한 4가지 모양(K₂, C₃, C₄, K₄)을 분류하고, 각 그래프에서 균일 혼합이 일어나는 모든 시점을 목록화함.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>고등학교 교과 연계 포인트</h2>
+        <div class="curr-grid">
+          <div class="curr-card">
+            <span class="tag">공통수학1 · 행렬과 그래프</span>
+            <div>네트워크 연결 구조를 나타내는 <strong>인접행렬(A)</strong>이 양자 보행의 시간 변화 U(t) = e<sup>−itA</sup>를 직접 결정합니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">대수 · 삼각함수와 주기성</span>
+            <div>C₃, C₄, K₄의 확률은 cos(3t), cos⁴t 같은 삼각함수로 표현되어, 언제 정확히 1/n이 되는지 방정식으로 풀 수 있습니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">확률과 통계 · 확률분포</span>
+            <div>모든 꼭짓점의 확률 합은 항상 ∑ Pⱼ(t) = 1을 유지하며, 이산 균등분포(Pⱼ = 1/n)와 얼마나 가까운지 오차를 측정합니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">정보 · 양자 알고리즘</span>
+            <div>양자 알고리즘의 초기 상태로 '균일한 중첩 상태'를 만들고자 할 때, 더 큰 순환 그래프 대신 고차원 큐브 등 다른 구조를 탐색해야 함을 시사합니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-note">
+        <strong>🔍 검증 상태 안내:</strong> 저자들의 논증은 최근 Lean으로 검증되었다고 알려진 샤누엘 정리(Schanuel's theorem) 결과에 의존하므로, 이 최종 분류 역시 해당 선행 증명의 독립적 검증 유지 여부에 달려 있습니다. 또한 '즉각적 균일 혼합'은 특정 순간에 확률이 완전히 같아진다는 뜻이지, 도달 속도가 언제나 빠르다는 의미는 아닙니다.
+      </div>
+    </section>
+
+    <!-- TAB 2: 고교 심층 탐구 & 실험실 -->
+    <section id="tab-lab" class="tab-panel">
+      <div class="card">
+        <h2>양자 보행 균일 혼합 시뮬레이터 (정확한 인접행렬 계산)</h2>
+        <p class="lead">
+          꼭짓점 <strong>0번</strong>에서 출발한 양자 입자의 확률 분포 Pⱼ(t) = |(e<sup>−itA</sup>)<sub>j,0</sub>|²를 실시간으로 계산합니다.
+          <strong>성공 4종(K₂, C₃, C₄, K₄)</strong>과 <strong>실패 대조군(C₅, C₆)</strong>을 전환해 보며 차이를 확인하세요!
+        </p>
+
+        <div class="btn-group" aria-label="그래프 선택">
+          <button class="btn active" id="g-K2" onclick="selectGraph('K2')">K₂ (두 점)</button>
+          <button class="btn" id="g-C3" onclick="selectGraph('C3')">C₃ (삼각형)</button>
+          <button class="btn" id="g-C4" onclick="selectGraph('C4')">C₄ (사각형)</button>
+          <button class="btn" id="g-K4" onclick="selectGraph('K4')">K₄ (완전 4)</button>
+          <button class="btn" id="g-C5" onclick="selectGraph('C5')">C₅ (오각형 · 불가)</button>
+          <button class="btn" id="g-C6" onclick="selectGraph('C6')">C₆ (육각형 · 불가)</button>
+        </div>
+
+        <div class="lab-grid">
+          <div class="graph-stage">
+            <svg id="qw-svg" viewBox="0 0 320 270" width="100%" style="max-width: 320px; height: auto;" aria-label="순환 그래프 양자 확률 시각화"></svg>
+            <div style="font-size: 12px; color: var(--muted);">
+              원의 크기와 색 진하기가 해당 꼭짓점의 확률 Pⱼ(t)를 나타냅니다. (출발점: <strong>0번</strong>)
+            </div>
+            <div class="slider-wrap">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:13.5px; font-weight:800;">
+                <span>시간 t</span>
+                <span id="time-display">t = 0.000 rad</span>
+              </div>
+              <input type="range" id="time-slider" min="0" max="6.283" step="0.005" value="0" oninput="onSlide()" />
+              <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; justify-content:center;">
+                <button class="btn btn-teal" id="play-btn" onclick="togglePlay()">▶ 재생</button>
+                <button class="btn" onclick="jumpExact()">🎯 최적/균일 시점 점프</button>
+                <button class="btn" onclick="resetTime()">초기화 (t=0)</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div id="mix-status" class="status-pill status-no">혼합 대기 중</div>
+            <div style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">
+              빨간 세로선: 목표 균등 확률 <strong>1/n = <span id="target-pct">50.0%</span></strong><br />
+              최대 편차 max |Pⱼ(t) − 1/n|: <strong id="max-err">0.5000</strong>
+            </div>
+            <div id="prob-bars"></div>
+            <div id="formula-box" style="margin-top: 12px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12.8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Time-series chart: Quantum vs Classical on C4 -->
+      <div class="card">
+        <h2>왜 양자 보행은 멈추지 않고 진동할까? (C₄ 출발점 확률 비교)</h2>
+        <p class="lead">
+          사각형(C₄)의 0번 꼭짓점에서 출발했을 때, 시간이 지나며 0번에 다시 머무는 확률을 비교한 곡선입니다.
+        </p>
+        <svg viewBox="0 0 640 210" width="100%" style="background:#f8fafc; border:1px solid var(--border); border-radius:12px;" aria-label="C4 고전 랜덤 보행과 양자 보행 비교 그래프">
+          <!-- Axes -->
+          <line x1="48" y1="20" x2="48" y2="175" stroke="#94a3b8" stroke-width="1.5" />
+          <line x1="48" y1="175" x2="615" y2="175" stroke="#94a3b8" stroke-width="1.5" />
+          <!-- Target 1/4 line -->
+          <line x1="48" y1="136.25" x2="615" y2="136.25" stroke="#be123c" stroke-width="1.5" stroke-dasharray="5,5" />
+          <text x="12" y="140" font-size="11" fill="#be123c" font-weight="700">1/4</text>
+          <text x="12" y="26" font-size="11" fill="#64748b">1.0</text>
+          <text x="12" y="178" font-size="11" fill="#64748b">0.0</text>
+          <text x="585" y="194" font-size="11" fill="#64748b">시간 t</text>
+          <path id="c4-classical-path" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="6,4" />
+          <path id="c4-quantum-path" fill="none" stroke="#4338ca" stroke-width="2.8" />
+          <!-- Legend -->
+          <line x1="400" y1="30" x2="425" y2="30" stroke="#4338ca" stroke-width="3" />
+          <text x="430" y="34" font-size="12" fill="#1e1b4b" font-weight="700">양자 보행 P₀(t) = cos⁴(t)</text>
+          <line x1="400" y1="50" x2="425" y2="50" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="6,4" />
+          <text x="430" y="54" font-size="12" fill="#0f766e" font-weight="700">고전 랜덤 보행 (1/4로 수렴)</text>
+        </svg>
+        <p style="font-size: 13.5px; color: var(--muted); margin: 10px 0 0;">
+          고전 랜덤 보행은 시간이 흐를수록 25%(1/4)에 매끄럽게 수렴하지만, 양자 보행은 P₀(t) = cos⁴t로 진동하며 t = π/4, 3π/4, … 같은 <strong>특정 순간에만</strong> 네 꼭짓점이 정확히 25%씩 같아집니다.
+        </p>
+      </div>
+
+      <!-- Mini Quiz -->
+      <div class="card">
+        <h2>개념 확인 퀴즈</h2>
+        <p style="font-weight: 700; margin-bottom: 10px;">
+          Q. 단순 고리 모양(cycle graph) 네트워크 중 양자 보행의 즉각적 균일 혼합이 일어나는 것은 어느 조합인가요?
+        </p>
+        <button class="quiz-opt" onclick="checkQuiz(false)">① 삼각형(C₃), 오각형(C₅), 칠각형(C₇) 같은 홀수 다각형 전체</button>
+        <button class="quiz-opt" onclick="checkQuiz(true)">② 삼각형(C₃)과 사각형(C₄) 단 두 개뿐</button>
+        <button class="quiz-opt" onclick="checkQuiz(false)">③ 사각형(C₄), 육각형(C₆), 팔각형(C₈) 같은 짝수 다각형 전체</button>
+        <div id="quiz-feedback" class="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      고등학교 수학·AI 탐구 브리핑 | 모든 수치와 링크는 상단 [참고 원문 및 검증 링크]에서 확인된 사실에 근거해 구성되었습니다.
+    </footer>
+  </div>
+
+  <script>
+    // Tab switching
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    }
+
+    // Graph definitions (circulant)
+    const GRAPHS = {
+      K2: { n: 2, S: [1], canMix: true, bestT: Math.PI / 4, label: 'K₂ (두 점)', note: 'P₀(t) = cos²(t), P₁(t) = sin²(t) → t = π/4 ≈ 0.785에서 둘 다 정확히 0.500!' },
+      C3: { n: 3, S: [1, 2], canMix: true, bestT: (2 * Math.PI) / 9, label: 'C₃ (삼각형)', note: 'P₀(t) = (5 + 4cos 3t) / 9 → t = 2π/9 ≈ 0.698에서 세 꼭짓점이 정확히 1/3 ≈ 0.333!' },
+      C4: { n: 4, S: [1, 3], canMix: true, bestT: Math.PI / 4, label: 'C₄ (사각형)', note: 'P₀(t) = cos⁴(t), P₂(t) = sin⁴(t), P₁ = P₃ = ¼sin²(2t) → t = π/4 ≈ 0.785에서 모두 1/4!' },
+      K4: { n: 4, S: [1, 2, 3], canMix: true, bestT: Math.PI / 4, label: 'K₄ (완전 4)', note: 'P₀(t) = (10 + 6cos 4t) / 16 → t = π/4 ≈ 0.785에서 네 꼭짓점이 모두 정확히 1/4!' },
+      C5: { n: 5, S: [1, 4], canMix: false, bestT: 1.07, label: 'C₅ (오각형)', note: '대조군: 어떤 시간 t에서도 다섯 꼭짓점 확률이 동시에 1/5(=0.200)에 도달하지 못합니다.' },
+      C6: { n: 6, S: [1, 5], canMix: false, bestT: 0.785, label: 'C₆ (육각형)', note: '대조군: 어떤 시간 t에서도 여섯 꼭짓점 확률이 동시에 1/6(=0.167)에 도달하지 못합니다.' }
+    };
+
+    let currentKey = 'C4';
+    let currentT = Math.PI / 4;
+    let timer = null;
+
+    function selectGraph(key) {
+      currentKey = key;
+      document.querySelectorAll('[id^="g-"]').forEach(b => {
+        b.classList.remove('active', 'fail-active');
+      });
+      const btn = document.getElementById('g-' + key);
+      btn.classList.add(GRAPHS[key].canMix ? 'active' : 'fail-active');
+      currentT = GRAPHS[key].bestT;
+      document.getElementById('time-slider').value = currentT.toFixed(3);
+      renderQW();
+    }
+
+    function computeProbs(key, t) {
+      const { n, S } = GRAPHS[key];
+      const lambdas = [];
+      for (let k = 0; k < n; k++) {
+        let sum = 0;
+        for (const s of S) {
+          sum += Math.cos((2 * Math.PI * k * s) / n);
+        }
+        lambdas.push(sum);
+      }
+      const probs = [];
+      for (let j = 0; j < n; j++) {
+        let re = 0, im = 0;
+        for (let k = 0; k < n; k++) {
+          const angle = -lambdas[k] * t + (2 * Math.PI * k * j) / n;
+          re += Math.cos(angle);
+          im += Math.sin(angle);
+        }
+        re /= n;
+        im /= n;
+        probs.push(re * re + im * im);
+      }
+      return probs;
+    }
+
+    function renderQW() {
+      const g = GRAPHS[currentKey];
+      const probs = computeProbs(currentKey, currentT);
+      const target = 1 / g.n;
+      let maxErr = 0;
+      for (const p of probs) maxErr = Math.max(maxErr, Math.abs(p - target));
+
+      document.getElementById('time-display').textContent = `t = ${currentT.toFixed(3)} rad`;
+      document.getElementById('target-pct').textContent = `${(target * 100).toFixed(1)}%`;
+      document.getElementById('max-err').textContent = maxErr.toFixed(4);
+      document.getElementById('formula-box').innerHTML = `<strong>${g.label}</strong>: ${g.note}`;
+
+      const pill = document.getElementById('mix-status');
+      if (maxErr < 0.008) {
+        pill.className = 'status-pill status-ok';
+        pill.textContent = '✨ 완벽한 균일 혼합 (1/n 달성!)';
+      } else if (!g.canMix) {
+        pill.className = 'status-pill status-fail';
+        pill.textContent = `균일 혼합 불가 그래프 (현재 오차 ${(maxErr*100).toFixed(1)}%p)`;
+      } else {
+        pill.className = 'status-pill status-no';
+        pill.textContent = '진동 중 — 균일 시점을 찾아보세요';
+      }
+
+      // Draw SVG graph
+      const svg = document.getElementById('qw-svg');
+      const cx = 160, cy = 135, R = 88;
+      const pts = [];
+      for (let i = 0; i < g.n; i++) {
+        if (g.n === 2) {
+          pts.push({ x: i === 0 ? 85 : 235, y: cy });
+        } else {
+          const ang = -Math.PI / 2 + (2 * Math.PI * i) / g.n;
+          pts.push({ x: cx + R * Math.cos(ang), y: cy + R * Math.sin(ang) });
+        }
+      }
+      let out = '';
+      // Edges
+      for (let i = 0; i < g.n; i++) {
+        for (const s of g.S) {
+          const j = (i + s) % g.n;
+          if (j > i) {
+            out += `<line x1="${pts[i].x}" y1="${pts[i].y}" x2="${pts[j].x}" y2="${pts[j].y}" stroke="#cbd5e1" stroke-width="3.2" />`;
+          }
+        }
+      }
+      // Nodes
+      for (let i = 0; i < g.n; i++) {
+        const p = probs[i];
+        const rad = 14 + p * 22;
+        const fill = maxErr < 0.008 ? '#0f766e' : `rgba(67, 56, 202, ${0.28 + p * 0.72})`;
+        const stroke = i === 0 ? '#be123c' : '#1e1b4b';
+        out += `<circle cx="${pts[i].x}" cy="${pts[i].y}" r="${rad.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="${i === 0 ? 3 : 2}" />`;
+        out += `<text x="${pts[i].x}" y="${pts[i].y - 1}" text-anchor="middle" font-size="11" font-weight="800" fill="${p > 0.35 || maxErr < 0.008 ? '#fff' : '#132238'}">${i}</text>`;
+        out += `<text x="${pts[i].x}" y="${pts[i].y + 12}" text-anchor="middle" font-size="10" font-weight="700" fill="${p > 0.35 || maxErr < 0.008 ? '#e0e7ff' : '#334155'}">${(p*100).toFixed(0)}%</text>`;
+      }
+      svg.innerHTML = out;
+
+      // Probability bars
+      const barsEl = document.getElementById('prob-bars');
+      barsEl.innerHTML = probs.map((p, i) => `
+        <div class="prob-row">
+          <div class="prob-label">
+            <span>꼭짓점 ${i}${i === 0 ? ' (출발)' : ''}</span>
+            <span>${(p * 100).toFixed(1)}%</span>
+          </div>
+          <div class="prob-track">
+            <div class="target-line" style="left: ${(target * 100).toFixed(2)}%;"></div>
+            <div class="prob-fill" style="width: ${(Math.min(1, p) * 100).toFixed(2)}%;"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function onSlide() {
+      currentT = parseFloat(document.getElementById('time-slider').value);
+      renderQW();
+    }
+    function jumpExact() {
+      currentT = GRAPHS[currentKey].bestT;
+      document.getElementById('time-slider').value = currentT.toFixed(3);
+      renderQW();
+    }
+    function resetTime() {
+      stopPlay();
+      currentT = 0;
+      document.getElementById('time-slider').value = 0;
+      renderQW();
+    }
+    function togglePlay() {
+      if (timer) { stopPlay(); return; }
+      document.getElementById('play-btn').textContent = '⏸ 정지';
+      timer = setInterval(() => {
+        currentT += 0.025;
+        if (currentT > 6.283) currentT = 0;
+        document.getElementById('time-slider').value = currentT.toFixed(3);
+        renderQW();
+      }, 30);
+    }
+    function stopPlay() {
+      if (timer) { clearInterval(timer); timer = null; }
+      document.getElementById('play-btn').textContent = '▶ 재생';
+    }
+
+    // Draw static C4 comparison chart
+    function drawC4Comparison() {
+      const x0 = 48, x1 = 615, y0 = 175, yTop = 20, h = y0 - yTop;
+      const steps = 160;
+      const maxT = 2 * Math.PI;
+      let qD = '', cD = '';
+      for (let i = 0; i <= steps; i++) {
+        const t = (i / steps) * maxT;
+        const x = x0 + (i / steps) * (x1 - x0);
+        const pq = Math.pow(Math.cos(t), 4);
+        const pc = 0.25 + 0.75 * Math.exp(-1.15 * t);
+        const yq = y0 - pq * h;
+        const yc = y0 - pc * h;
+        qD += (i === 0 ? 'M' : 'L') + `${x.toFixed(1)},${yq.toFixed(1)} `;
+        cD += (i === 0 ? 'M' : 'L') + `${x.toFixed(1)},${yc.toFixed(1)} `;
+      }
+      document.getElementById('c4-quantum-path').setAttribute('d', qD);
+      document.getElementById('c4-classical-path').setAttribute('d', cD);
+    }
+
+    // Quiz
+    function checkQuiz(correct) {
+      const fb = document.getElementById('quiz-feedback');
+      fb.style.display = 'block';
+      if (correct) {
+        fb.style.background = '#dcfce7';
+        fb.style.color = '#14532d';
+        fb.style.border = '1px solid #86efac';
+        fb.innerHTML = '정답입니다! 단순 고리(cycle) 네트워크 중에서는 <strong>삼각형(C₃)과 사각형(C₄) 단 두 개</strong>만 즉각적 균일 혼합을 허용합니다. (나머지 2개는 K₂와 K₄입니다.)';
+      } else {
+        fb.style.background = '#ffe4e8';
+        fb.style.color = '#881337';
+        fb.style.border = '1px solid #fda4af';
+        fb.innerHTML = '아쉽네요! 오각형(C₅)이나 육각형(C₆)에서도 균일 혼합은 일어나지 않습니다. 실험실에서 직접 확인해 보세요!';
+      }
+    }
+
+    // Init
+    drawC4Comparison();
+    selectGraph('C4');
+  </script>
+</body>
+</html>
