@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026_12_30_langlands_program_ai_lean</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --ink: #132238;
+      --muted: #52647c;
+      --border: #d9e2ec;
+      --primary: #1d4ed8;
+      --primary-soft: #e0ecff;
+      --teal: #0f766e;
+      --teal-soft: #e6f6f4;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --danger: #be123c;
+      --danger-soft: #ffe4e8;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(19, 34, 56, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0f766e 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3.2vw, 31px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: rgba(255,255,255,0.92);
+      font-size: 15px;
+      max-width: 820px;
+    }
+
+    /* Sources block immediately after header */
+    .sources-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-top: 16px;
+      box-shadow: var(--shadow);
+    }
+    .sources-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 10px;
+    }
+    .source-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .source-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+    .source-item a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .source-item a:hover { text-decoration: underline; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1 1 220px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(19, 34, 56, 0.04);
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+    }
+    .tab-btn span.sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.24);
+    }
+    .tab-btn.active span.sub { color: rgba(255,255,255,0.85); }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 19px; letter-spacing: -0.01em; }
+    .lead { font-size: 14.5px; color: var(--muted); margin-top: -2px; margin-bottom: 14px; }
+
+    /* KPI row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .kpi.teal { border-top-color: var(--teal); }
+    .kpi.amber { border-top-color: var(--amber); }
+    .kpi .val { font-size: 23px; font-weight: 900; color: var(--primary); }
+    .kpi.teal .val { color: var(--teal); }
+    .kpi.amber .val { color: var(--amber); }
+    .kpi .lbl { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+    /* Ladder */
+    .ladder {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .rung {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface-alt);
+      font-size: 13.5px;
+    }
+    .rung.done { background: var(--ok-soft); border-color: #86efac; }
+    .rung.part { background: var(--teal-soft); border-color: #5eead4; }
+    .rung.claim { background: var(--amber-soft); border-color: #fcd34d; }
+    .rung .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: rgba(255,255,255,0.85);
+    }
+
+    /* Timeline */
+    .timeline {
+      border-left: 3px solid var(--primary);
+      padding-left: 16px;
+      margin: 10px 0 0 6px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .tl-date { font-size: 12px; font-weight: 800; color: var(--primary); }
+
+    /* Check bar */
+    .check-bar {
+      display: flex;
+      height: 28px;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 10px 0 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .cb-pass { width: 62.5%; background: #16a34a; display: flex; align-items: center; justify-content: center; }
+    .cb-run  { width: 12.5%; background: #2563eb; display: flex; align-items: center; justify-content: center; }
+    .cb-unk  { width: 25%;   background: #64748b; display: flex; align-items: center; justify-content: center; }
+
+    /* Curriculum */
+    .curr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .curr-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .callout-note {
+      background: var(--amber-soft);
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: #78350f;
+    }
+
+    /* Lab */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 14px; }
+    .p-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .p-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 760px) { .lab-grid { grid-template-columns: 1fr; } }
+    .svg-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stats-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+
+    /* Quiz */
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-feedback {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 26px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-eyebrow">2026년 12월 29일 보도 · 수학의 대통일 이론 · AI &amp; Lean 4</div>
+      <h1>수학의 '대통일 이론' 랭글랜즈 프로그램 증명 주장,<br />익명 계정으로 GitHub에 1,800만 줄 Lean 코드 공개</h1>
+      <p>
+        1967년 로버트 랭글랜즈(Robert Langlands)가 제안한 이후 현대 수학의 가장 거대한 연결망으로 불려 온 <strong>랭글랜즈 프로그램</strong>의 핵심(일반선형군 GL(n) 상호성)을 증명했다고 주장하는 Lean 저장소가 2026년 12월 29일 익명 계정 <code>constantterm</code>으로 GitHub에 올라와 전 세계 수학계가 즉시 검증에 나섰습니다.
+      </p>
+    </header>
+
+    <!-- [참고 원문 및 검증 링크] 최우선 배치 -->
+    <section class="sources-card" aria-label="참고 원문 및 검증 링크">
+      <div class="sources-title">📌 참고 원문 및 검증 링크</div>
+      <ul class="source-list">
+        <li class="source-item">
+          <div class="source-meta">SiliconANGLE · 2026-12-29 (Duncan Riley)</div>
+          <a href="https://siliconangle.com/2026/12/29/ai-assisted-proof-claims-to-settle-part-of-maths-grand-unified-theory-the-langlands-program/" target="_blank" rel="noopener noreferrer">
+            AI-assisted proof claims to settle part of math's grand unified theory, the Langlands program
+          </a>
+        </li>
+        <li class="source-item">
+          <div class="source-meta">Mashable · 2026-12-29 (Timothy Beck Werth)</div>
+          <a href="https://mashable.com/tech/grand-unified-theory-mathematics-uploaded-github-anonymously-ai" target="_blank" rel="noopener noreferrer">
+            Was a 'grand unified theory of mathematics' just anonymously uploaded to GitHub?
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2단 입구 구조 -->
+    <nav class="tabs" role="tablist" aria-label="콘텐츠 화면 전환">
+      <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('brief', this)">
+        <div>
+          1. 이슈 브리핑
+          <span class="sub">핵심 수치 · GL(n) 사다리 · 검증 현황(5/8) · 교과 연계</span>
+        </div>
+        <span>→</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('lab', this)">
+        <div>
+          2. 고교 심층 탐구 &amp; 실험실
+          <span class="sub">시계 산술(mod p) 타원곡선 해 개수 세기 &amp; aₚ 지문 실험</span>
+        </div>
+        <span>→</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: 이슈 브리핑 -->
+    <section id="tab-brief" class="tab-panel active">
+      <div class="card">
+        <h2>공개된 저장소 규모와 핵심 주장 (2026-12-29 기준)</h2>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="val">1,800만+ 줄</div>
+            <div class="lbl">Lean 형식 증명 코드 규모</div>
+          </div>
+          <div class="kpi teal">
+            <div class="val">37,779 줄</div>
+            <div class="lbl">정의 파일(Challenge.lean)</div>
+          </div>
+          <div class="kpi amber">
+            <div class="val">99.7 GB</div>
+            <div class="lbl">내보내기(Export) 파일 크기</div>
+          </div>
+          <div class="kpi">
+            <div class="val">5 / 8 통과</div>
+            <div class="lbl">MIT 서덜랜드 교수 자동 점검</div>
+          </div>
+        </div>
+        <p style="margin:14px 0 0; font-size:14.2px;">
+          README 파일에는 랭글랜즈의 1967년 편지 아이디어에서 60주년을 기리는 듯한 <strong>12/25/66 ~ 12/25/26</strong> 날짜가 적혀 있습니다. 주장된 주요 결과에는 수체(number fields) 위 <strong>일반선형군 GL(n)의 랭글랜즈 상호성</strong>, <strong>대리만 가설(grand Riemann hypothesis)</strong>, <strong>라마누잔·셀베르그 추측</strong> 등이 포함됩니다.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>GL(n) 사다리: 지금까지 증명된 범위 vs 이번 주장</h2>
+        <p class="lead">랭글랜즈 상호성은 행렬의 크기 n이 커질수록 기하급수적으로 어려워지는 '사다리'에 비유됩니다.</p>
+        <div class="ladder">
+          <div class="rung done">
+            <span class="badge">기존 완전 증명</span>
+            <div><strong>GL(1) · 1계단</strong></div>
+            <p style="margin:5px 0 0;">20세기 전반에 완성된 유체론(class field theory). 수체 위에서 가장 낮은 계단은 이미 완전히 정복되었습니다.</p>
+          </div>
+          <div class="rung part">
+            <span class="badge">부분 증명 (1995)</span>
+            <div><strong>GL(2) · 2계단</strong></div>
+            <p style="margin:5px 0 0;">앤드류 와일즈(Andrew Wiles)가 <strong>페르마의 마지막 정리</strong>를 증명할 때 해결한 핵심 영역이 이 2계단의 일부입니다.</p>
+          </div>
+          <div class="rung claim">
+            <span class="badge">이번 주장 (검증 중)</span>
+            <div><strong>모든 GL(n) · 수체 위 전체</strong></div>
+            <p style="margin:5px 0 0;">분수를 넘어 √2 같은 수를 포함한 수체(number fields) 위 모든 크기의 GL(n)에 대한 상호성을 증명했다고 주장합니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>MIT 앤드류 서덜랜드 교수의 실시간 자동 검증 현황</h2>
+        <p class="lead">2026년 12월 29일 오전 10:31(EST) 기준 8개 독립 자동 점검 결과입니다.</p>
+        <div class="check-bar" role="img" aria-label="8개 점검 중 5개 통과, 1개 진행 중, 2개 미판정">
+          <div class="cb-pass">5 통과</div>
+          <div class="cb-run">1</div>
+          <div class="cb-unk">2 미판정</div>
+        </div>
+        <p style="font-size:13.8px; color:var(--muted); margin:6px 0 0;">
+          통과하지 못한 2개는 오류가 아니라 <strong>99.7GB</strong>에 달하는 내보내기 파일이 한 점검 프로그램에 너무 커서 판정하지 못한 상태입니다. 서덜랜드 교수는 "자동 점검은 <code>Challenge.lean</code>에 적힌 명제가 코드로 도출되는지만 확인하며, <strong>그 명제가 수학자들이 진짜 뜻하는 정리와 같은 의미인지는 별개의 문제</strong>"라고 강조했습니다.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>주요 타임라인</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">1967년</div>
+            캐나다 수학자 로버트 랭글랜즈가 프랑스 수학자 앙드레 베유에게 보낸 편지에서 정수론과 보형 형식을 잇는 대통일 프로그램 제안.
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">1995년</div>
+            영국 수학자 앤드류 와일즈가 GL(2) 상호성의 일부(타원곡선의 모듈러성)를 증명하며 <strong>페르마의 마지막 정리</strong> 해결.
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2026년 12월 29일</div>
+            익명 계정 <code>constantterm</code>이 GitHub에 1,800만 줄 Lean 코드 공개. MIT 서덜랜드 교수의 자동 검증(5/8 통과) 및 전 세계 언론 보도.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>고등학교 교과 연계 포인트</h2>
+        <div class="curr-grid">
+          <div class="curr-card">
+            <span class="tag">공통수학1 · 나머지 연산</span>
+            <div>방정식을 소수 p로 나눈 나머지 세계(시계 산술)에서 풀고 해의 개수를 세는 것이 타원곡선과 보형 형식을 연결하는 첫걸음입니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">대수 · 행렬과 대칭</span>
+            <div><code>GL(n)</code>은 역행렬이 존재하는 n×n 행렬들의 모임(일반선형군)으로, 대칭성을 수학적으로 다루는 핵심 언어입니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">수열 · 함수의 계수</span>
+            <div>각 소수 p마다 얻은 해의 오차 <strong>aₚ</strong>를 나열한 수열이 전혀 다른 해석학 함수의 계수와 정확히 일치한다는 것이 '상호성'의 직관입니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">정보 · AI 형식 검증의 한계</span>
+            <div>컴퓨터(Lean)가 논리 전개를 확인해도 <strong>"정의 자체가 올바르게 번역되었는가?"</strong>는 반드시 인간 수학자가 검토해야 합니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-note">
+        <strong>🔍 작성자 추측 및 신중함 안내:</strong> 일부 언론과 온라인 분석은 파일 주석(<code>Alpöge-Anonymous-Claude</code>)과 4,400개 파일의 유사성을 근거로 Anthropic 연구원 레벤트 알포게를 거론했으나, 기존 코드가 약 2주 전부터 공개되어 누구나 재사용할 수 있었고 본인은 공개적으로 인정하지 않아 <strong>작성자는 미확인 상태</strong>입니다. (또한 이전 AI 증명들의 코드 난독화 논란과 보이콧 공개서한 547명 서명 사실도 함께 보도되었습니다.)
+      </div>
+    </section>
+
+    <!-- TAB 2: 고교 심층 탐구 & 실험실 -->
+    <section id="tab-lab" class="tab-panel">
+      <div class="card">
+        <h2>실험실 1 · 시계 산술(mod p)에서 타원곡선의 해 개수 세기</h2>
+        <p class="lead">
+          랭글랜즈 상호성을 직관적으로 맛보는 대표 실험입니다! 타원곡선 <strong>y² ≡ x³ − x (mod p)</strong>의 해를 소수 p마다 직접 세어 보세요. 이렇게 얻은 수열 <strong>aₚ = p + 1 − Nₚ</strong>가 해석학 쪽 '쌍둥이 함수(보형 형식)'의 계수와 똑같이 대응됩니다!
+        </p>
+
+        <div class="btn-row" id="prime-btns"></div>
+
+        <div class="lab-grid">
+          <div class="svg-box">
+            <svg id="ec-svg" viewBox="0 0 320 320" width="100%" style="max-width:320px; height:auto;" aria-label="타원곡선 mod p 격자점"></svg>
+          </div>
+          <div class="stats-box" id="ec-stats"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>실험실 2 · 소수별 오차 수열 aₚ = p + 1 − Nₚ 막대 그래프</h2>
+        <p class="lead">
+          소수 p가 커질수록 aₚ가 0을 중심으로 진동하며 일정한 범위(<strong>|aₚ| ≤ 2√p</strong>, 하세 정리) 안에 머무르는 놀라운 패턴을 확인해 보세요!
+        </p>
+        <div class="svg-box">
+          <svg id="ap-chart" viewBox="0 0 680 230" width="100%" style="max-width:680px; height:auto;" aria-label="소수별 a_p 막대 그래프"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>개념 확인 퀴즈</h2>
+        <p style="font-weight:700; margin-bottom:10px;">
+          Q. MIT 앤드류 서덜랜드 교수가 강조한 Lean 자동 점검의 한계는 무엇인가요?
+        </p>
+        <button class="quiz-opt" onclick="checkQuiz(false)">① Lean은 100줄이 넘는 코드는 아예 읽지 못한다.</button>
+        <button class="quiz-opt" onclick="checkQuiz(true)">② 코드가 정의 파일의 명제를 증명하는지는 확인하지만, 그 명제가 수학자들이 원래 뜻하는 정리와 같은 의미인지는 별도로 인간이 확인해야 한다.</button>
+        <button class="quiz-opt" onclick="checkQuiz(false)">③ Lean은 정수만 다룰 수 있고 유리수나 복소수는 다룰 수 없다.</button>
+        <div id="quiz-feedback" class="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      고등학교 수학·AI 탐구 브리핑 | 모든 수치와 링크는 상단 [참고 원문 및 검증 링크]에서 확인된 사실에 근거해 구성되었습니다.
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    }
+
+    const primes = [5, 7, 11, 13, 17, 19, 23, 29, 31];
+    function solveEC(p) {
+      // y^2 = x^3 - x (mod p)
+      const pts = [];
+      for (let x = 0; x < p; x++) {
+        const rhs = (((x * x * x - x) % p) + p) % p;
+        for (let y = 0; y < p; y++) {
+          if ((y * y) % p === rhs) pts.push([x, y]);
+        }
+      }
+      const Np = pts.length + 1; // + point at infinity
+      const ap = p + 1 - Np;
+      return { pts, Np, ap };
+    }
+
+    function buildPrimeBtns() {
+      const box = document.getElementById('prime-btns');
+      box.innerHTML = primes.map(p =>
+        `<button class="p-btn" id="pb-${p}" onclick="selectPrime(${p})">p = ${p}</button>`
+      ).join('');
+    }
+
+    function selectPrime(p) {
+      document.querySelectorAll('.p-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('pb-' + p).classList.add('active');
+
+      const { pts, Np, ap } = solveEC(p);
+      const bound = (2 * Math.sqrt(p)).toFixed(2);
+
+      // Draw SVG lattice
+      const pad = 28;
+      const size = 320 - pad * 2;
+      const step = size / (p - 1);
+      let s = `<rect x="${pad}" y="${pad}" width="${size}" height="${size}" fill="#ffffff" stroke="#cbd5e1" />`;
+      if (p <= 19) {
+        for (let i = 0; i < p; i++) {
+          const pos = pad + i * step;
+          s += `<line x1="${pos}" y1="${pad}" x2="${pos}" y2="${pad+size}" stroke="#e2e8f0" stroke-width="0.8"/>`;
+          s += `<line x1="${pad}" y1="${pos}" x2="${pad+size}" y2="${pos}" stroke="#e2e8f0" stroke-width="0.8"/>`;
+        }
+      }
+      const r = p <= 11 ? 5 : (p <= 19 ? 4 : 3);
+      for (const [x, y] of pts) {
+        const cx = pad + x * step;
+        const cy = pad + size - y * step;
+        s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#1d4ed8" />`;
+      }
+      s += `<text x="160" y="18" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">y² ≡ x³ − x (mod ${p})</text>`;
+      s += `<text x="160" y="312" text-anchor="middle" font-size="11.5" fill="#64748b">x (0 ~ ${p-1}) · 파란 점 ${pts.length}개 + 무한원점 1개</text>`;
+      document.getElementById('ec-svg').innerHTML = s;
+
+      document.getElementById('ec-stats').innerHTML = `
+        <div style="font-size:15.5px; font-weight:900; color:#1d4ed8; margin-bottom:8px;">소수 p = ${p} 계산 결과</div>
+        <p style="margin:4px 0;">• 격자 위의 해 개수: <strong>${pts.length}개</strong></p>
+        <p style="margin:4px 0;">• 무한원점(∞) 포함 N<sub>${p}</sub>: <strong>${Np}개</strong></p>
+        <p style="margin:8px 0; padding:10px; background:#e0ecff; border-radius:9px; font-size:14.5px;">
+          <strong>a<sub>${p}</sub> = ${p} + 1 − ${Np} = ${ap}</strong>
+        </p>
+        <p style="margin:6px 0; font-size:13px; color:#52647c;">
+          하세 경계(2√${p} ≈ ${bound}): |${ap}| ≤ ${bound} → <strong>성립!</strong><br>
+          ${ap === 0 ? 'p ≡ 3 (mod 4)인 소수에서는 항상 aₚ = 0이 되는 놀라운 대칭이 나타납니다!' : 'p ≡ 1 (mod 4)인 소수에서는 0이 아닌 짝수 값이 나타납니다!'}
+        </p>
+      `;
+    }
+
+    function buildApChart() {
+      const data = primes.map(p => ({ p, ap: solveEC(p).ap }));
+      const maxAbs = Math.max(...data.map(d => Math.abs(d.ap)), 6);
+      const midY = 115;
+      const scaleY = 75 / maxAbs;
+      const startX = 56;
+      const colW = 66;
+
+      let s = `<line x1="40" y1="${midY}" x2="655" y2="${midY}" stroke="#475569" stroke-width="1.5"/>`;
+      s += `<text x="28" y="${midY + 4}" text-anchor="end" font-size="11" fill="#64748b">0</text>`;
+      data.forEach((d, idx) => {
+        const x = startX + idx * colW;
+        const h = Math.abs(d.ap) * scaleY;
+        const y = d.ap >= 0 ? midY - h : midY;
+        const color = d.ap === 0 ? '#94a3b8' : (d.ap > 0 ? '#1d4ed8' : '#0f766e');
+        if (d.ap === 0) {
+          s += `<circle cx="${x + 18}" cy="${midY}" r="4.5" fill="${color}" />`;
+          s += `<text x="${x + 18}" y="${midY - 11}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569">0</text>`;
+        } else {
+          s += `<rect x="${x + 4}" y="${y}" width="28" height="${Math.max(4, h)}" rx="4" fill="${color}" />`;
+          s += `<text x="${x + 18}" y="${d.ap > 0 ? y - 6 : y + h + 13}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${color}">${d.ap}</text>`;
+        }
+        s += `<text x="${x + 18}" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">p=${d.p}</text>`;
+      });
+      document.getElementById('ap-chart').innerHTML = s;
+    }
+
+    function checkQuiz(correct) {
+      const fb = document.getElementById('quiz-feedback');
+      fb.style.display = 'block';
+      if (correct) {
+        fb.style.background = '#dcfce7';
+        fb.style.color = '#14532d';
+        fb.style.border = '1px solid #86efac';
+        fb.innerHTML = '정답입니다! Lean은 형식적 논리 연결을 검증할 뿐, 코드로 옮긴 명제가 수학자들의 원래 질문과 정확히 일치하는지는 인간 수학자의 검토가 필수적입니다.';
+      } else {
+        fb.style.background = '#ffe4e8';
+        fb.style.color = '#881337';
+        fb.style.border = '1px solid #fda4af';
+        fb.innerHTML = '다시 한 번 생각해 보세요! 이슈 브리핑의 "MIT 앤드류 서덜랜드 교수의 실시간 자동 검증 현황" 설명을 확인해 보세요.';
+      }
+    }
+
+    buildPrimeBtns();
+    selectPrime(13);
+    buildApChart();
+  </script>
+</body>
+</html>
