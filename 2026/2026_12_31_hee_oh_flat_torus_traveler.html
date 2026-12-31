@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026_12_31_hee_oh_flat_torus_traveler</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --ink: #132238;
+      --muted: #52647c;
+      --border: #d9e2ec;
+      --primary: #0f4c81;
+      --primary-soft: #e0f2fe;
+      --teal: #0f766e;
+      --teal-soft: #e6f6f4;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --danger: #be123c;
+      --danger-soft: #ffe4e8;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(19, 34, 56, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b1f3a 0%, #0f4c81 55%, #0f766e 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3.2vw, 31px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: rgba(255,255,255,0.92);
+      font-size: 15px;
+      max-width: 820px;
+    }
+
+    /* Sources block immediately after header */
+    .sources-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-top: 16px;
+      box-shadow: var(--shadow);
+    }
+    .sources-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 10px;
+    }
+    .source-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .source-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .source-meta {
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+    .source-item a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .source-item a:hover { text-decoration: underline; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1 1 220px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(19, 34, 56, 0.04);
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+    }
+    .tab-btn span.sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(15, 76, 129, 0.24);
+    }
+    .tab-btn.active span.sub { color: rgba(255,255,255,0.85); }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { margin: 0 0 10px; font-size: 19px; letter-spacing: -0.01em; }
+    .lead { font-size: 14.5px; color: var(--muted); margin-top: -2px; margin-bottom: 14px; }
+
+    /* Summary Cards */
+    .sum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .sum-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 15px;
+      font-size: 13.8px;
+    }
+    .sum-box.teal { border-top-color: var(--teal); }
+    .sum-box.amber { border-top-color: var(--amber); }
+    .sum-box .big {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .sum-box.teal .big { color: var(--teal); }
+    .sum-box.amber .big { color: var(--amber); }
+
+    /* Quote callout */
+    .quote-box {
+      background: var(--primary-soft);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 14.8px;
+      margin-top: 10px;
+    }
+
+    /* Timeline */
+    .timeline {
+      border-left: 3px solid var(--primary);
+      padding-left: 16px;
+      margin: 10px 0 0 6px;
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .tl-date { font-size: 12px; font-weight: 800; color: var(--primary); }
+
+    /* Curriculum */
+    .curr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .curr-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    /* Lab */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .lab-layout { grid-template-columns: 1fr; }
+    }
+    .canvas-wrap {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1);
+    }
+    #torus-canvas {
+      width: 100%;
+      max-width: 336px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .stat-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.8px;
+    }
+    .meter {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .meter-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0f4c81, #0f766e);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    /* Curvature Comparison */
+    .curv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .curv-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-size: 13.5px;
+    }
+
+    /* Quiz */
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-feedback {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      display: none;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 26px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-eyebrow">2026년 12월 30일 발행 · 서울대 자연과학대학 석학 초청강연 · 기하학 &amp; 동역학</div>
+      <h1>평탄한 토러스에서 쌍곡공간까지 여행자의 궤적<br />— 오희 교수, "AI가 벽돌을 만든다면 집은 누가 짓는가"</h1>
+      <p>
+        서울대학교 자연과학대학이 2026년 12월 30일 전한 <strong>제3회 무주·쎈 석학 초청강연</strong>(12월 14일 개최)에서 예일대학교 <strong>오희(Hee Oh) 교수</strong>는 '휘어진 세계 속의 유클리드 여행자'를 주제로 유리수·무리수 기울기의 궤적에서 현대 쌍곡동역학, 그리고 인공지능 시대 수학자의 역할까지 명쾌하게 풀어냈습니다.
+      </p>
+    </header>
+
+    <!-- [참고 원문 및 검증 링크] 최우선 배치 -->
+    <section class="sources-card" aria-label="참고 원문 및 검증 링크">
+      <div class="sources-title">📌 참고 원문 및 검증 링크</div>
+      <ul class="source-list">
+        <li class="source-item">
+          <div class="source-meta">서울대학교 자연과학대학 뉴스룸 (자:몽 9기 서성욱 기자) · 2026-12-30</div>
+          <a href="https://science.snu.ac.kr/newsroom/view/2/3/1452" target="_blank" rel="noopener noreferrer">
+            제3회 무주·쎈 석학 초청강연: 오희 교수를 만나다
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2단 입구 구조 -->
+    <nav class="tabs" role="tablist" aria-label="콘텐츠 화면 전환">
+      <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('brief', this)">
+        <div>
+          1. 이슈 브리핑
+          <span class="sub">강연 핵심 3가지 · 오희 교수 이력 · AI 시대 비유 · 교과 연계</span>
+        </div>
+        <span>→</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('lab', this)">
+        <div>
+          2. 고교 심층 탐구 &amp; 실험실
+          <span class="sub">평탄한 토러스 직선 여행자 시뮬레이터(크로네커 정리) · 곡률 비교</span>
+        </div>
+        <span>→</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: 이슈 브리핑 -->
+    <section id="tab-brief" class="tab-panel active">
+      <div class="card">
+        <h2>강연의 3가지 핵심 수학 이야기</h2>
+        <div class="sum-grid">
+          <div class="sum-box">
+            <div class="big">유리수 vs 무리수</div>
+            <div><strong>평탄한 토러스(Flat Torus) 위의 여행자</strong></div>
+            <p style="margin:6px 0 0;">정사각형의 마주 보는 변을 이어 붙인 공간에서 직선으로 걸을 때, 기울기가 <strong>유리수</strong>면 제자리로 돌아와 같은 길을 반복하고, <strong>무리수</strong>면 공간의 모든 점에 한없이 가까이 다가갑니다. (크로네커 정리, 1884)</p>
+          </div>
+          <div class="sum-box teal">
+            <div class="big">유한 부피 → 무한 부피</div>
+            <div><strong>음의 곡률, 쌍곡공간의 동역학</strong></div>
+            <p style="margin:6px 0 0;">평탄한 세계를 넘어 음의 곡률을 가진 <strong>쌍곡다양체</strong>로 이동하면 익숙한 직관이 달라집니다. 특히 유한 부피 공간의 결과를 적용하기 어려운 <strong>무한 부피 쌍곡다양체</strong> 연구가 현대 동역학의 최전선입니다.</p>
+          </div>
+          <div class="sum-box amber">
+            <div class="big">벽돌 vs 집 짓기</div>
+            <div><strong>AI 시대의 수학 연구</strong></div>
+            <p style="margin:6px 0 0;">AI가 필요한 부품(벽돌)을 만들어 줄 수는 있지만, 전체 구조를 설계해 어떤 집을 지을지 고민하는 역할은 여전히 수학자에게 남아 있습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>강연 후 학생과의 대화에서 나온 메시지</h2>
+        <div class="quote-box">
+          "인공지능이 집을 짓는 데 필요한 <strong>벽돌</strong>을 만들어 줄 수는 있겠지만, 그 벽돌들을 어떻게 쌓아 <strong>어떤 집을 지을 것인지</strong>를 고민하는 것은 여전히 수학자의 몫이다."
+          <div style="margin-top:6px; font-size:12.5px; color:var(--muted); font-weight:700;">— 예일대학교 오희 교수 강연 후 학생과의 대화 내용 요약 (서울대 자연대 뉴스룸, 2026.12.30)</div>
+        </div>
+        <p style="margin:12px 0 0; font-size:14.2px;">
+          오희 교수는 AI를 수학자의 역할을 줄이는 위협이 아니라, <strong>"자신의 생애 안에는 완성을 보지 못하리라 생각했던 집이 완성되는 경험"</strong>을 가능하게 하는 새로운 도구이자, 젊은 수학자들이 함께 개척할 환경으로 바라봤습니다.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>연사 및 주요 이력 타임라인</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-date">1884년</div>
+            독일 수학자 크로네커(Kronecker)가 무리수 기울기의 직선 궤적이 토러스 전체를 빽빽하게(조밀하게) 채우는 현상과 연결되는 정리 발표.
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">서울대 → 예일대</div>
+            오희 교수, 서울대학교 수학과 졸업 후 예일대에서 1978 필즈상 수상자 그리고리 마르굴리스(Gregory Margulis) 교수 지도로 박사학위 취득. 현재 예일대 에이브러함 로빈슨 석학교수.
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2015년 · 2018년 · 2026년</div>
+            미국수학회(AMS) 새터상(2015), 호암과학상(2018), 2018 필즈상 선정위원 역임, <strong>2026 필라델피아 세계수학자대회(ICM) 기조강연자</strong>.
+          </div>
+          <div class="tl-item">
+            <div class="tl-date">2026년 12월 14일 → 12월 30일</div>
+            서울대 상산수리과학관에서 제3회 무주·쎈 석학 초청강연 개최(12/14), 서울대 자연과학대학 뉴스룸 기사 발행(12/30).
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>고등학교 교과 연계 포인트</h2>
+        <div class="curr-grid">
+          <div class="curr-card">
+            <span class="tag">공통수학1 · 직선의 방정식</span>
+            <div>고교에서 가장 먼저 배우는 <strong>기울기 m</strong>이 유리수인지 무리수인지에 따라, 도넛 표면(평탄한 토러스) 위의 궤적이 '단순 반복'과 '무한 탐험'으로 극명하게 갈립니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">대수 · 유리수와 무리수</span>
+            <div>유리수 기울기 p/q는 유한 번의 회전 끝에 원점으로 돌아오지만, √2 같은 무리수는 정수비로 끝낼 수 없어 절대 같은 점을 다시 밟지 않습니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">기하 · 비유클리드 기하학</span>
+            <div>우리가 배우는 평면(곡률 0) 외에 구면(양의 곡률)과 쌍곡공간(음의 곡률)을 비교하며 공간의 휘어짐이 기하학의 법칙을 어떻게 바꾸는지 탐구할 수 있습니다.</div>
+          </div>
+          <div class="curr-card">
+            <span class="tag">진로·AI · 수학 연구의 미래</span>
+            <div>계산과 증명 보조에 AI가 강해질수록, <strong>좋은 질문을 던지고 이론의 구조를 설계하는 능력</strong>이 더욱 중요해진다는 메시지를 제공합니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 고교 심층 탐구 & 실험실 -->
+    <section id="tab-lab" class="tab-panel">
+      <div class="card">
+        <h2>실험실 1 · 평탄한 토러스(Flat Torus) 직선 여행자 시뮬레이터</h2>
+        <p class="lead">
+          정사각형의 왼쪽↔오른쪽, 위↔아래 변이 서로 이어진 도넛 표면입니다! 기울기를 <strong>유리수(2/3, 3/5)</strong>와 <strong>무리수(√2, 황금비 φ)</strong>로 바꿔 가며 출발시켜 보세요.
+        </p>
+
+        <div class="lab-layout">
+          <div class="canvas-wrap">
+            <canvas id="torus-canvas" width="360" height="360"></canvas>
+            <div style="color:#cbd5e1; font-size:12px; margin-top:8px;">
+              파란 점: 현재 여행자 위치 · 연한 초록 칸: 이미 방문한 격자 (20×20)
+            </div>
+          </div>
+
+          <div class="controls">
+            <div>
+              <div style="font-size:13px; font-weight:800; margin-bottom:6px;">기울기 m 선택</div>
+              <div class="preset-row">
+                <button class="btn" id="pre-1" onclick="setPreset(0.5, '유리수 1/2', this)">유리수 1/2</button>
+                <button class="btn active" id="pre-2" onclick="setPreset(2/3, '유리수 2/3', this)">유리수 2/3</button>
+                <button class="btn" id="pre-3" onclick="setPreset(3/5, '유리수 3/5', this)">유리수 3/5</button>
+                <button class="btn" id="pre-4" onclick="setPreset(Math.SQRT2, '무리수 √2', this)">무리수 √2</button>
+                <button class="btn" id="pre-5" onclick="setPreset((1+Math.sqrt(5))/2, '무리수 황금비 φ', this)">무리수 φ</button>
+                <button class="btn" id="pre-6" onclick="setPreset(Math.PI - 3, '무리수 π − 3', this)">무리수 π−3</button>
+              </div>
+            </div>
+
+            <div class="preset-row">
+              <button class="btn btn-primary" id="btn-toggle" onclick="toggleSim()">⏸ 일시정지</button>
+              <button class="btn btn-teal" onclick="resetSim()">↺ 처음부터 다시</button>
+            </div>
+
+            <div>
+              <label style="font-size:13px; font-weight:700;">
+                이동 속도: <span id="speed-lbl">보통</span>
+                <input type="range" id="speed-range" min="1" max="6" value="3" style="width:100%;" oninput="updateSpeedLabel()" />
+              </label>
+            </div>
+
+            <div class="stat-panel">
+              <div><strong>현재 기울기:</strong> <span id="st-slope">유리수 2/3 (≈ 0.6667)</span></div>
+              <div><strong>진행 거리:</strong> <span id="st-dist">0.0</span></div>
+              <div style="margin-top:6px;">
+                <strong>20×20 격자 방문 비율 (조밀도 체감):</strong> <span id="st-cov">0.0%</span>
+                <div class="meter"><div class="meter-fill" id="cov-bar"></div></div>
+              </div>
+              <div id="st-note" style="margin-top:10px; font-size:13px; color:var(--primary); font-weight:700;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>실험실 2 · 공간의 곡률 비교: 평탄한 공간 vs 구면 vs 쌍곡공간</h2>
+        <div class="curv-grid">
+          <div class="curv-card">
+            <div style="font-weight:900; color:#0f4c81; margin-bottom:6px;">평탄한 토러스 / 평면 (곡률 0)</div>
+            <svg viewBox="0 0 120 90" width="120" height="90">
+              <polygon points="15,75 105,75 60,15" fill="#e0f2fe" stroke="#0f4c81" stroke-width="2.5"/>
+            </svg>
+            <div>삼각형 내각의 합 = <strong>180°</strong></div>
+            <div style="font-size:12.5px; color:var(--muted);">평행선은 영원히 만나지 않음</div>
+          </div>
+          <div class="curv-card">
+            <div style="font-weight:900; color:#b45309; margin-bottom:6px;">구면 기하학 (양의 곡률 &gt; 0)</div>
+            <svg viewBox="0 0 120 90" width="120" height="90">
+              <path d="M15,72 Q60,82 105,72 Q88,35 60,14 Q32,35 15,72 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+            </svg>
+            <div>삼각형 내각의 합 <strong>&gt; 180°</strong></div>
+            <div style="font-size:12.5px; color:var(--muted);">대원(직선)들이 항상 만남</div>
+          </div>
+          <div class="curv-card">
+            <div style="font-weight:900; color:#0f766e; margin-bottom:6px;">쌍곡기하학 (음의 곡률 &lt; 0)</div>
+            <svg viewBox="0 0 120 90" width="120" height="90">
+              <path d="M15,75 Q60,56 105,75 Q74,48 60,15 Q46,48 15,75 Z" fill="#e6f6f4" stroke="#0f766e" stroke-width="2.5"/>
+            </svg>
+            <div>삼각형 내각의 합 <strong>&lt; 180°</strong></div>
+            <div style="font-size:12.5px; color:var(--muted);">오희 교수의 주 연구 무대</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>개념 확인 퀴즈</h2>
+        <p style="font-weight:700; margin-bottom:10px;">
+          Q. 정사각형의 마주 보는 변을 이어 붙인 평탄한 토러스 위에서 직선으로 계속 걸을 때, 토러스 위의 모든 점에 얼마든지 가까이 다가가는 경우는?
+        </p>
+        <button class="quiz-opt" onclick="checkQuiz(false)">① 기울기가 유리수(예: 2/3)일 때</button>
+        <button class="quiz-opt" onclick="checkQuiz(true)">② 기울기가 무리수(예: √2)일 때</button>
+        <button class="quiz-opt" onclick="checkQuiz(false)">③ 기울기가 0(수평선)일 때</button>
+        <div id="quiz-feedback" class="quiz-feedback"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      고등학교 수학·AI 탐구 브리핑 | 모든 사실관계와 링크는 상단 [참고 원문 및 검증 링크]에서 확인된 내용에 근거해 구성되었습니다.
+    </footer>
+  </div>
+
+  <script>
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    }
+
+    // Flat Torus Simulator
+    const canvas = document.getElementById('torus-canvas');
+    const ctx = canvas.getContext('2d');
+    const NGRID = 20;
+    const W = canvas.width, H = canvas.height;
+    let slope = 2/3;
+    let slopeLabel = '유리수 2/3';
+    let running = true;
+    let x = 0.05, y = 0.05;
+    let dist = 0;
+    let visited = new Set();
+    let rafId = null;
+
+    function resetSim() {
+      x = 0.05; y = 0.05; dist = 0;
+      visited.clear();
+      ctx.clearRect(0, 0, W, H);
+      // draw subtle grid
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      for (let i = 1; i < NGRID; i++) {
+        const p = (i / NGRID) * W;
+        ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, H); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(W, p); ctx.stroke();
+      }
+      updateStats();
+    }
+
+    function setPreset(val, label, btn) {
+      slope = val;
+      slopeLabel = label;
+      document.querySelectorAll('.preset-row .btn').forEach(b => {
+        if (b.id && b.id.startsWith('pre-')) b.classList.remove('active');
+      });
+      if (btn) btn.classList.add('active');
+      resetSim();
+    }
+
+    function toggleSim() {
+      running = !running;
+      document.getElementById('btn-toggle').textContent = running ? '⏸ 일시정지' : '▶ 계속 진행';
+    }
+
+    function updateSpeedLabel() {
+      const v = parseInt(document.getElementById('speed-range').value, 10);
+      const map = {1:'아주 느림',2:'느림',3:'보통',4:'빠름',5:'매우 빠름',6:'초고속'};
+      document.getElementById('speed-lbl').textContent = map[v] || '보통';
+    }
+
+    function stepOnce() {
+      const len = Math.hypot(1, slope);
+      const ds = 0.008;
+      const dx = (1 / len) * ds;
+      const dy = (slope / len) * ds;
+
+      const x0 = x, y0 = y;
+      let nx = x + dx;
+      let ny = y + dy;
+      let wrapped = false;
+
+      if (nx >= 1) { nx -= 1; wrapped = true; }
+      if (ny >= 1) { ny -= 1; wrapped = true; }
+
+      // paint visited cell lightly
+      const gx = Math.min(NGRID - 1, Math.floor(nx * NGRID));
+      const gy = Math.min(NGRID - 1, Math.floor(ny * NGRID));
+      const key = gx + ',' + gy;
+      if (!visited.has(key)) {
+        visited.add(key);
+        ctx.fillStyle = 'rgba(15, 118, 110, 0.14)';
+        ctx.fillRect(gx * (W / NGRID), (NGRID - 1 - gy) * (H / NGRID), W / NGRID, H / NGRID);
+      }
+
+      if (!wrapped) {
+        ctx.strokeStyle = 'rgba(15, 76, 129, 0.72)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(x0 * W, (1 - y0) * H);
+        ctx.lineTo(nx * W, (1 - ny) * H);
+        ctx.stroke();
+      }
+
+      x = nx; y = ny;
+      dist += ds;
+    }
+
+    function updateStats() {
+      const cov = ((visited.size / (NGRID * NGRID)) * 100).toFixed(1);
+      document.getElementById('st-slope').textContent = `${slopeLabel} (≈ ${slope.toFixed(4)})`;
+      document.getElementById('st-dist').textContent = dist.toFixed(1);
+      document.getElementById('st-cov').textContent = `${cov}% (${visited.size}/${NGRID * NGRID})`;
+      document.getElementById('cov-bar').style.width = cov + '%';
+
+      const noteEl = document.getElementById('st-note');
+      if (slopeLabel.includes('유리수')) {
+        noteEl.textContent = '유리수 기울기: 일정한 시간이 지나면 출발점으로 돌아와 같은 선을 반복하며, 방문 비율이 더 이상 늘어나지 않습니다!';
+        noteEl.style.color = '#0f4c81';
+      } else {
+        noteEl.textContent = '무리수 기울기(크로네커 정리): 절대 같은 점을 반복하지 않으며 시간이 갈수록 방문 비율이 100%를 향해 계속 올라갑니다!';
+        noteEl.style.color = '#0f766e';
+      }
+    }
+
+    function loop() {
+      if (running) {
+        const steps = parseInt(document.getElementById('speed-range').value, 10) * 3;
+        for (let i = 0; i < steps; i++) stepOnce();
+        // draw small current traveler marker (overwrite subtly next pass)
+        updateStats();
+      }
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function checkQuiz(correct) {
+      const fb = document.getElementById('quiz-feedback');
+      fb.style.display = 'block';
+      if (correct) {
+        fb.style.background = '#dcfce7';
+        fb.style.color = '#14532d';
+        fb.style.border = '1px solid #86efac';
+        fb.innerHTML = '정답입니다! 기울기가 무리수일 때는 출발점으로 돌아오지 못하고 토러스 위의 모든 점에 얼마든지 가까이 다가갑니다(크로네커의 정리, 1884).';
+      } else {
+        fb.style.background = '#ffe4e8';
+        fb.style.color = '#881337';
+        fb.style.border = '1px solid #fda4af';
+        fb.innerHTML = '실험실 1에서 유리수(2/3)와 무리수(√2)를 번갈아 실행해 격자 방문 비율이 어떻게 달라지는지 확인해 보세요!';
+      }
+    }
+
+    resetSim();
+    updateSpeedLabel();
+    loop();
+  </script>
+</body>
+</html>
